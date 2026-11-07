@@ -3,7 +3,7 @@
 
 **Integrantes:**
 * Juan José Hernández Velásquez
-* Victor Manuel Valencia Alvarez
+* Víctor Manuel Valencia Álvarez
 
 ---
 
@@ -17,18 +17,26 @@ Este repositorio contiene la solución algorítmica formal y ejecutable para la 
 ---
 
 ### Requisitos y Ejecución Rápida
-No requiere dependencias externas obligatorias para la ejecución base (utiliza la biblioteca estándar de Python 3.10+).
+
+No se requieren dependencias externas para la ejecución básica del proyecto, ya que utiliza la biblioteca estándar de Python 3.10 o superior.
+
+**Ejecución:**
 
 ```powershell
-# 1. Clonar o ubicarse en la raíz del repositorio
-cd "C:\Users\lina\Desktop\2026-2\ADA\Proyecto-ADA"
+# 1. Clonar el repositorio
+git clone https://github.com/JuaanJoH/Proyecto-ADA-2026
 
-# 2. Ejecutar el caso de prueba oficial de la profesora
+# 2. Acceder al directorio del proyecto
+cd Proyecto-ADA-2026
+
+# 3. Ejecutar el caso de prueba oficial de la profesora
 python main.py --input data/casos/entrada_G3_mochila_20_nodos.json
 
-# 3. Ejecutar con traza detallada paso a paso en consola
+# 4. Ejecutar con traza detallada paso a paso en consola
 python main.py --input data/casos/entrada_G3_mochila_20_nodos.json --verbose
 ```
+
+**Nota:** Se requiere Python 3.10 o superior instalado y disponible desde la terminal.
 
 ---
 

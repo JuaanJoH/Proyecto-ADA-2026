@@ -1,6 +1,6 @@
 # Manual Técnico: Sistema de Optimización de Flujo y Auditoría
 ## Proyecto Semestral ADAG — Grupo 3 (Ruta) | Primera Entrega
-**Integrantes:** Juan José Hernández Velásquez, Victor Manuel Valencia Alvarez  
+**Integrantes:** Juan José Hernández Velásquez, Víctor Manuel Valencia Álvarez  
 **Repositorio:** `Proyecto-ADA`
 
 ---
