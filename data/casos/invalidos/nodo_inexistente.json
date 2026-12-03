@@ -1,0 +1,14 @@
+{
+  "id_caso": "invalido_extremo",
+  "presupuesto_aceleracion": 10,
+  "flujo": [
+    { "origen": "E1", "destino": "E99" }
+  ],
+  "etapas": [
+    { "id": "E1", "duracion_original": 10, "costo_aceleracion": 5, "reduccion_tiempo": 3 }
+  ],
+  "universo_riesgos": ["R1"],
+  "interacciones": [
+    { "id": "I1", "riesgos_cubiertos": ["R1"], "costo": 2 }
+  ]
+}

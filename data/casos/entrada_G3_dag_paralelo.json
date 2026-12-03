@@ -1,0 +1,139 @@
+{
+  "id_caso": "entrada_G3_dag_paralelo",
+  "descripcion": "Flujo paralelo en DAG de 10 etapas con convergencia triple y ramas criticas simultaneas",
+  "parametros": {
+    "numero_etapas": 10,
+    "presupuesto_aceleracion_B": 19,
+    "presupuesto_conjunto_aceleracion_y_auditoria": 35,
+    "numero_categorias_riesgo": 8
+  },
+  "flujo": [
+    { "origen": "E01", "destino": "E02" },
+    { "origen": "E01", "destino": "E03" },
+    { "origen": "E01", "destino": "E04" },
+    { "origen": "E02", "destino": "E05" },
+    { "origen": "E02", "destino": "E06" },
+    { "origen": "E03", "destino": "E06" },
+    { "origen": "E04", "destino": "E07" },
+    { "origen": "E05", "destino": "E08" },
+    { "origen": "E06", "destino": "E08" },
+    { "origen": "E06", "destino": "E09" },
+    { "origen": "E07", "destino": "E09" },
+    { "origen": "E08", "destino": "E10" },
+    { "origen": "E09", "destino": "E10" }
+  ],
+  "categorias_riesgo": [
+    { "id": "R01", "categoria": "sesgo", "importancia": 5 },
+    { "id": "R02", "categoria": "privacidad", "importancia": 5 },
+    { "id": "R03", "categoria": "formato", "importancia": 2 },
+    { "id": "R04", "categoria": "seguridad", "importancia": 4 },
+    { "id": "R05", "categoria": "trazabilidad", "importancia": 3 },
+    { "id": "R06", "categoria": "equidad", "importancia": 4 },
+    { "id": "R07", "categoria": "robustez", "importancia": 3 },
+    { "id": "R08", "categoria": "cumplimiento", "importancia": 5 }
+  ],
+  "etapas": [
+    {
+      "id": "E01",
+      "nombre": "Recepcion_Solicitud",
+      "duracion_normal": 10,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo_si_acelera": 4,
+      "variaciones_auditoria": [
+        { "id": "parcial", "costo": 3, "riesgos_cubiertos": ["R01", "R03"] },
+        { "id": "completa", "costo": 5, "riesgos_cubiertos": ["R01", "R02", "R03"] }
+      ]
+    },
+    {
+      "id": "E02",
+      "nombre": "Validacion_Documental",
+      "duracion_normal": 22,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo_si_acelera": 6,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 4, "riesgos_cubiertos": ["R02", "R05"] }
+      ]
+    },
+    {
+      "id": "E03",
+      "nombre": "Analisis_Riesgo_Financiero",
+      "duracion_normal": 25,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo_si_acelera": 8,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 5, "riesgos_cubiertos": ["R04", "R06"] }
+      ]
+    },
+    {
+      "id": "E04",
+      "nombre": "Verificacion_Identidad",
+      "duracion_normal": 28,
+      "costo_aceleracion": 10,
+      "reduccion_tiempo_si_acelera": 9,
+      "variaciones_auditoria": [
+        { "id": "parcial", "costo": 3, "riesgos_cubiertos": ["R02"] },
+        { "id": "completa", "costo": 6, "riesgos_cubiertos": ["R02", "R04", "R07"] }
+      ]
+    },
+    {
+      "id": "E05",
+      "nombre": "Revision_Tecnica",
+      "duracion_normal": 18,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo_si_acelera": 5,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 4, "riesgos_cubiertos": ["R03", "R05", "R07"] }
+      ]
+    },
+    {
+      "id": "E06",
+      "nombre": "Dictamen_Juridico",
+      "duracion_normal": 15,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 5,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 5, "riesgos_cubiertos": ["R06", "R08"] }
+      ]
+    },
+    {
+      "id": "E07",
+      "nombre": "Control_Antifraude",
+      "duracion_normal": 12,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo_si_acelera": 4,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 5, "riesgos_cubiertos": ["R04", "R07", "R08"] }
+      ]
+    },
+    {
+      "id": "E08",
+      "nombre": "Consolidacion_Operativa",
+      "duracion_normal": 14,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo_si_acelera": 5,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 4, "riesgos_cubiertos": ["R01", "R05", "R06"] }
+      ]
+    },
+    {
+      "id": "E09",
+      "nombre": "Consolidacion_Normativa",
+      "duracion_normal": 14,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo_si_acelera": 5,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 5, "riesgos_cubiertos": ["R05", "R06", "R08"] }
+      ]
+    },
+    {
+      "id": "E10",
+      "nombre": "Emision_Resolucion",
+      "duracion_normal": 12,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo_si_acelera": 5,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 6, "riesgos_cubiertos": ["R01", "R03", "R08"] }
+      ]
+    }
+  ]
+}

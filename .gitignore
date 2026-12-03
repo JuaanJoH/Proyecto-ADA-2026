@@ -1,10 +1,14 @@
-# Resultados generados de los casos de prueba
-data/resultados/
-
-# Documentacion: ignorar archivos temporales de compilacion de LaTeX, pero incluir el PDF y el Manual Tecnico
-docs/*
-!docs/*.pdf
-!docs/Manual_Tecnico.md
+# Documentacion: ignorar archivos temporales de compilacion de LaTeX,
+# pero conservar PDFs, Manual_Tecnico.md, Pendientes_Entrega_Final.md y figuras experimentales.
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/*.synctex.gz
+docs/*.fdb_latexmk
+docs/*.fls
+docs/*.bbl
+docs/*.blg
 
 # Archivos temporales y cache de Python
 __pycache__/

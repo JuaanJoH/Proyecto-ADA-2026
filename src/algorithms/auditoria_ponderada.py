@@ -1,5 +1,5 @@
 from typing import List, Set, Dict, Any, Union, Optional
-from src.models.Interaccion import Interaccion
+from src.models.interaccion import Interaccion
 from src.models.resultado_auditoria import ResultadoAuditoria
 
 def seleccionar_cobertura_ponderada(
@@ -7,8 +7,9 @@ def seleccionar_cobertura_ponderada(
     interacciones: List[Interaccion],
 ) -> ResultadoAuditoria:
     """
-    Selecciona vorazmente el subconjunto de interacciones que minimiza
-    el costo monetario total para cubrir todos los riesgos de auditoría.
+    Selecciona vorazmente un subconjunto de interacciones buscando aproximar
+    el costo monetario mínimo necesario para cubrir todos los riesgos de auditoría
+    (garantía armónica H_r respecto al óptimo exacto).
 
     Criterio voraz (Chvátal 1979):
         En cada paso, selecciona la interacción j que minimiza el ratio:

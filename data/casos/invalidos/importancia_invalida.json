@@ -1,0 +1,13 @@
+{
+  "id_caso": "invalido_importancia",
+  "parametros": { "presupuesto_aceleracion_B": 10 },
+  "categorias_riesgo": [
+    { "id": "R1", "categoria": "sesgo", "importancia": 0 }
+  ],
+  "etapas": [
+    { "id": "E1", "duracion_normal": 10, "costo_aceleracion": 5, "reduccion_tiempo_si_acelera": 3 }
+  ],
+  "interacciones": [
+    { "id": "I1", "riesgos_cubiertos": ["R1"], "costo": 2 }
+  ]
+}

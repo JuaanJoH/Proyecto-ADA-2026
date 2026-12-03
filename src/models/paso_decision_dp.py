@@ -1,5 +1,6 @@
-from dataclasses import dataclass
-from typing import Union
+from dataclasses import dataclass, asdict
+from typing import Union, Dict, Any
+
 
 @dataclass
 class PasoDecisionDP:
@@ -11,3 +12,6 @@ class PasoDecisionDP:
     presupuesto_disponible: int
     presupuesto_restante: int
     motivo: str
+
+    def a_diccionario(self) -> Dict[str, Any]:
+        return asdict(self)

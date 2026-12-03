@@ -1,5 +1,5 @@
 from typing import List, Set, Dict, Any, Union
-from src.models.Interaccion import Interaccion
+from src.models.interaccion import Interaccion
 from src.models.resultado_auditoria import ResultadoAuditoria
 
 def seleccionar_cobertura_voraz(
@@ -7,8 +7,9 @@ def seleccionar_cobertura_voraz(
     interacciones: List[Interaccion],
 ) -> ResultadoAuditoria:
     """
-    Selecciona vorazmente el subconjunto de interacciones que minimiza
-    la cardinalidad total para cubrir todos los riesgos de auditoría.
+    Selecciona vorazmente un subconjunto de interacciones buscando aproximar
+    la cardinalidad mínima necesaria para cubrir todos los riesgos de auditoría
+    (garantía armónica H_r respecto al óptimo exacto).
 
     En cada iteración, selecciona la interacción no elegida que cubra
     el mayor número de riesgos que aún no han sido cubiertos.

@@ -1,0 +1,18 @@
+{
+  "id_caso": "invalido_ciclo",
+  "presupuesto_aceleracion": 10,
+  "flujo": [
+    { "origen": "E1", "destino": "E2" },
+    { "origen": "E2", "destino": "E3" },
+    { "origen": "E3", "destino": "E1" }
+  ],
+  "etapas": [
+    { "id": "E1", "duracion_original": 10, "costo_aceleracion": 5, "reduccion_tiempo": 3 },
+    { "id": "E2", "duracion_original": 12, "costo_aceleracion": 6, "reduccion_tiempo": 4 },
+    { "id": "E3", "duracion_original": 8, "costo_aceleracion": 4, "reduccion_tiempo": 2 }
+  ],
+  "universo_riesgos": ["R1"],
+  "interacciones": [
+    { "id": "I1", "riesgos_cubiertos": ["R1"], "costo": 2 }
+  ]
+}
