@@ -1,0 +1,10045 @@
+{
+  "id_caso": "sintetico_dag_n0400",
+  "descripcion": "Instancia sintética reproducible (seed=2094): DAG (m=1200), n=400, B=2088, r=20, n_aud=200",
+  "presupuesto_aceleracion": 2088,
+  "presupuesto_conjunto": 2594,
+  "etapas": [
+    {
+      "id": "E001",
+      "nombre": "Etapa_Sintetica_1",
+      "duracion_original": 18,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E002",
+      "nombre": "Etapa_Sintetica_2",
+      "duracion_original": 40,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E003",
+      "nombre": "Etapa_Sintetica_3",
+      "duracion_original": 51,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E004",
+      "nombre": "Etapa_Sintetica_4",
+      "duracion_original": 34,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 15
+    },
+    {
+      "id": "E005",
+      "nombre": "Etapa_Sintetica_5",
+      "duracion_original": 30,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E006",
+      "nombre": "Etapa_Sintetica_6",
+      "duracion_original": 57,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 19
+    },
+    {
+      "id": "E007",
+      "nombre": "Etapa_Sintetica_7",
+      "duracion_original": 55,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E008",
+      "nombre": "Etapa_Sintetica_8",
+      "duracion_original": 59,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 23
+    },
+    {
+      "id": "E009",
+      "nombre": "Etapa_Sintetica_9",
+      "duracion_original": 53,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E010",
+      "nombre": "Etapa_Sintetica_10",
+      "duracion_original": 46,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E011",
+      "nombre": "Etapa_Sintetica_11",
+      "duracion_original": 35,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E012",
+      "nombre": "Etapa_Sintetica_12",
+      "duracion_original": 39,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 16
+    },
+    {
+      "id": "E013",
+      "nombre": "Etapa_Sintetica_13",
+      "duracion_original": 24,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E014",
+      "nombre": "Etapa_Sintetica_14",
+      "duracion_original": 53,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 22
+    },
+    {
+      "id": "E015",
+      "nombre": "Etapa_Sintetica_15",
+      "duracion_original": 16,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E016",
+      "nombre": "Etapa_Sintetica_16",
+      "duracion_original": 15,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E017",
+      "nombre": "Etapa_Sintetica_17",
+      "duracion_original": 23,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E018",
+      "nombre": "Etapa_Sintetica_18",
+      "duracion_original": 41,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 17
+    },
+    {
+      "id": "E019",
+      "nombre": "Etapa_Sintetica_19",
+      "duracion_original": 34,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E020",
+      "nombre": "Etapa_Sintetica_20",
+      "duracion_original": 36,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E021",
+      "nombre": "Etapa_Sintetica_21",
+      "duracion_original": 32,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 14
+    },
+    {
+      "id": "E022",
+      "nombre": "Etapa_Sintetica_22",
+      "duracion_original": 58,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E023",
+      "nombre": "Etapa_Sintetica_23",
+      "duracion_original": 22,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E024",
+      "nombre": "Etapa_Sintetica_24",
+      "duracion_original": 46,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E025",
+      "nombre": "Etapa_Sintetica_25",
+      "duracion_original": 17,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E026",
+      "nombre": "Etapa_Sintetica_26",
+      "duracion_original": 20,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E027",
+      "nombre": "Etapa_Sintetica_27",
+      "duracion_original": 56,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E028",
+      "nombre": "Etapa_Sintetica_28",
+      "duracion_original": 39,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E029",
+      "nombre": "Etapa_Sintetica_29",
+      "duracion_original": 36,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 14
+    },
+    {
+      "id": "E030",
+      "nombre": "Etapa_Sintetica_30",
+      "duracion_original": 17,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E031",
+      "nombre": "Etapa_Sintetica_31",
+      "duracion_original": 59,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 19
+    },
+    {
+      "id": "E032",
+      "nombre": "Etapa_Sintetica_32",
+      "duracion_original": 15,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E033",
+      "nombre": "Etapa_Sintetica_33",
+      "duracion_original": 38,
+      "costo_aceleracion": 10,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E034",
+      "nombre": "Etapa_Sintetica_34",
+      "duracion_original": 16,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E035",
+      "nombre": "Etapa_Sintetica_35",
+      "duracion_original": 39,
+      "costo_aceleracion": 10,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E036",
+      "nombre": "Etapa_Sintetica_36",
+      "duracion_original": 23,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E037",
+      "nombre": "Etapa_Sintetica_37",
+      "duracion_original": 24,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E038",
+      "nombre": "Etapa_Sintetica_38",
+      "duracion_original": 51,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 14
+    },
+    {
+      "id": "E039",
+      "nombre": "Etapa_Sintetica_39",
+      "duracion_original": 35,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E040",
+      "nombre": "Etapa_Sintetica_40",
+      "duracion_original": 32,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E041",
+      "nombre": "Etapa_Sintetica_41",
+      "duracion_original": 16,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E042",
+      "nombre": "Etapa_Sintetica_42",
+      "duracion_original": 48,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 14
+    },
+    {
+      "id": "E043",
+      "nombre": "Etapa_Sintetica_43",
+      "duracion_original": 57,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 20
+    },
+    {
+      "id": "E044",
+      "nombre": "Etapa_Sintetica_44",
+      "duracion_original": 15,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E045",
+      "nombre": "Etapa_Sintetica_45",
+      "duracion_original": 39,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E046",
+      "nombre": "Etapa_Sintetica_46",
+      "duracion_original": 40,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 15
+    },
+    {
+      "id": "E047",
+      "nombre": "Etapa_Sintetica_47",
+      "duracion_original": 46,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E048",
+      "nombre": "Etapa_Sintetica_48",
+      "duracion_original": 26,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E049",
+      "nombre": "Etapa_Sintetica_49",
+      "duracion_original": 28,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E050",
+      "nombre": "Etapa_Sintetica_50",
+      "duracion_original": 51,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 22
+    },
+    {
+      "id": "E051",
+      "nombre": "Etapa_Sintetica_51",
+      "duracion_original": 29,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E052",
+      "nombre": "Etapa_Sintetica_52",
+      "duracion_original": 27,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E053",
+      "nombre": "Etapa_Sintetica_53",
+      "duracion_original": 44,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E054",
+      "nombre": "Etapa_Sintetica_54",
+      "duracion_original": 41,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E055",
+      "nombre": "Etapa_Sintetica_55",
+      "duracion_original": 51,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E056",
+      "nombre": "Etapa_Sintetica_56",
+      "duracion_original": 49,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 16
+    },
+    {
+      "id": "E057",
+      "nombre": "Etapa_Sintetica_57",
+      "duracion_original": 53,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E058",
+      "nombre": "Etapa_Sintetica_58",
+      "duracion_original": 59,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E059",
+      "nombre": "Etapa_Sintetica_59",
+      "duracion_original": 23,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E060",
+      "nombre": "Etapa_Sintetica_60",
+      "duracion_original": 24,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E061",
+      "nombre": "Etapa_Sintetica_61",
+      "duracion_original": 41,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 15
+    },
+    {
+      "id": "E062",
+      "nombre": "Etapa_Sintetica_62",
+      "duracion_original": 56,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 24
+    },
+    {
+      "id": "E063",
+      "nombre": "Etapa_Sintetica_63",
+      "duracion_original": 47,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E064",
+      "nombre": "Etapa_Sintetica_64",
+      "duracion_original": 34,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E065",
+      "nombre": "Etapa_Sintetica_65",
+      "duracion_original": 25,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E066",
+      "nombre": "Etapa_Sintetica_66",
+      "duracion_original": 42,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E067",
+      "nombre": "Etapa_Sintetica_67",
+      "duracion_original": 20,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E068",
+      "nombre": "Etapa_Sintetica_68",
+      "duracion_original": 58,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E069",
+      "nombre": "Etapa_Sintetica_69",
+      "duracion_original": 22,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E070",
+      "nombre": "Etapa_Sintetica_70",
+      "duracion_original": 48,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E071",
+      "nombre": "Etapa_Sintetica_71",
+      "duracion_original": 43,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 17
+    },
+    {
+      "id": "E072",
+      "nombre": "Etapa_Sintetica_72",
+      "duracion_original": 23,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E073",
+      "nombre": "Etapa_Sintetica_73",
+      "duracion_original": 41,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E074",
+      "nombre": "Etapa_Sintetica_74",
+      "duracion_original": 48,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E075",
+      "nombre": "Etapa_Sintetica_75",
+      "duracion_original": 46,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 16
+    },
+    {
+      "id": "E076",
+      "nombre": "Etapa_Sintetica_76",
+      "duracion_original": 29,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E077",
+      "nombre": "Etapa_Sintetica_77",
+      "duracion_original": 16,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E078",
+      "nombre": "Etapa_Sintetica_78",
+      "duracion_original": 54,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 24
+    },
+    {
+      "id": "E079",
+      "nombre": "Etapa_Sintetica_79",
+      "duracion_original": 19,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E080",
+      "nombre": "Etapa_Sintetica_80",
+      "duracion_original": 58,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E081",
+      "nombre": "Etapa_Sintetica_81",
+      "duracion_original": 44,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E082",
+      "nombre": "Etapa_Sintetica_82",
+      "duracion_original": 51,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E083",
+      "nombre": "Etapa_Sintetica_83",
+      "duracion_original": 53,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E084",
+      "nombre": "Etapa_Sintetica_84",
+      "duracion_original": 30,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E085",
+      "nombre": "Etapa_Sintetica_85",
+      "duracion_original": 19,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E086",
+      "nombre": "Etapa_Sintetica_86",
+      "duracion_original": 42,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E087",
+      "nombre": "Etapa_Sintetica_87",
+      "duracion_original": 35,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E088",
+      "nombre": "Etapa_Sintetica_88",
+      "duracion_original": 17,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E089",
+      "nombre": "Etapa_Sintetica_89",
+      "duracion_original": 18,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E090",
+      "nombre": "Etapa_Sintetica_90",
+      "duracion_original": 37,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E091",
+      "nombre": "Etapa_Sintetica_91",
+      "duracion_original": 25,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E092",
+      "nombre": "Etapa_Sintetica_92",
+      "duracion_original": 32,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E093",
+      "nombre": "Etapa_Sintetica_93",
+      "duracion_original": 34,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E094",
+      "nombre": "Etapa_Sintetica_94",
+      "duracion_original": 45,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 16
+    },
+    {
+      "id": "E095",
+      "nombre": "Etapa_Sintetica_95",
+      "duracion_original": 27,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E096",
+      "nombre": "Etapa_Sintetica_96",
+      "duracion_original": 46,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E097",
+      "nombre": "Etapa_Sintetica_97",
+      "duracion_original": 60,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E098",
+      "nombre": "Etapa_Sintetica_98",
+      "duracion_original": 33,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E099",
+      "nombre": "Etapa_Sintetica_99",
+      "duracion_original": 42,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E100",
+      "nombre": "Etapa_Sintetica_100",
+      "duracion_original": 47,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E101",
+      "nombre": "Etapa_Sintetica_101",
+      "duracion_original": 60,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E102",
+      "nombre": "Etapa_Sintetica_102",
+      "duracion_original": 30,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E103",
+      "nombre": "Etapa_Sintetica_103",
+      "duracion_original": 42,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E104",
+      "nombre": "Etapa_Sintetica_104",
+      "duracion_original": 28,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E105",
+      "nombre": "Etapa_Sintetica_105",
+      "duracion_original": 53,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E106",
+      "nombre": "Etapa_Sintetica_106",
+      "duracion_original": 58,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E107",
+      "nombre": "Etapa_Sintetica_107",
+      "duracion_original": 57,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E108",
+      "nombre": "Etapa_Sintetica_108",
+      "duracion_original": 15,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E109",
+      "nombre": "Etapa_Sintetica_109",
+      "duracion_original": 44,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 19
+    },
+    {
+      "id": "E110",
+      "nombre": "Etapa_Sintetica_110",
+      "duracion_original": 27,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E111",
+      "nombre": "Etapa_Sintetica_111",
+      "duracion_original": 47,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 19
+    },
+    {
+      "id": "E112",
+      "nombre": "Etapa_Sintetica_112",
+      "duracion_original": 38,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E113",
+      "nombre": "Etapa_Sintetica_113",
+      "duracion_original": 42,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E114",
+      "nombre": "Etapa_Sintetica_114",
+      "duracion_original": 20,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E115",
+      "nombre": "Etapa_Sintetica_115",
+      "duracion_original": 26,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E116",
+      "nombre": "Etapa_Sintetica_116",
+      "duracion_original": 18,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E117",
+      "nombre": "Etapa_Sintetica_117",
+      "duracion_original": 21,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E118",
+      "nombre": "Etapa_Sintetica_118",
+      "duracion_original": 15,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E119",
+      "nombre": "Etapa_Sintetica_119",
+      "duracion_original": 53,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E120",
+      "nombre": "Etapa_Sintetica_120",
+      "duracion_original": 54,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E121",
+      "nombre": "Etapa_Sintetica_121",
+      "duracion_original": 56,
+      "costo_aceleracion": 10,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E122",
+      "nombre": "Etapa_Sintetica_122",
+      "duracion_original": 57,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 22
+    },
+    {
+      "id": "E123",
+      "nombre": "Etapa_Sintetica_123",
+      "duracion_original": 57,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 19
+    },
+    {
+      "id": "E124",
+      "nombre": "Etapa_Sintetica_124",
+      "duracion_original": 25,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E125",
+      "nombre": "Etapa_Sintetica_125",
+      "duracion_original": 45,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 18
+    },
+    {
+      "id": "E126",
+      "nombre": "Etapa_Sintetica_126",
+      "duracion_original": 49,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 18
+    },
+    {
+      "id": "E127",
+      "nombre": "Etapa_Sintetica_127",
+      "duracion_original": 50,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo": 15
+    },
+    {
+      "id": "E128",
+      "nombre": "Etapa_Sintetica_128",
+      "duracion_original": 24,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E129",
+      "nombre": "Etapa_Sintetica_129",
+      "duracion_original": 19,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E130",
+      "nombre": "Etapa_Sintetica_130",
+      "duracion_original": 18,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E131",
+      "nombre": "Etapa_Sintetica_131",
+      "duracion_original": 36,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E132",
+      "nombre": "Etapa_Sintetica_132",
+      "duracion_original": 28,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E133",
+      "nombre": "Etapa_Sintetica_133",
+      "duracion_original": 22,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E134",
+      "nombre": "Etapa_Sintetica_134",
+      "duracion_original": 53,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E135",
+      "nombre": "Etapa_Sintetica_135",
+      "duracion_original": 35,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E136",
+      "nombre": "Etapa_Sintetica_136",
+      "duracion_original": 49,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 17
+    },
+    {
+      "id": "E137",
+      "nombre": "Etapa_Sintetica_137",
+      "duracion_original": 29,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E138",
+      "nombre": "Etapa_Sintetica_138",
+      "duracion_original": 25,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E139",
+      "nombre": "Etapa_Sintetica_139",
+      "duracion_original": 40,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E140",
+      "nombre": "Etapa_Sintetica_140",
+      "duracion_original": 56,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E141",
+      "nombre": "Etapa_Sintetica_141",
+      "duracion_original": 31,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E142",
+      "nombre": "Etapa_Sintetica_142",
+      "duracion_original": 47,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E143",
+      "nombre": "Etapa_Sintetica_143",
+      "duracion_original": 47,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E144",
+      "nombre": "Etapa_Sintetica_144",
+      "duracion_original": 38,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 16
+    },
+    {
+      "id": "E145",
+      "nombre": "Etapa_Sintetica_145",
+      "duracion_original": 19,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E146",
+      "nombre": "Etapa_Sintetica_146",
+      "duracion_original": 47,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E147",
+      "nombre": "Etapa_Sintetica_147",
+      "duracion_original": 57,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E148",
+      "nombre": "Etapa_Sintetica_148",
+      "duracion_original": 29,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E149",
+      "nombre": "Etapa_Sintetica_149",
+      "duracion_original": 42,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E150",
+      "nombre": "Etapa_Sintetica_150",
+      "duracion_original": 17,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E151",
+      "nombre": "Etapa_Sintetica_151",
+      "duracion_original": 22,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E152",
+      "nombre": "Etapa_Sintetica_152",
+      "duracion_original": 20,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E153",
+      "nombre": "Etapa_Sintetica_153",
+      "duracion_original": 15,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E154",
+      "nombre": "Etapa_Sintetica_154",
+      "duracion_original": 51,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E155",
+      "nombre": "Etapa_Sintetica_155",
+      "duracion_original": 32,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E156",
+      "nombre": "Etapa_Sintetica_156",
+      "duracion_original": 25,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E157",
+      "nombre": "Etapa_Sintetica_157",
+      "duracion_original": 35,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E158",
+      "nombre": "Etapa_Sintetica_158",
+      "duracion_original": 16,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E159",
+      "nombre": "Etapa_Sintetica_159",
+      "duracion_original": 43,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E160",
+      "nombre": "Etapa_Sintetica_160",
+      "duracion_original": 34,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E161",
+      "nombre": "Etapa_Sintetica_161",
+      "duracion_original": 24,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E162",
+      "nombre": "Etapa_Sintetica_162",
+      "duracion_original": 27,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E163",
+      "nombre": "Etapa_Sintetica_163",
+      "duracion_original": 45,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E164",
+      "nombre": "Etapa_Sintetica_164",
+      "duracion_original": 51,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E165",
+      "nombre": "Etapa_Sintetica_165",
+      "duracion_original": 45,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E166",
+      "nombre": "Etapa_Sintetica_166",
+      "duracion_original": 46,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 17
+    },
+    {
+      "id": "E167",
+      "nombre": "Etapa_Sintetica_167",
+      "duracion_original": 27,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E168",
+      "nombre": "Etapa_Sintetica_168",
+      "duracion_original": 23,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E169",
+      "nombre": "Etapa_Sintetica_169",
+      "duracion_original": 58,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E170",
+      "nombre": "Etapa_Sintetica_170",
+      "duracion_original": 57,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E171",
+      "nombre": "Etapa_Sintetica_171",
+      "duracion_original": 55,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 16
+    },
+    {
+      "id": "E172",
+      "nombre": "Etapa_Sintetica_172",
+      "duracion_original": 38,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E173",
+      "nombre": "Etapa_Sintetica_173",
+      "duracion_original": 57,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E174",
+      "nombre": "Etapa_Sintetica_174",
+      "duracion_original": 25,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E175",
+      "nombre": "Etapa_Sintetica_175",
+      "duracion_original": 23,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E176",
+      "nombre": "Etapa_Sintetica_176",
+      "duracion_original": 50,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E177",
+      "nombre": "Etapa_Sintetica_177",
+      "duracion_original": 19,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E178",
+      "nombre": "Etapa_Sintetica_178",
+      "duracion_original": 60,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 16
+    },
+    {
+      "id": "E179",
+      "nombre": "Etapa_Sintetica_179",
+      "duracion_original": 54,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 20
+    },
+    {
+      "id": "E180",
+      "nombre": "Etapa_Sintetica_180",
+      "duracion_original": 35,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E181",
+      "nombre": "Etapa_Sintetica_181",
+      "duracion_original": 27,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E182",
+      "nombre": "Etapa_Sintetica_182",
+      "duracion_original": 24,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E183",
+      "nombre": "Etapa_Sintetica_183",
+      "duracion_original": 36,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E184",
+      "nombre": "Etapa_Sintetica_184",
+      "duracion_original": 30,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E185",
+      "nombre": "Etapa_Sintetica_185",
+      "duracion_original": 32,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E186",
+      "nombre": "Etapa_Sintetica_186",
+      "duracion_original": 51,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E187",
+      "nombre": "Etapa_Sintetica_187",
+      "duracion_original": 33,
+      "costo_aceleracion": 10,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E188",
+      "nombre": "Etapa_Sintetica_188",
+      "duracion_original": 35,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E189",
+      "nombre": "Etapa_Sintetica_189",
+      "duracion_original": 17,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E190",
+      "nombre": "Etapa_Sintetica_190",
+      "duracion_original": 44,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E191",
+      "nombre": "Etapa_Sintetica_191",
+      "duracion_original": 43,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E192",
+      "nombre": "Etapa_Sintetica_192",
+      "duracion_original": 60,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo": 26
+    },
+    {
+      "id": "E193",
+      "nombre": "Etapa_Sintetica_193",
+      "duracion_original": 27,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E194",
+      "nombre": "Etapa_Sintetica_194",
+      "duracion_original": 39,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E195",
+      "nombre": "Etapa_Sintetica_195",
+      "duracion_original": 30,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E196",
+      "nombre": "Etapa_Sintetica_196",
+      "duracion_original": 57,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E197",
+      "nombre": "Etapa_Sintetica_197",
+      "duracion_original": 49,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E198",
+      "nombre": "Etapa_Sintetica_198",
+      "duracion_original": 39,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E199",
+      "nombre": "Etapa_Sintetica_199",
+      "duracion_original": 50,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E200",
+      "nombre": "Etapa_Sintetica_200",
+      "duracion_original": 34,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E201",
+      "nombre": "Etapa_Sintetica_201",
+      "duracion_original": 31,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E202",
+      "nombre": "Etapa_Sintetica_202",
+      "duracion_original": 58,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E203",
+      "nombre": "Etapa_Sintetica_203",
+      "duracion_original": 36,
+      "costo_aceleracion": 10,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E204",
+      "nombre": "Etapa_Sintetica_204",
+      "duracion_original": 18,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E205",
+      "nombre": "Etapa_Sintetica_205",
+      "duracion_original": 43,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E206",
+      "nombre": "Etapa_Sintetica_206",
+      "duracion_original": 56,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 18
+    },
+    {
+      "id": "E207",
+      "nombre": "Etapa_Sintetica_207",
+      "duracion_original": 30,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E208",
+      "nombre": "Etapa_Sintetica_208",
+      "duracion_original": 34,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E209",
+      "nombre": "Etapa_Sintetica_209",
+      "duracion_original": 30,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E210",
+      "nombre": "Etapa_Sintetica_210",
+      "duracion_original": 56,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E211",
+      "nombre": "Etapa_Sintetica_211",
+      "duracion_original": 43,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E212",
+      "nombre": "Etapa_Sintetica_212",
+      "duracion_original": 59,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E213",
+      "nombre": "Etapa_Sintetica_213",
+      "duracion_original": 56,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E214",
+      "nombre": "Etapa_Sintetica_214",
+      "duracion_original": 41,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E215",
+      "nombre": "Etapa_Sintetica_215",
+      "duracion_original": 22,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E216",
+      "nombre": "Etapa_Sintetica_216",
+      "duracion_original": 47,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E217",
+      "nombre": "Etapa_Sintetica_217",
+      "duracion_original": 29,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E218",
+      "nombre": "Etapa_Sintetica_218",
+      "duracion_original": 54,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 22
+    },
+    {
+      "id": "E219",
+      "nombre": "Etapa_Sintetica_219",
+      "duracion_original": 27,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E220",
+      "nombre": "Etapa_Sintetica_220",
+      "duracion_original": 54,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 20
+    },
+    {
+      "id": "E221",
+      "nombre": "Etapa_Sintetica_221",
+      "duracion_original": 28,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E222",
+      "nombre": "Etapa_Sintetica_222",
+      "duracion_original": 22,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E223",
+      "nombre": "Etapa_Sintetica_223",
+      "duracion_original": 34,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 14
+    },
+    {
+      "id": "E224",
+      "nombre": "Etapa_Sintetica_224",
+      "duracion_original": 39,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E225",
+      "nombre": "Etapa_Sintetica_225",
+      "duracion_original": 25,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E226",
+      "nombre": "Etapa_Sintetica_226",
+      "duracion_original": 46,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E227",
+      "nombre": "Etapa_Sintetica_227",
+      "duracion_original": 44,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E228",
+      "nombre": "Etapa_Sintetica_228",
+      "duracion_original": 55,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 19
+    },
+    {
+      "id": "E229",
+      "nombre": "Etapa_Sintetica_229",
+      "duracion_original": 16,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E230",
+      "nombre": "Etapa_Sintetica_230",
+      "duracion_original": 25,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E231",
+      "nombre": "Etapa_Sintetica_231",
+      "duracion_original": 20,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E232",
+      "nombre": "Etapa_Sintetica_232",
+      "duracion_original": 48,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 18
+    },
+    {
+      "id": "E233",
+      "nombre": "Etapa_Sintetica_233",
+      "duracion_original": 54,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E234",
+      "nombre": "Etapa_Sintetica_234",
+      "duracion_original": 15,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E235",
+      "nombre": "Etapa_Sintetica_235",
+      "duracion_original": 48,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E236",
+      "nombre": "Etapa_Sintetica_236",
+      "duracion_original": 52,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E237",
+      "nombre": "Etapa_Sintetica_237",
+      "duracion_original": 41,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E238",
+      "nombre": "Etapa_Sintetica_238",
+      "duracion_original": 54,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E239",
+      "nombre": "Etapa_Sintetica_239",
+      "duracion_original": 53,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E240",
+      "nombre": "Etapa_Sintetica_240",
+      "duracion_original": 36,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E241",
+      "nombre": "Etapa_Sintetica_241",
+      "duracion_original": 52,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E242",
+      "nombre": "Etapa_Sintetica_242",
+      "duracion_original": 24,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E243",
+      "nombre": "Etapa_Sintetica_243",
+      "duracion_original": 60,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 24
+    },
+    {
+      "id": "E244",
+      "nombre": "Etapa_Sintetica_244",
+      "duracion_original": 54,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E245",
+      "nombre": "Etapa_Sintetica_245",
+      "duracion_original": 19,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E246",
+      "nombre": "Etapa_Sintetica_246",
+      "duracion_original": 45,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E247",
+      "nombre": "Etapa_Sintetica_247",
+      "duracion_original": 42,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E248",
+      "nombre": "Etapa_Sintetica_248",
+      "duracion_original": 16,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E249",
+      "nombre": "Etapa_Sintetica_249",
+      "duracion_original": 19,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E250",
+      "nombre": "Etapa_Sintetica_250",
+      "duracion_original": 33,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E251",
+      "nombre": "Etapa_Sintetica_251",
+      "duracion_original": 33,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E252",
+      "nombre": "Etapa_Sintetica_252",
+      "duracion_original": 43,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E253",
+      "nombre": "Etapa_Sintetica_253",
+      "duracion_original": 50,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E254",
+      "nombre": "Etapa_Sintetica_254",
+      "duracion_original": 34,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E255",
+      "nombre": "Etapa_Sintetica_255",
+      "duracion_original": 36,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E256",
+      "nombre": "Etapa_Sintetica_256",
+      "duracion_original": 27,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E257",
+      "nombre": "Etapa_Sintetica_257",
+      "duracion_original": 38,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E258",
+      "nombre": "Etapa_Sintetica_258",
+      "duracion_original": 30,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E259",
+      "nombre": "Etapa_Sintetica_259",
+      "duracion_original": 22,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E260",
+      "nombre": "Etapa_Sintetica_260",
+      "duracion_original": 32,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E261",
+      "nombre": "Etapa_Sintetica_261",
+      "duracion_original": 42,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E262",
+      "nombre": "Etapa_Sintetica_262",
+      "duracion_original": 35,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E263",
+      "nombre": "Etapa_Sintetica_263",
+      "duracion_original": 33,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E264",
+      "nombre": "Etapa_Sintetica_264",
+      "duracion_original": 27,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E265",
+      "nombre": "Etapa_Sintetica_265",
+      "duracion_original": 27,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E266",
+      "nombre": "Etapa_Sintetica_266",
+      "duracion_original": 41,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 18
+    },
+    {
+      "id": "E267",
+      "nombre": "Etapa_Sintetica_267",
+      "duracion_original": 36,
+      "costo_aceleracion": 10,
+      "reduccion_tiempo": 15
+    },
+    {
+      "id": "E268",
+      "nombre": "Etapa_Sintetica_268",
+      "duracion_original": 44,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E269",
+      "nombre": "Etapa_Sintetica_269",
+      "duracion_original": 15,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E270",
+      "nombre": "Etapa_Sintetica_270",
+      "duracion_original": 52,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E271",
+      "nombre": "Etapa_Sintetica_271",
+      "duracion_original": 54,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 14
+    },
+    {
+      "id": "E272",
+      "nombre": "Etapa_Sintetica_272",
+      "duracion_original": 60,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 19
+    },
+    {
+      "id": "E273",
+      "nombre": "Etapa_Sintetica_273",
+      "duracion_original": 27,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E274",
+      "nombre": "Etapa_Sintetica_274",
+      "duracion_original": 35,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E275",
+      "nombre": "Etapa_Sintetica_275",
+      "duracion_original": 32,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E276",
+      "nombre": "Etapa_Sintetica_276",
+      "duracion_original": 28,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E277",
+      "nombre": "Etapa_Sintetica_277",
+      "duracion_original": 40,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 16
+    },
+    {
+      "id": "E278",
+      "nombre": "Etapa_Sintetica_278",
+      "duracion_original": 45,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E279",
+      "nombre": "Etapa_Sintetica_279",
+      "duracion_original": 59,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 17
+    },
+    {
+      "id": "E280",
+      "nombre": "Etapa_Sintetica_280",
+      "duracion_original": 27,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E281",
+      "nombre": "Etapa_Sintetica_281",
+      "duracion_original": 52,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 20
+    },
+    {
+      "id": "E282",
+      "nombre": "Etapa_Sintetica_282",
+      "duracion_original": 18,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E283",
+      "nombre": "Etapa_Sintetica_283",
+      "duracion_original": 19,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E284",
+      "nombre": "Etapa_Sintetica_284",
+      "duracion_original": 39,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E285",
+      "nombre": "Etapa_Sintetica_285",
+      "duracion_original": 17,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E286",
+      "nombre": "Etapa_Sintetica_286",
+      "duracion_original": 23,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E287",
+      "nombre": "Etapa_Sintetica_287",
+      "duracion_original": 59,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E288",
+      "nombre": "Etapa_Sintetica_288",
+      "duracion_original": 49,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 14
+    },
+    {
+      "id": "E289",
+      "nombre": "Etapa_Sintetica_289",
+      "duracion_original": 33,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E290",
+      "nombre": "Etapa_Sintetica_290",
+      "duracion_original": 53,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E291",
+      "nombre": "Etapa_Sintetica_291",
+      "duracion_original": 45,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 14
+    },
+    {
+      "id": "E292",
+      "nombre": "Etapa_Sintetica_292",
+      "duracion_original": 32,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E293",
+      "nombre": "Etapa_Sintetica_293",
+      "duracion_original": 60,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 26
+    },
+    {
+      "id": "E294",
+      "nombre": "Etapa_Sintetica_294",
+      "duracion_original": 33,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E295",
+      "nombre": "Etapa_Sintetica_295",
+      "duracion_original": 15,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E296",
+      "nombre": "Etapa_Sintetica_296",
+      "duracion_original": 21,
+      "costo_aceleracion": 10,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E297",
+      "nombre": "Etapa_Sintetica_297",
+      "duracion_original": 55,
+      "costo_aceleracion": 10,
+      "reduccion_tiempo": 17
+    },
+    {
+      "id": "E298",
+      "nombre": "Etapa_Sintetica_298",
+      "duracion_original": 60,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 18
+    },
+    {
+      "id": "E299",
+      "nombre": "Etapa_Sintetica_299",
+      "duracion_original": 30,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E300",
+      "nombre": "Etapa_Sintetica_300",
+      "duracion_original": 25,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E301",
+      "nombre": "Etapa_Sintetica_301",
+      "duracion_original": 15,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E302",
+      "nombre": "Etapa_Sintetica_302",
+      "duracion_original": 57,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E303",
+      "nombre": "Etapa_Sintetica_303",
+      "duracion_original": 29,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E304",
+      "nombre": "Etapa_Sintetica_304",
+      "duracion_original": 34,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E305",
+      "nombre": "Etapa_Sintetica_305",
+      "duracion_original": 29,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E306",
+      "nombre": "Etapa_Sintetica_306",
+      "duracion_original": 29,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E307",
+      "nombre": "Etapa_Sintetica_307",
+      "duracion_original": 17,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E308",
+      "nombre": "Etapa_Sintetica_308",
+      "duracion_original": 45,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E309",
+      "nombre": "Etapa_Sintetica_309",
+      "duracion_original": 21,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E310",
+      "nombre": "Etapa_Sintetica_310",
+      "duracion_original": 29,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E311",
+      "nombre": "Etapa_Sintetica_311",
+      "duracion_original": 25,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E312",
+      "nombre": "Etapa_Sintetica_312",
+      "duracion_original": 60,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E313",
+      "nombre": "Etapa_Sintetica_313",
+      "duracion_original": 40,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E314",
+      "nombre": "Etapa_Sintetica_314",
+      "duracion_original": 24,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E315",
+      "nombre": "Etapa_Sintetica_315",
+      "duracion_original": 42,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E316",
+      "nombre": "Etapa_Sintetica_316",
+      "duracion_original": 46,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 15
+    },
+    {
+      "id": "E317",
+      "nombre": "Etapa_Sintetica_317",
+      "duracion_original": 39,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E318",
+      "nombre": "Etapa_Sintetica_318",
+      "duracion_original": 23,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E319",
+      "nombre": "Etapa_Sintetica_319",
+      "duracion_original": 35,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E320",
+      "nombre": "Etapa_Sintetica_320",
+      "duracion_original": 27,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E321",
+      "nombre": "Etapa_Sintetica_321",
+      "duracion_original": 32,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E322",
+      "nombre": "Etapa_Sintetica_322",
+      "duracion_original": 17,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E323",
+      "nombre": "Etapa_Sintetica_323",
+      "duracion_original": 38,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 14
+    },
+    {
+      "id": "E324",
+      "nombre": "Etapa_Sintetica_324",
+      "duracion_original": 52,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E325",
+      "nombre": "Etapa_Sintetica_325",
+      "duracion_original": 27,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E326",
+      "nombre": "Etapa_Sintetica_326",
+      "duracion_original": 15,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E327",
+      "nombre": "Etapa_Sintetica_327",
+      "duracion_original": 46,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E328",
+      "nombre": "Etapa_Sintetica_328",
+      "duracion_original": 30,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E329",
+      "nombre": "Etapa_Sintetica_329",
+      "duracion_original": 24,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E330",
+      "nombre": "Etapa_Sintetica_330",
+      "duracion_original": 52,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E331",
+      "nombre": "Etapa_Sintetica_331",
+      "duracion_original": 57,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 14
+    },
+    {
+      "id": "E332",
+      "nombre": "Etapa_Sintetica_332",
+      "duracion_original": 36,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E333",
+      "nombre": "Etapa_Sintetica_333",
+      "duracion_original": 54,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E334",
+      "nombre": "Etapa_Sintetica_334",
+      "duracion_original": 51,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E335",
+      "nombre": "Etapa_Sintetica_335",
+      "duracion_original": 45,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 15
+    },
+    {
+      "id": "E336",
+      "nombre": "Etapa_Sintetica_336",
+      "duracion_original": 19,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E337",
+      "nombre": "Etapa_Sintetica_337",
+      "duracion_original": 50,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 20
+    },
+    {
+      "id": "E338",
+      "nombre": "Etapa_Sintetica_338",
+      "duracion_original": 58,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E339",
+      "nombre": "Etapa_Sintetica_339",
+      "duracion_original": 60,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo": 24
+    },
+    {
+      "id": "E340",
+      "nombre": "Etapa_Sintetica_340",
+      "duracion_original": 56,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 17
+    },
+    {
+      "id": "E341",
+      "nombre": "Etapa_Sintetica_341",
+      "duracion_original": 60,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 27
+    },
+    {
+      "id": "E342",
+      "nombre": "Etapa_Sintetica_342",
+      "duracion_original": 50,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 22
+    },
+    {
+      "id": "E343",
+      "nombre": "Etapa_Sintetica_343",
+      "duracion_original": 23,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E344",
+      "nombre": "Etapa_Sintetica_344",
+      "duracion_original": 46,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E345",
+      "nombre": "Etapa_Sintetica_345",
+      "duracion_original": 39,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 15
+    },
+    {
+      "id": "E346",
+      "nombre": "Etapa_Sintetica_346",
+      "duracion_original": 43,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 17
+    },
+    {
+      "id": "E347",
+      "nombre": "Etapa_Sintetica_347",
+      "duracion_original": 47,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E348",
+      "nombre": "Etapa_Sintetica_348",
+      "duracion_original": 37,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E349",
+      "nombre": "Etapa_Sintetica_349",
+      "duracion_original": 23,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E350",
+      "nombre": "Etapa_Sintetica_350",
+      "duracion_original": 57,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E351",
+      "nombre": "Etapa_Sintetica_351",
+      "duracion_original": 17,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E352",
+      "nombre": "Etapa_Sintetica_352",
+      "duracion_original": 33,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E353",
+      "nombre": "Etapa_Sintetica_353",
+      "duracion_original": 45,
+      "costo_aceleracion": 10,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E354",
+      "nombre": "Etapa_Sintetica_354",
+      "duracion_original": 27,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E355",
+      "nombre": "Etapa_Sintetica_355",
+      "duracion_original": 52,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 20
+    },
+    {
+      "id": "E356",
+      "nombre": "Etapa_Sintetica_356",
+      "duracion_original": 24,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E357",
+      "nombre": "Etapa_Sintetica_357",
+      "duracion_original": 55,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E358",
+      "nombre": "Etapa_Sintetica_358",
+      "duracion_original": 37,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E359",
+      "nombre": "Etapa_Sintetica_359",
+      "duracion_original": 27,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E360",
+      "nombre": "Etapa_Sintetica_360",
+      "duracion_original": 46,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E361",
+      "nombre": "Etapa_Sintetica_361",
+      "duracion_original": 48,
+      "costo_aceleracion": 17,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E362",
+      "nombre": "Etapa_Sintetica_362",
+      "duracion_original": 49,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E363",
+      "nombre": "Etapa_Sintetica_363",
+      "duracion_original": 55,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E364",
+      "nombre": "Etapa_Sintetica_364",
+      "duracion_original": 28,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E365",
+      "nombre": "Etapa_Sintetica_365",
+      "duracion_original": 54,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 21
+    },
+    {
+      "id": "E366",
+      "nombre": "Etapa_Sintetica_366",
+      "duracion_original": 60,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 12
+    },
+    {
+      "id": "E367",
+      "nombre": "Etapa_Sintetica_367",
+      "duracion_original": 59,
+      "costo_aceleracion": 23,
+      "reduccion_tiempo": 26
+    },
+    {
+      "id": "E368",
+      "nombre": "Etapa_Sintetica_368",
+      "duracion_original": 22,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E369",
+      "nombre": "Etapa_Sintetica_369",
+      "duracion_original": 49,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 15
+    },
+    {
+      "id": "E370",
+      "nombre": "Etapa_Sintetica_370",
+      "duracion_original": 56,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E371",
+      "nombre": "Etapa_Sintetica_371",
+      "duracion_original": 18,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E372",
+      "nombre": "Etapa_Sintetica_372",
+      "duracion_original": 41,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E373",
+      "nombre": "Etapa_Sintetica_373",
+      "duracion_original": 20,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E374",
+      "nombre": "Etapa_Sintetica_374",
+      "duracion_original": 60,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 27
+    },
+    {
+      "id": "E375",
+      "nombre": "Etapa_Sintetica_375",
+      "duracion_original": 33,
+      "costo_aceleracion": 20,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E376",
+      "nombre": "Etapa_Sintetica_376",
+      "duracion_original": 40,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E377",
+      "nombre": "Etapa_Sintetica_377",
+      "duracion_original": 36,
+      "costo_aceleracion": 24,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E378",
+      "nombre": "Etapa_Sintetica_378",
+      "duracion_original": 30,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 11
+    },
+    {
+      "id": "E379",
+      "nombre": "Etapa_Sintetica_379",
+      "duracion_original": 60,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E380",
+      "nombre": "Etapa_Sintetica_380",
+      "duracion_original": 20,
+      "costo_aceleracion": 25,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E381",
+      "nombre": "Etapa_Sintetica_381",
+      "duracion_original": 48,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 14
+    },
+    {
+      "id": "E382",
+      "nombre": "Etapa_Sintetica_382",
+      "duracion_original": 33,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 9
+    },
+    {
+      "id": "E383",
+      "nombre": "Etapa_Sintetica_383",
+      "duracion_original": 19,
+      "costo_aceleracion": 19,
+      "reduccion_tiempo": 6
+    },
+    {
+      "id": "E384",
+      "nombre": "Etapa_Sintetica_384",
+      "duracion_original": 32,
+      "costo_aceleracion": 16,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E385",
+      "nombre": "Etapa_Sintetica_385",
+      "duracion_original": 17,
+      "costo_aceleracion": 11,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E386",
+      "nombre": "Etapa_Sintetica_386",
+      "duracion_original": 18,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E387",
+      "nombre": "Etapa_Sintetica_387",
+      "duracion_original": 53,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E388",
+      "nombre": "Etapa_Sintetica_388",
+      "duracion_original": 27,
+      "costo_aceleracion": 15,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E389",
+      "nombre": "Etapa_Sintetica_389",
+      "duracion_original": 30,
+      "costo_aceleracion": 14,
+      "reduccion_tiempo": 8
+    },
+    {
+      "id": "E390",
+      "nombre": "Etapa_Sintetica_390",
+      "duracion_original": 16,
+      "costo_aceleracion": 21,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E391",
+      "nombre": "Etapa_Sintetica_391",
+      "duracion_original": 30,
+      "costo_aceleracion": 12,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E392",
+      "nombre": "Etapa_Sintetica_392",
+      "duracion_original": 37,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 3
+    },
+    {
+      "id": "E393",
+      "nombre": "Etapa_Sintetica_393",
+      "duracion_original": 58,
+      "costo_aceleracion": 22,
+      "reduccion_tiempo": 7
+    },
+    {
+      "id": "E394",
+      "nombre": "Etapa_Sintetica_394",
+      "duracion_original": 48,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo": 2
+    },
+    {
+      "id": "E395",
+      "nombre": "Etapa_Sintetica_395",
+      "duracion_original": 46,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo": 10
+    },
+    {
+      "id": "E396",
+      "nombre": "Etapa_Sintetica_396",
+      "duracion_original": 53,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo": 13
+    },
+    {
+      "id": "E397",
+      "nombre": "Etapa_Sintetica_397",
+      "duracion_original": 33,
+      "costo_aceleracion": 9,
+      "reduccion_tiempo": 1
+    },
+    {
+      "id": "E398",
+      "nombre": "Etapa_Sintetica_398",
+      "duracion_original": 30,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 4
+    },
+    {
+      "id": "E399",
+      "nombre": "Etapa_Sintetica_399",
+      "duracion_original": 19,
+      "costo_aceleracion": 13,
+      "reduccion_tiempo": 5
+    },
+    {
+      "id": "E400",
+      "nombre": "Etapa_Sintetica_400",
+      "duracion_original": 35,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo": 13
+    }
+  ],
+  "flujo": [
+    {
+      "origen": "E001",
+      "destino": "E002"
+    },
+    {
+      "origen": "E002",
+      "destino": "E003"
+    },
+    {
+      "origen": "E002",
+      "destino": "E004"
+    },
+    {
+      "origen": "E001",
+      "destino": "E005"
+    },
+    {
+      "origen": "E003",
+      "destino": "E006"
+    },
+    {
+      "origen": "E004",
+      "destino": "E007"
+    },
+    {
+      "origen": "E007",
+      "destino": "E008"
+    },
+    {
+      "origen": "E008",
+      "destino": "E009"
+    },
+    {
+      "origen": "E009",
+      "destino": "E010"
+    },
+    {
+      "origen": "E009",
+      "destino": "E011"
+    },
+    {
+      "origen": "E007",
+      "destino": "E012"
+    },
+    {
+      "origen": "E009",
+      "destino": "E013"
+    },
+    {
+      "origen": "E010",
+      "destino": "E014"
+    },
+    {
+      "origen": "E010",
+      "destino": "E015"
+    },
+    {
+      "origen": "E015",
+      "destino": "E016"
+    },
+    {
+      "origen": "E012",
+      "destino": "E017"
+    },
+    {
+      "origen": "E014",
+      "destino": "E018"
+    },
+    {
+      "origen": "E018",
+      "destino": "E019"
+    },
+    {
+      "origen": "E015",
+      "destino": "E020"
+    },
+    {
+      "origen": "E017",
+      "destino": "E021"
+    },
+    {
+      "origen": "E018",
+      "destino": "E022"
+    },
+    {
+      "origen": "E018",
+      "destino": "E023"
+    },
+    {
+      "origen": "E022",
+      "destino": "E024"
+    },
+    {
+      "origen": "E021",
+      "destino": "E025"
+    },
+    {
+      "origen": "E025",
+      "destino": "E026"
+    },
+    {
+      "origen": "E022",
+      "destino": "E027"
+    },
+    {
+      "origen": "E024",
+      "destino": "E028"
+    },
+    {
+      "origen": "E028",
+      "destino": "E029"
+    },
+    {
+      "origen": "E028",
+      "destino": "E030"
+    },
+    {
+      "origen": "E027",
+      "destino": "E031"
+    },
+    {
+      "origen": "E031",
+      "destino": "E032"
+    },
+    {
+      "origen": "E032",
+      "destino": "E033"
+    },
+    {
+      "origen": "E029",
+      "destino": "E034"
+    },
+    {
+      "origen": "E034",
+      "destino": "E035"
+    },
+    {
+      "origen": "E034",
+      "destino": "E036"
+    },
+    {
+      "origen": "E034",
+      "destino": "E037"
+    },
+    {
+      "origen": "E036",
+      "destino": "E038"
+    },
+    {
+      "origen": "E038",
+      "destino": "E039"
+    },
+    {
+      "origen": "E038",
+      "destino": "E040"
+    },
+    {
+      "origen": "E038",
+      "destino": "E041"
+    },
+    {
+      "origen": "E040",
+      "destino": "E042"
+    },
+    {
+      "origen": "E042",
+      "destino": "E043"
+    },
+    {
+      "origen": "E043",
+      "destino": "E044"
+    },
+    {
+      "origen": "E040",
+      "destino": "E045"
+    },
+    {
+      "origen": "E043",
+      "destino": "E046"
+    },
+    {
+      "origen": "E045",
+      "destino": "E047"
+    },
+    {
+      "origen": "E045",
+      "destino": "E048"
+    },
+    {
+      "origen": "E045",
+      "destino": "E049"
+    },
+    {
+      "origen": "E046",
+      "destino": "E050"
+    },
+    {
+      "origen": "E050",
+      "destino": "E051"
+    },
+    {
+      "origen": "E049",
+      "destino": "E052"
+    },
+    {
+      "origen": "E052",
+      "destino": "E053"
+    },
+    {
+      "origen": "E051",
+      "destino": "E054"
+    },
+    {
+      "origen": "E054",
+      "destino": "E055"
+    },
+    {
+      "origen": "E054",
+      "destino": "E056"
+    },
+    {
+      "origen": "E054",
+      "destino": "E057"
+    },
+    {
+      "origen": "E055",
+      "destino": "E058"
+    },
+    {
+      "origen": "E056",
+      "destino": "E059"
+    },
+    {
+      "origen": "E055",
+      "destino": "E060"
+    },
+    {
+      "origen": "E059",
+      "destino": "E061"
+    },
+    {
+      "origen": "E060",
+      "destino": "E062"
+    },
+    {
+      "origen": "E059",
+      "destino": "E063"
+    },
+    {
+      "origen": "E063",
+      "destino": "E064"
+    },
+    {
+      "origen": "E063",
+      "destino": "E065"
+    },
+    {
+      "origen": "E061",
+      "destino": "E066"
+    },
+    {
+      "origen": "E066",
+      "destino": "E067"
+    },
+    {
+      "origen": "E063",
+      "destino": "E068"
+    },
+    {
+      "origen": "E068",
+      "destino": "E069"
+    },
+    {
+      "origen": "E068",
+      "destino": "E070"
+    },
+    {
+      "origen": "E070",
+      "destino": "E071"
+    },
+    {
+      "origen": "E068",
+      "destino": "E072"
+    },
+    {
+      "origen": "E069",
+      "destino": "E073"
+    },
+    {
+      "origen": "E070",
+      "destino": "E074"
+    },
+    {
+      "origen": "E070",
+      "destino": "E075"
+    },
+    {
+      "origen": "E072",
+      "destino": "E076"
+    },
+    {
+      "origen": "E076",
+      "destino": "E077"
+    },
+    {
+      "origen": "E073",
+      "destino": "E078"
+    },
+    {
+      "origen": "E074",
+      "destino": "E079"
+    },
+    {
+      "origen": "E075",
+      "destino": "E080"
+    },
+    {
+      "origen": "E080",
+      "destino": "E081"
+    },
+    {
+      "origen": "E077",
+      "destino": "E082"
+    },
+    {
+      "origen": "E079",
+      "destino": "E083"
+    },
+    {
+      "origen": "E082",
+      "destino": "E084"
+    },
+    {
+      "origen": "E081",
+      "destino": "E085"
+    },
+    {
+      "origen": "E084",
+      "destino": "E086"
+    },
+    {
+      "origen": "E086",
+      "destino": "E087"
+    },
+    {
+      "origen": "E084",
+      "destino": "E088"
+    },
+    {
+      "origen": "E087",
+      "destino": "E089"
+    },
+    {
+      "origen": "E085",
+      "destino": "E090"
+    },
+    {
+      "origen": "E086",
+      "destino": "E091"
+    },
+    {
+      "origen": "E089",
+      "destino": "E092"
+    },
+    {
+      "origen": "E092",
+      "destino": "E093"
+    },
+    {
+      "origen": "E092",
+      "destino": "E094"
+    },
+    {
+      "origen": "E094",
+      "destino": "E095"
+    },
+    {
+      "origen": "E093",
+      "destino": "E096"
+    },
+    {
+      "origen": "E093",
+      "destino": "E097"
+    },
+    {
+      "origen": "E095",
+      "destino": "E098"
+    },
+    {
+      "origen": "E098",
+      "destino": "E099"
+    },
+    {
+      "origen": "E097",
+      "destino": "E100"
+    },
+    {
+      "origen": "E097",
+      "destino": "E101"
+    },
+    {
+      "origen": "E099",
+      "destino": "E102"
+    },
+    {
+      "origen": "E102",
+      "destino": "E103"
+    },
+    {
+      "origen": "E101",
+      "destino": "E104"
+    },
+    {
+      "origen": "E101",
+      "destino": "E105"
+    },
+    {
+      "origen": "E104",
+      "destino": "E106"
+    },
+    {
+      "origen": "E104",
+      "destino": "E107"
+    },
+    {
+      "origen": "E106",
+      "destino": "E108"
+    },
+    {
+      "origen": "E107",
+      "destino": "E109"
+    },
+    {
+      "origen": "E109",
+      "destino": "E110"
+    },
+    {
+      "origen": "E108",
+      "destino": "E111"
+    },
+    {
+      "origen": "E110",
+      "destino": "E112"
+    },
+    {
+      "origen": "E108",
+      "destino": "E113"
+    },
+    {
+      "origen": "E113",
+      "destino": "E114"
+    },
+    {
+      "origen": "E114",
+      "destino": "E115"
+    },
+    {
+      "origen": "E113",
+      "destino": "E116"
+    },
+    {
+      "origen": "E115",
+      "destino": "E117"
+    },
+    {
+      "origen": "E115",
+      "destino": "E118"
+    },
+    {
+      "origen": "E116",
+      "destino": "E119"
+    },
+    {
+      "origen": "E118",
+      "destino": "E120"
+    },
+    {
+      "origen": "E119",
+      "destino": "E121"
+    },
+    {
+      "origen": "E118",
+      "destino": "E122"
+    },
+    {
+      "origen": "E118",
+      "destino": "E123"
+    },
+    {
+      "origen": "E119",
+      "destino": "E124"
+    },
+    {
+      "origen": "E122",
+      "destino": "E125"
+    },
+    {
+      "origen": "E121",
+      "destino": "E126"
+    },
+    {
+      "origen": "E125",
+      "destino": "E127"
+    },
+    {
+      "origen": "E127",
+      "destino": "E128"
+    },
+    {
+      "origen": "E127",
+      "destino": "E129"
+    },
+    {
+      "origen": "E126",
+      "destino": "E130"
+    },
+    {
+      "origen": "E126",
+      "destino": "E131"
+    },
+    {
+      "origen": "E130",
+      "destino": "E132"
+    },
+    {
+      "origen": "E131",
+      "destino": "E133"
+    },
+    {
+      "origen": "E130",
+      "destino": "E134"
+    },
+    {
+      "origen": "E130",
+      "destino": "E135"
+    },
+    {
+      "origen": "E132",
+      "destino": "E136"
+    },
+    {
+      "origen": "E135",
+      "destino": "E137"
+    },
+    {
+      "origen": "E134",
+      "destino": "E138"
+    },
+    {
+      "origen": "E134",
+      "destino": "E139"
+    },
+    {
+      "origen": "E139",
+      "destino": "E140"
+    },
+    {
+      "origen": "E136",
+      "destino": "E141"
+    },
+    {
+      "origen": "E141",
+      "destino": "E142"
+    },
+    {
+      "origen": "E139",
+      "destino": "E143"
+    },
+    {
+      "origen": "E141",
+      "destino": "E144"
+    },
+    {
+      "origen": "E141",
+      "destino": "E145"
+    },
+    {
+      "origen": "E145",
+      "destino": "E146"
+    },
+    {
+      "origen": "E144",
+      "destino": "E147"
+    },
+    {
+      "origen": "E143",
+      "destino": "E148"
+    },
+    {
+      "origen": "E144",
+      "destino": "E149"
+    },
+    {
+      "origen": "E146",
+      "destino": "E150"
+    },
+    {
+      "origen": "E146",
+      "destino": "E151"
+    },
+    {
+      "origen": "E149",
+      "destino": "E152"
+    },
+    {
+      "origen": "E150",
+      "destino": "E153"
+    },
+    {
+      "origen": "E152",
+      "destino": "E154"
+    },
+    {
+      "origen": "E152",
+      "destino": "E155"
+    },
+    {
+      "origen": "E153",
+      "destino": "E156"
+    },
+    {
+      "origen": "E156",
+      "destino": "E157"
+    },
+    {
+      "origen": "E157",
+      "destino": "E158"
+    },
+    {
+      "origen": "E154",
+      "destino": "E159"
+    },
+    {
+      "origen": "E159",
+      "destino": "E160"
+    },
+    {
+      "origen": "E157",
+      "destino": "E161"
+    },
+    {
+      "origen": "E161",
+      "destino": "E162"
+    },
+    {
+      "origen": "E162",
+      "destino": "E163"
+    },
+    {
+      "origen": "E163",
+      "destino": "E164"
+    },
+    {
+      "origen": "E164",
+      "destino": "E165"
+    },
+    {
+      "origen": "E165",
+      "destino": "E166"
+    },
+    {
+      "origen": "E162",
+      "destino": "E167"
+    },
+    {
+      "origen": "E167",
+      "destino": "E168"
+    },
+    {
+      "origen": "E166",
+      "destino": "E169"
+    },
+    {
+      "origen": "E165",
+      "destino": "E170"
+    },
+    {
+      "origen": "E168",
+      "destino": "E171"
+    },
+    {
+      "origen": "E168",
+      "destino": "E172"
+    },
+    {
+      "origen": "E171",
+      "destino": "E173"
+    },
+    {
+      "origen": "E173",
+      "destino": "E174"
+    },
+    {
+      "origen": "E172",
+      "destino": "E175"
+    },
+    {
+      "origen": "E174",
+      "destino": "E176"
+    },
+    {
+      "origen": "E174",
+      "destino": "E177"
+    },
+    {
+      "origen": "E176",
+      "destino": "E178"
+    },
+    {
+      "origen": "E178",
+      "destino": "E179"
+    },
+    {
+      "origen": "E176",
+      "destino": "E180"
+    },
+    {
+      "origen": "E177",
+      "destino": "E181"
+    },
+    {
+      "origen": "E179",
+      "destino": "E182"
+    },
+    {
+      "origen": "E181",
+      "destino": "E183"
+    },
+    {
+      "origen": "E181",
+      "destino": "E184"
+    },
+    {
+      "origen": "E184",
+      "destino": "E185"
+    },
+    {
+      "origen": "E184",
+      "destino": "E186"
+    },
+    {
+      "origen": "E186",
+      "destino": "E187"
+    },
+    {
+      "origen": "E185",
+      "destino": "E188"
+    },
+    {
+      "origen": "E184",
+      "destino": "E189"
+    },
+    {
+      "origen": "E187",
+      "destino": "E190"
+    },
+    {
+      "origen": "E187",
+      "destino": "E191"
+    },
+    {
+      "origen": "E187",
+      "destino": "E192"
+    },
+    {
+      "origen": "E189",
+      "destino": "E193"
+    },
+    {
+      "origen": "E190",
+      "destino": "E194"
+    },
+    {
+      "origen": "E191",
+      "destino": "E195"
+    },
+    {
+      "origen": "E195",
+      "destino": "E196"
+    },
+    {
+      "origen": "E194",
+      "destino": "E197"
+    },
+    {
+      "origen": "E194",
+      "destino": "E198"
+    },
+    {
+      "origen": "E194",
+      "destino": "E199"
+    },
+    {
+      "origen": "E197",
+      "destino": "E200"
+    },
+    {
+      "origen": "E198",
+      "destino": "E201"
+    },
+    {
+      "origen": "E197",
+      "destino": "E202"
+    },
+    {
+      "origen": "E200",
+      "destino": "E203"
+    },
+    {
+      "origen": "E202",
+      "destino": "E204"
+    },
+    {
+      "origen": "E203",
+      "destino": "E205"
+    },
+    {
+      "origen": "E205",
+      "destino": "E206"
+    },
+    {
+      "origen": "E205",
+      "destino": "E207"
+    },
+    {
+      "origen": "E204",
+      "destino": "E208"
+    },
+    {
+      "origen": "E204",
+      "destino": "E209"
+    },
+    {
+      "origen": "E209",
+      "destino": "E210"
+    },
+    {
+      "origen": "E207",
+      "destino": "E211"
+    },
+    {
+      "origen": "E209",
+      "destino": "E212"
+    },
+    {
+      "origen": "E210",
+      "destino": "E213"
+    },
+    {
+      "origen": "E212",
+      "destino": "E214"
+    },
+    {
+      "origen": "E210",
+      "destino": "E215"
+    },
+    {
+      "origen": "E211",
+      "destino": "E216"
+    },
+    {
+      "origen": "E213",
+      "destino": "E217"
+    },
+    {
+      "origen": "E214",
+      "destino": "E218"
+    },
+    {
+      "origen": "E218",
+      "destino": "E219"
+    },
+    {
+      "origen": "E216",
+      "destino": "E220"
+    },
+    {
+      "origen": "E220",
+      "destino": "E221"
+    },
+    {
+      "origen": "E221",
+      "destino": "E222"
+    },
+    {
+      "origen": "E220",
+      "destino": "E223"
+    },
+    {
+      "origen": "E221",
+      "destino": "E224"
+    },
+    {
+      "origen": "E222",
+      "destino": "E225"
+    },
+    {
+      "origen": "E221",
+      "destino": "E226"
+    },
+    {
+      "origen": "E222",
+      "destino": "E227"
+    },
+    {
+      "origen": "E227",
+      "destino": "E228"
+    },
+    {
+      "origen": "E224",
+      "destino": "E229"
+    },
+    {
+      "origen": "E228",
+      "destino": "E230"
+    },
+    {
+      "origen": "E228",
+      "destino": "E231"
+    },
+    {
+      "origen": "E231",
+      "destino": "E232"
+    },
+    {
+      "origen": "E230",
+      "destino": "E233"
+    },
+    {
+      "origen": "E231",
+      "destino": "E234"
+    },
+    {
+      "origen": "E234",
+      "destino": "E235"
+    },
+    {
+      "origen": "E232",
+      "destino": "E236"
+    },
+    {
+      "origen": "E234",
+      "destino": "E237"
+    },
+    {
+      "origen": "E233",
+      "destino": "E238"
+    },
+    {
+      "origen": "E234",
+      "destino": "E239"
+    },
+    {
+      "origen": "E238",
+      "destino": "E240"
+    },
+    {
+      "origen": "E240",
+      "destino": "E241"
+    },
+    {
+      "origen": "E237",
+      "destino": "E242"
+    },
+    {
+      "origen": "E242",
+      "destino": "E243"
+    },
+    {
+      "origen": "E242",
+      "destino": "E244"
+    },
+    {
+      "origen": "E243",
+      "destino": "E245"
+    },
+    {
+      "origen": "E242",
+      "destino": "E246"
+    },
+    {
+      "origen": "E242",
+      "destino": "E247"
+    },
+    {
+      "origen": "E246",
+      "destino": "E248"
+    },
+    {
+      "origen": "E248",
+      "destino": "E249"
+    },
+    {
+      "origen": "E247",
+      "destino": "E250"
+    },
+    {
+      "origen": "E249",
+      "destino": "E251"
+    },
+    {
+      "origen": "E249",
+      "destino": "E252"
+    },
+    {
+      "origen": "E250",
+      "destino": "E253"
+    },
+    {
+      "origen": "E253",
+      "destino": "E254"
+    },
+    {
+      "origen": "E250",
+      "destino": "E255"
+    },
+    {
+      "origen": "E251",
+      "destino": "E256"
+    },
+    {
+      "origen": "E255",
+      "destino": "E257"
+    },
+    {
+      "origen": "E257",
+      "destino": "E258"
+    },
+    {
+      "origen": "E258",
+      "destino": "E259"
+    },
+    {
+      "origen": "E258",
+      "destino": "E260"
+    },
+    {
+      "origen": "E257",
+      "destino": "E261"
+    },
+    {
+      "origen": "E259",
+      "destino": "E262"
+    },
+    {
+      "origen": "E262",
+      "destino": "E263"
+    },
+    {
+      "origen": "E263",
+      "destino": "E264"
+    },
+    {
+      "origen": "E260",
+      "destino": "E265"
+    },
+    {
+      "origen": "E261",
+      "destino": "E266"
+    },
+    {
+      "origen": "E264",
+      "destino": "E267"
+    },
+    {
+      "origen": "E264",
+      "destino": "E268"
+    },
+    {
+      "origen": "E265",
+      "destino": "E269"
+    },
+    {
+      "origen": "E267",
+      "destino": "E270"
+    },
+    {
+      "origen": "E266",
+      "destino": "E271"
+    },
+    {
+      "origen": "E268",
+      "destino": "E272"
+    },
+    {
+      "origen": "E268",
+      "destino": "E273"
+    },
+    {
+      "origen": "E272",
+      "destino": "E274"
+    },
+    {
+      "origen": "E274",
+      "destino": "E275"
+    },
+    {
+      "origen": "E271",
+      "destino": "E276"
+    },
+    {
+      "origen": "E274",
+      "destino": "E277"
+    },
+    {
+      "origen": "E277",
+      "destino": "E278"
+    },
+    {
+      "origen": "E274",
+      "destino": "E279"
+    },
+    {
+      "origen": "E279",
+      "destino": "E280"
+    },
+    {
+      "origen": "E278",
+      "destino": "E281"
+    },
+    {
+      "origen": "E280",
+      "destino": "E282"
+    },
+    {
+      "origen": "E281",
+      "destino": "E283"
+    },
+    {
+      "origen": "E279",
+      "destino": "E284"
+    },
+    {
+      "origen": "E283",
+      "destino": "E285"
+    },
+    {
+      "origen": "E283",
+      "destino": "E286"
+    },
+    {
+      "origen": "E283",
+      "destino": "E287"
+    },
+    {
+      "origen": "E287",
+      "destino": "E288"
+    },
+    {
+      "origen": "E288",
+      "destino": "E289"
+    },
+    {
+      "origen": "E288",
+      "destino": "E290"
+    },
+    {
+      "origen": "E289",
+      "destino": "E291"
+    },
+    {
+      "origen": "E287",
+      "destino": "E292"
+    },
+    {
+      "origen": "E289",
+      "destino": "E293"
+    },
+    {
+      "origen": "E291",
+      "destino": "E294"
+    },
+    {
+      "origen": "E293",
+      "destino": "E295"
+    },
+    {
+      "origen": "E294",
+      "destino": "E296"
+    },
+    {
+      "origen": "E294",
+      "destino": "E297"
+    },
+    {
+      "origen": "E293",
+      "destino": "E298"
+    },
+    {
+      "origen": "E298",
+      "destino": "E299"
+    },
+    {
+      "origen": "E295",
+      "destino": "E300"
+    },
+    {
+      "origen": "E299",
+      "destino": "E301"
+    },
+    {
+      "origen": "E297",
+      "destino": "E302"
+    },
+    {
+      "origen": "E298",
+      "destino": "E303"
+    },
+    {
+      "origen": "E299",
+      "destino": "E304"
+    },
+    {
+      "origen": "E304",
+      "destino": "E305"
+    },
+    {
+      "origen": "E301",
+      "destino": "E306"
+    },
+    {
+      "origen": "E303",
+      "destino": "E307"
+    },
+    {
+      "origen": "E306",
+      "destino": "E308"
+    },
+    {
+      "origen": "E305",
+      "destino": "E309"
+    },
+    {
+      "origen": "E305",
+      "destino": "E310"
+    },
+    {
+      "origen": "E307",
+      "destino": "E311"
+    },
+    {
+      "origen": "E308",
+      "destino": "E312"
+    },
+    {
+      "origen": "E309",
+      "destino": "E313"
+    },
+    {
+      "origen": "E312",
+      "destino": "E314"
+    },
+    {
+      "origen": "E310",
+      "destino": "E315"
+    },
+    {
+      "origen": "E313",
+      "destino": "E316"
+    },
+    {
+      "origen": "E312",
+      "destino": "E317"
+    },
+    {
+      "origen": "E313",
+      "destino": "E318"
+    },
+    {
+      "origen": "E316",
+      "destino": "E319"
+    },
+    {
+      "origen": "E315",
+      "destino": "E320"
+    },
+    {
+      "origen": "E319",
+      "destino": "E321"
+    },
+    {
+      "origen": "E319",
+      "destino": "E322"
+    },
+    {
+      "origen": "E322",
+      "destino": "E323"
+    },
+    {
+      "origen": "E323",
+      "destino": "E324"
+    },
+    {
+      "origen": "E322",
+      "destino": "E325"
+    },
+    {
+      "origen": "E323",
+      "destino": "E326"
+    },
+    {
+      "origen": "E326",
+      "destino": "E327"
+    },
+    {
+      "origen": "E326",
+      "destino": "E328"
+    },
+    {
+      "origen": "E325",
+      "destino": "E329"
+    },
+    {
+      "origen": "E325",
+      "destino": "E330"
+    },
+    {
+      "origen": "E329",
+      "destino": "E331"
+    },
+    {
+      "origen": "E331",
+      "destino": "E332"
+    },
+    {
+      "origen": "E329",
+      "destino": "E333"
+    },
+    {
+      "origen": "E329",
+      "destino": "E334"
+    },
+    {
+      "origen": "E333",
+      "destino": "E335"
+    },
+    {
+      "origen": "E331",
+      "destino": "E336"
+    },
+    {
+      "origen": "E336",
+      "destino": "E337"
+    },
+    {
+      "origen": "E335",
+      "destino": "E338"
+    },
+    {
+      "origen": "E337",
+      "destino": "E339"
+    },
+    {
+      "origen": "E338",
+      "destino": "E340"
+    },
+    {
+      "origen": "E336",
+      "destino": "E341"
+    },
+    {
+      "origen": "E341",
+      "destino": "E342"
+    },
+    {
+      "origen": "E338",
+      "destino": "E343"
+    },
+    {
+      "origen": "E343",
+      "destino": "E344"
+    },
+    {
+      "origen": "E341",
+      "destino": "E345"
+    },
+    {
+      "origen": "E344",
+      "destino": "E346"
+    },
+    {
+      "origen": "E344",
+      "destino": "E347"
+    },
+    {
+      "origen": "E344",
+      "destino": "E348"
+    },
+    {
+      "origen": "E345",
+      "destino": "E349"
+    },
+    {
+      "origen": "E349",
+      "destino": "E350"
+    },
+    {
+      "origen": "E348",
+      "destino": "E351"
+    },
+    {
+      "origen": "E347",
+      "destino": "E352"
+    },
+    {
+      "origen": "E348",
+      "destino": "E353"
+    },
+    {
+      "origen": "E352",
+      "destino": "E354"
+    },
+    {
+      "origen": "E354",
+      "destino": "E355"
+    },
+    {
+      "origen": "E353",
+      "destino": "E356"
+    },
+    {
+      "origen": "E352",
+      "destino": "E357"
+    },
+    {
+      "origen": "E353",
+      "destino": "E358"
+    },
+    {
+      "origen": "E354",
+      "destino": "E359"
+    },
+    {
+      "origen": "E357",
+      "destino": "E360"
+    },
+    {
+      "origen": "E356",
+      "destino": "E361"
+    },
+    {
+      "origen": "E358",
+      "destino": "E362"
+    },
+    {
+      "origen": "E362",
+      "destino": "E363"
+    },
+    {
+      "origen": "E362",
+      "destino": "E364"
+    },
+    {
+      "origen": "E363",
+      "destino": "E365"
+    },
+    {
+      "origen": "E365",
+      "destino": "E366"
+    },
+    {
+      "origen": "E366",
+      "destino": "E367"
+    },
+    {
+      "origen": "E366",
+      "destino": "E368"
+    },
+    {
+      "origen": "E368",
+      "destino": "E369"
+    },
+    {
+      "origen": "E369",
+      "destino": "E370"
+    },
+    {
+      "origen": "E370",
+      "destino": "E371"
+    },
+    {
+      "origen": "E370",
+      "destino": "E372"
+    },
+    {
+      "origen": "E372",
+      "destino": "E373"
+    },
+    {
+      "origen": "E372",
+      "destino": "E374"
+    },
+    {
+      "origen": "E373",
+      "destino": "E375"
+    },
+    {
+      "origen": "E373",
+      "destino": "E376"
+    },
+    {
+      "origen": "E373",
+      "destino": "E377"
+    },
+    {
+      "origen": "E377",
+      "destino": "E378"
+    },
+    {
+      "origen": "E374",
+      "destino": "E379"
+    },
+    {
+      "origen": "E376",
+      "destino": "E380"
+    },
+    {
+      "origen": "E377",
+      "destino": "E381"
+    },
+    {
+      "origen": "E381",
+      "destino": "E382"
+    },
+    {
+      "origen": "E380",
+      "destino": "E383"
+    },
+    {
+      "origen": "E379",
+      "destino": "E384"
+    },
+    {
+      "origen": "E383",
+      "destino": "E385"
+    },
+    {
+      "origen": "E382",
+      "destino": "E386"
+    },
+    {
+      "origen": "E382",
+      "destino": "E387"
+    },
+    {
+      "origen": "E386",
+      "destino": "E388"
+    },
+    {
+      "origen": "E386",
+      "destino": "E389"
+    },
+    {
+      "origen": "E385",
+      "destino": "E390"
+    },
+    {
+      "origen": "E388",
+      "destino": "E391"
+    },
+    {
+      "origen": "E387",
+      "destino": "E392"
+    },
+    {
+      "origen": "E388",
+      "destino": "E393"
+    },
+    {
+      "origen": "E392",
+      "destino": "E394"
+    },
+    {
+      "origen": "E394",
+      "destino": "E395"
+    },
+    {
+      "origen": "E392",
+      "destino": "E396"
+    },
+    {
+      "origen": "E392",
+      "destino": "E397"
+    },
+    {
+      "origen": "E393",
+      "destino": "E398"
+    },
+    {
+      "origen": "E395",
+      "destino": "E399"
+    },
+    {
+      "origen": "E397",
+      "destino": "E400"
+    },
+    {
+      "origen": "E233",
+      "destino": "E285"
+    },
+    {
+      "origen": "E139",
+      "destino": "E145"
+    },
+    {
+      "origen": "E120",
+      "destino": "E139"
+    },
+    {
+      "origen": "E286",
+      "destino": "E354"
+    },
+    {
+      "origen": "E179",
+      "destino": "E242"
+    },
+    {
+      "origen": "E190",
+      "destino": "E195"
+    },
+    {
+      "origen": "E299",
+      "destino": "E327"
+    },
+    {
+      "origen": "E215",
+      "destino": "E276"
+    },
+    {
+      "origen": "E016",
+      "destino": "E060"
+    },
+    {
+      "origen": "E341",
+      "destino": "E382"
+    },
+    {
+      "origen": "E067",
+      "destino": "E108"
+    },
+    {
+      "origen": "E042",
+      "destino": "E100"
+    },
+    {
+      "origen": "E069",
+      "destino": "E125"
+    },
+    {
+      "origen": "E062",
+      "destino": "E075"
+    },
+    {
+      "origen": "E295",
+      "destino": "E375"
+    },
+    {
+      "origen": "E354",
+      "destino": "E377"
+    },
+    {
+      "origen": "E233",
+      "destino": "E321"
+    },
+    {
+      "origen": "E045",
+      "destino": "E247"
+    },
+    {
+      "origen": "E209",
+      "destino": "E235"
+    },
+    {
+      "origen": "E171",
+      "destino": "E261"
+    },
+    {
+      "origen": "E336",
+      "destino": "E397"
+    },
+    {
+      "origen": "E373",
+      "destino": "E399"
+    },
+    {
+      "origen": "E292",
+      "destino": "E350"
+    },
+    {
+      "origen": "E173",
+      "destino": "E209"
+    },
+    {
+      "origen": "E003",
+      "destino": "E070"
+    },
+    {
+      "origen": "E352",
+      "destino": "E363"
+    },
+    {
+      "origen": "E139",
+      "destino": "E178"
+    },
+    {
+      "origen": "E198",
+      "destino": "E215"
+    },
+    {
+      "origen": "E074",
+      "destino": "E080"
+    },
+    {
+      "origen": "E297",
+      "destino": "E314"
+    },
+    {
+      "origen": "E117",
+      "destino": "E200"
+    },
+    {
+      "origen": "E308",
+      "destino": "E382"
+    },
+    {
+      "origen": "E154",
+      "destino": "E196"
+    },
+    {
+      "origen": "E371",
+      "destino": "E392"
+    },
+    {
+      "origen": "E217",
+      "destino": "E258"
+    },
+    {
+      "origen": "E009",
+      "destino": "E171"
+    },
+    {
+      "origen": "E162",
+      "destino": "E233"
+    },
+    {
+      "origen": "E361",
+      "destino": "E399"
+    },
+    {
+      "origen": "E342",
+      "destino": "E346"
+    },
+    {
+      "origen": "E012",
+      "destino": "E070"
+    },
+    {
+      "origen": "E075",
+      "destino": "E197"
+    },
+    {
+      "origen": "E355",
+      "destino": "E396"
+    },
+    {
+      "origen": "E050",
+      "destino": "E109"
+    },
+    {
+      "origen": "E287",
+      "destino": "E328"
+    },
+    {
+      "origen": "E135",
+      "destino": "E344"
+    },
+    {
+      "origen": "E170",
+      "destino": "E239"
+    },
+    {
+      "origen": "E016",
+      "destino": "E054"
+    },
+    {
+      "origen": "E296",
+      "destino": "E349"
+    },
+    {
+      "origen": "E076",
+      "destino": "E091"
+    },
+    {
+      "origen": "E044",
+      "destino": "E052"
+    },
+    {
+      "origen": "E188",
+      "destino": "E262"
+    },
+    {
+      "origen": "E218",
+      "destino": "E258"
+    },
+    {
+      "origen": "E339",
+      "destino": "E365"
+    },
+    {
+      "origen": "E233",
+      "destino": "E256"
+    },
+    {
+      "origen": "E055",
+      "destino": "E091"
+    },
+    {
+      "origen": "E122",
+      "destino": "E194"
+    },
+    {
+      "origen": "E039",
+      "destino": "E048"
+    },
+    {
+      "origen": "E342",
+      "destino": "E386"
+    },
+    {
+      "origen": "E179",
+      "destino": "E252"
+    },
+    {
+      "origen": "E022",
+      "destino": "E039"
+    },
+    {
+      "origen": "E249",
+      "destino": "E267"
+    },
+    {
+      "origen": "E280",
+      "destino": "E288"
+    },
+    {
+      "origen": "E006",
+      "destino": "E085"
+    },
+    {
+      "origen": "E103",
+      "destino": "E182"
+    },
+    {
+      "origen": "E003",
+      "destino": "E040"
+    },
+    {
+      "origen": "E261",
+      "destino": "E272"
+    },
+    {
+      "origen": "E142",
+      "destino": "E181"
+    },
+    {
+      "origen": "E385",
+      "destino": "E388"
+    },
+    {
+      "origen": "E328",
+      "destino": "E349"
+    },
+    {
+      "origen": "E367",
+      "destino": "E386"
+    },
+    {
+      "origen": "E264",
+      "destino": "E347"
+    },
+    {
+      "origen": "E149",
+      "destino": "E231"
+    },
+    {
+      "origen": "E032",
+      "destino": "E114"
+    },
+    {
+      "origen": "E201",
+      "destino": "E222"
+    },
+    {
+      "origen": "E152",
+      "destino": "E173"
+    },
+    {
+      "origen": "E079",
+      "destino": "E260"
+    },
+    {
+      "origen": "E093",
+      "destino": "E209"
+    },
+    {
+      "origen": "E186",
+      "destino": "E274"
+    },
+    {
+      "origen": "E377",
+      "destino": "E400"
+    },
+    {
+      "origen": "E361",
+      "destino": "E392"
+    },
+    {
+      "origen": "E097",
+      "destino": "E128"
+    },
+    {
+      "origen": "E159",
+      "destino": "E186"
+    },
+    {
+      "origen": "E243",
+      "destino": "E276"
+    },
+    {
+      "origen": "E379",
+      "destino": "E392"
+    },
+    {
+      "origen": "E019",
+      "destino": "E069"
+    },
+    {
+      "origen": "E282",
+      "destino": "E382"
+    },
+    {
+      "origen": "E262",
+      "destino": "E337"
+    },
+    {
+      "origen": "E327",
+      "destino": "E351"
+    },
+    {
+      "origen": "E025",
+      "destino": "E086"
+    },
+    {
+      "origen": "E306",
+      "destino": "E397"
+    },
+    {
+      "origen": "E257",
+      "destino": "E280"
+    },
+    {
+      "origen": "E248",
+      "destino": "E250"
+    },
+    {
+      "origen": "E022",
+      "destino": "E063"
+    },
+    {
+      "origen": "E286",
+      "destino": "E326"
+    },
+    {
+      "origen": "E113",
+      "destino": "E250"
+    },
+    {
+      "origen": "E108",
+      "destino": "E138"
+    },
+    {
+      "origen": "E134",
+      "destino": "E205"
+    },
+    {
+      "origen": "E232",
+      "destino": "E380"
+    },
+    {
+      "origen": "E286",
+      "destino": "E359"
+    },
+    {
+      "origen": "E271",
+      "destino": "E371"
+    },
+    {
+      "origen": "E072",
+      "destino": "E393"
+    },
+    {
+      "origen": "E050",
+      "destino": "E101"
+    },
+    {
+      "origen": "E288",
+      "destino": "E352"
+    },
+    {
+      "origen": "E022",
+      "destino": "E334"
+    },
+    {
+      "origen": "E275",
+      "destino": "E280"
+    },
+    {
+      "origen": "E348",
+      "destino": "E350"
+    },
+    {
+      "origen": "E115",
+      "destino": "E158"
+    },
+    {
+      "origen": "E286",
+      "destino": "E368"
+    },
+    {
+      "origen": "E120",
+      "destino": "E158"
+    },
+    {
+      "origen": "E337",
+      "destino": "E394"
+    },
+    {
+      "origen": "E126",
+      "destino": "E196"
+    },
+    {
+      "origen": "E310",
+      "destino": "E393"
+    },
+    {
+      "origen": "E393",
+      "destino": "E396"
+    },
+    {
+      "origen": "E277",
+      "destino": "E355"
+    },
+    {
+      "origen": "E270",
+      "destino": "E358"
+    },
+    {
+      "origen": "E265",
+      "destino": "E399"
+    },
+    {
+      "origen": "E106",
+      "destino": "E153"
+    },
+    {
+      "origen": "E181",
+      "destino": "E268"
+    },
+    {
+      "origen": "E324",
+      "destino": "E349"
+    },
+    {
+      "origen": "E366",
+      "destino": "E385"
+    },
+    {
+      "origen": "E359",
+      "destino": "E379"
+    },
+    {
+      "origen": "E031",
+      "destino": "E203"
+    },
+    {
+      "origen": "E240",
+      "destino": "E311"
+    },
+    {
+      "origen": "E112",
+      "destino": "E168"
+    },
+    {
+      "origen": "E163",
+      "destino": "E196"
+    },
+    {
+      "origen": "E325",
+      "destino": "E336"
+    },
+    {
+      "origen": "E170",
+      "destino": "E178"
+    },
+    {
+      "origen": "E235",
+      "destino": "E381"
+    },
+    {
+      "origen": "E220",
+      "destino": "E237"
+    },
+    {
+      "origen": "E345",
+      "destino": "E358"
+    },
+    {
+      "origen": "E269",
+      "destino": "E329"
+    },
+    {
+      "origen": "E372",
+      "destino": "E383"
+    },
+    {
+      "origen": "E321",
+      "destino": "E375"
+    },
+    {
+      "origen": "E324",
+      "destino": "E341"
+    },
+    {
+      "origen": "E020",
+      "destino": "E245"
+    },
+    {
+      "origen": "E267",
+      "destino": "E360"
+    },
+    {
+      "origen": "E231",
+      "destino": "E301"
+    },
+    {
+      "origen": "E223",
+      "destino": "E276"
+    },
+    {
+      "origen": "E161",
+      "destino": "E241"
+    },
+    {
+      "origen": "E080",
+      "destino": "E112"
+    },
+    {
+      "origen": "E313",
+      "destino": "E342"
+    },
+    {
+      "origen": "E269",
+      "destino": "E360"
+    },
+    {
+      "origen": "E321",
+      "destino": "E364"
+    },
+    {
+      "origen": "E019",
+      "destino": "E044"
+    },
+    {
+      "origen": "E172",
+      "destino": "E206"
+    },
+    {
+      "origen": "E228",
+      "destino": "E356"
+    },
+    {
+      "origen": "E298",
+      "destino": "E346"
+    },
+    {
+      "origen": "E107",
+      "destino": "E112"
+    },
+    {
+      "origen": "E331",
+      "destino": "E364"
+    },
+    {
+      "origen": "E212",
+      "destino": "E222"
+    },
+    {
+      "origen": "E200",
+      "destino": "E252"
+    },
+    {
+      "origen": "E200",
+      "destino": "E223"
+    },
+    {
+      "origen": "E380",
+      "destino": "E396"
+    },
+    {
+      "origen": "E332",
+      "destino": "E357"
+    },
+    {
+      "origen": "E031",
+      "destino": "E093"
+    },
+    {
+      "origen": "E396",
+      "destino": "E398"
+    },
+    {
+      "origen": "E183",
+      "destino": "E214"
+    },
+    {
+      "origen": "E221",
+      "destino": "E292"
+    },
+    {
+      "origen": "E202",
+      "destino": "E256"
+    },
+    {
+      "origen": "E243",
+      "destino": "E264"
+    },
+    {
+      "origen": "E341",
+      "destino": "E390"
+    },
+    {
+      "origen": "E345",
+      "destino": "E390"
+    },
+    {
+      "origen": "E097",
+      "destino": "E164"
+    },
+    {
+      "origen": "E362",
+      "destino": "E367"
+    },
+    {
+      "origen": "E068",
+      "destino": "E374"
+    },
+    {
+      "origen": "E026",
+      "destino": "E029"
+    },
+    {
+      "origen": "E225",
+      "destino": "E274"
+    },
+    {
+      "origen": "E114",
+      "destino": "E377"
+    },
+    {
+      "origen": "E282",
+      "destino": "E380"
+    },
+    {
+      "origen": "E283",
+      "destino": "E315"
+    },
+    {
+      "origen": "E041",
+      "destino": "E059"
+    },
+    {
+      "origen": "E099",
+      "destino": "E113"
+    },
+    {
+      "origen": "E330",
+      "destino": "E346"
+    },
+    {
+      "origen": "E189",
+      "destino": "E261"
+    },
+    {
+      "origen": "E150",
+      "destino": "E200"
+    },
+    {
+      "origen": "E302",
+      "destino": "E354"
+    },
+    {
+      "origen": "E050",
+      "destino": "E209"
+    },
+    {
+      "origen": "E085",
+      "destino": "E126"
+    },
+    {
+      "origen": "E223",
+      "destino": "E307"
+    },
+    {
+      "origen": "E119",
+      "destino": "E173"
+    },
+    {
+      "origen": "E270",
+      "destino": "E319"
+    },
+    {
+      "origen": "E104",
+      "destino": "E161"
+    },
+    {
+      "origen": "E161",
+      "destino": "E230"
+    },
+    {
+      "origen": "E243",
+      "destino": "E296"
+    },
+    {
+      "origen": "E234",
+      "destino": "E300"
+    },
+    {
+      "origen": "E036",
+      "destino": "E252"
+    },
+    {
+      "origen": "E049",
+      "destino": "E133"
+    },
+    {
+      "origen": "E035",
+      "destino": "E129"
+    },
+    {
+      "origen": "E330",
+      "destino": "E350"
+    },
+    {
+      "origen": "E210",
+      "destino": "E243"
+    },
+    {
+      "origen": "E343",
+      "destino": "E374"
+    },
+    {
+      "origen": "E103",
+      "destino": "E105"
+    },
+    {
+      "origen": "E093",
+      "destino": "E122"
+    },
+    {
+      "origen": "E070",
+      "destino": "E168"
+    },
+    {
+      "origen": "E352",
+      "destino": "E370"
+    },
+    {
+      "origen": "E153",
+      "destino": "E203"
+    },
+    {
+      "origen": "E321",
+      "destino": "E384"
+    },
+    {
+      "origen": "E065",
+      "destino": "E071"
+    },
+    {
+      "origen": "E227",
+      "destino": "E305"
+    },
+    {
+      "origen": "E132",
+      "destino": "E214"
+    },
+    {
+      "origen": "E141",
+      "destino": "E151"
+    },
+    {
+      "origen": "E287",
+      "destino": "E330"
+    },
+    {
+      "origen": "E071",
+      "destino": "E113"
+    },
+    {
+      "origen": "E334",
+      "destino": "E392"
+    },
+    {
+      "origen": "E138",
+      "destino": "E181"
+    },
+    {
+      "origen": "E199",
+      "destino": "E266"
+    },
+    {
+      "origen": "E204",
+      "destino": "E206"
+    },
+    {
+      "origen": "E359",
+      "destino": "E363"
+    },
+    {
+      "origen": "E113",
+      "destino": "E133"
+    },
+    {
+      "origen": "E116",
+      "destino": "E205"
+    },
+    {
+      "origen": "E056",
+      "destino": "E082"
+    },
+    {
+      "origen": "E277",
+      "destino": "E319"
+    },
+    {
+      "origen": "E018",
+      "destino": "E102"
+    },
+    {
+      "origen": "E015",
+      "destino": "E114"
+    },
+    {
+      "origen": "E123",
+      "destino": "E155"
+    },
+    {
+      "origen": "E216",
+      "destino": "E306"
+    },
+    {
+      "origen": "E362",
+      "destino": "E372"
+    },
+    {
+      "origen": "E127",
+      "destino": "E164"
+    },
+    {
+      "origen": "E352",
+      "destino": "E374"
+    },
+    {
+      "origen": "E130",
+      "destino": "E373"
+    },
+    {
+      "origen": "E215",
+      "destino": "E286"
+    },
+    {
+      "origen": "E264",
+      "destino": "E302"
+    },
+    {
+      "origen": "E334",
+      "destino": "E353"
+    },
+    {
+      "origen": "E045",
+      "destino": "E067"
+    },
+    {
+      "origen": "E284",
+      "destino": "E353"
+    },
+    {
+      "origen": "E273",
+      "destino": "E310"
+    },
+    {
+      "origen": "E244",
+      "destino": "E271"
+    },
+    {
+      "origen": "E173",
+      "destino": "E259"
+    },
+    {
+      "origen": "E037",
+      "destino": "E069"
+    },
+    {
+      "origen": "E331",
+      "destino": "E384"
+    },
+    {
+      "origen": "E104",
+      "destino": "E382"
+    },
+    {
+      "origen": "E042",
+      "destino": "E357"
+    },
+    {
+      "origen": "E190",
+      "destino": "E239"
+    },
+    {
+      "origen": "E286",
+      "destino": "E323"
+    },
+    {
+      "origen": "E284",
+      "destino": "E381"
+    },
+    {
+      "origen": "E001",
+      "destino": "E101"
+    },
+    {
+      "origen": "E164",
+      "destino": "E168"
+    },
+    {
+      "origen": "E287",
+      "destino": "E347"
+    },
+    {
+      "origen": "E255",
+      "destino": "E309"
+    },
+    {
+      "origen": "E323",
+      "destino": "E345"
+    },
+    {
+      "origen": "E139",
+      "destino": "E144"
+    },
+    {
+      "origen": "E095",
+      "destino": "E345"
+    },
+    {
+      "origen": "E162",
+      "destino": "E227"
+    },
+    {
+      "origen": "E101",
+      "destino": "E135"
+    },
+    {
+      "origen": "E170",
+      "destino": "E338"
+    },
+    {
+      "origen": "E115",
+      "destino": "E175"
+    },
+    {
+      "origen": "E143",
+      "destino": "E233"
+    },
+    {
+      "origen": "E120",
+      "destino": "E135"
+    },
+    {
+      "origen": "E087",
+      "destino": "E136"
+    },
+    {
+      "origen": "E061",
+      "destino": "E166"
+    },
+    {
+      "origen": "E219",
+      "destino": "E385"
+    },
+    {
+      "origen": "E122",
+      "destino": "E175"
+    },
+    {
+      "origen": "E188",
+      "destino": "E222"
+    },
+    {
+      "origen": "E313",
+      "destino": "E395"
+    },
+    {
+      "origen": "E361",
+      "destino": "E365"
+    },
+    {
+      "origen": "E187",
+      "destino": "E275"
+    },
+    {
+      "origen": "E223",
+      "destino": "E286"
+    },
+    {
+      "origen": "E153",
+      "destino": "E212"
+    },
+    {
+      "origen": "E323",
+      "destino": "E397"
+    },
+    {
+      "origen": "E083",
+      "destino": "E223"
+    },
+    {
+      "origen": "E284",
+      "destino": "E331"
+    },
+    {
+      "origen": "E336",
+      "destino": "E376"
+    },
+    {
+      "origen": "E095",
+      "destino": "E179"
+    },
+    {
+      "origen": "E012",
+      "destino": "E104"
+    },
+    {
+      "origen": "E028",
+      "destino": "E224"
+    },
+    {
+      "origen": "E308",
+      "destino": "E339"
+    },
+    {
+      "origen": "E007",
+      "destino": "E053"
+    },
+    {
+      "origen": "E194",
+      "destino": "E275"
+    },
+    {
+      "origen": "E193",
+      "destino": "E204"
+    },
+    {
+      "origen": "E377",
+      "destino": "E388"
+    },
+    {
+      "origen": "E305",
+      "destino": "E317"
+    },
+    {
+      "origen": "E332",
+      "destino": "E361"
+    },
+    {
+      "origen": "E250",
+      "destino": "E296"
+    },
+    {
+      "origen": "E311",
+      "destino": "E383"
+    },
+    {
+      "origen": "E287",
+      "destino": "E356"
+    },
+    {
+      "origen": "E201",
+      "destino": "E223"
+    },
+    {
+      "origen": "E189",
+      "destino": "E222"
+    },
+    {
+      "origen": "E132",
+      "destino": "E198"
+    },
+    {
+      "origen": "E057",
+      "destino": "E093"
+    },
+    {
+      "origen": "E294",
+      "destino": "E353"
+    },
+    {
+      "origen": "E282",
+      "destino": "E360"
+    },
+    {
+      "origen": "E266",
+      "destino": "E269"
+    },
+    {
+      "origen": "E275",
+      "destino": "E363"
+    },
+    {
+      "origen": "E291",
+      "destino": "E304"
+    },
+    {
+      "origen": "E227",
+      "destino": "E264"
+    },
+    {
+      "origen": "E387",
+      "destino": "E394"
+    },
+    {
+      "origen": "E337",
+      "destino": "E389"
+    },
+    {
+      "origen": "E157",
+      "destino": "E174"
+    },
+    {
+      "origen": "E053",
+      "destino": "E083"
+    },
+    {
+      "origen": "E396",
+      "destino": "E400"
+    },
+    {
+      "origen": "E139",
+      "destino": "E353"
+    },
+    {
+      "origen": "E164",
+      "destino": "E223"
+    },
+    {
+      "origen": "E101",
+      "destino": "E185"
+    },
+    {
+      "origen": "E189",
+      "destino": "E245"
+    },
+    {
+      "origen": "E355",
+      "destino": "E397"
+    },
+    {
+      "origen": "E138",
+      "destino": "E147"
+    },
+    {
+      "origen": "E037",
+      "destino": "E062"
+    },
+    {
+      "origen": "E349",
+      "destino": "E366"
+    },
+    {
+      "origen": "E317",
+      "destino": "E354"
+    },
+    {
+      "origen": "E118",
+      "destino": "E198"
+    },
+    {
+      "origen": "E177",
+      "destino": "E206"
+    },
+    {
+      "origen": "E064",
+      "destino": "E176"
+    },
+    {
+      "origen": "E370",
+      "destino": "E385"
+    },
+    {
+      "origen": "E245",
+      "destino": "E335"
+    },
+    {
+      "origen": "E186",
+      "destino": "E210"
+    },
+    {
+      "origen": "E306",
+      "destino": "E342"
+    },
+    {
+      "origen": "E039",
+      "destino": "E106"
+    },
+    {
+      "origen": "E026",
+      "destino": "E044"
+    },
+    {
+      "origen": "E371",
+      "destino": "E391"
+    },
+    {
+      "origen": "E027",
+      "destino": "E029"
+    },
+    {
+      "origen": "E373",
+      "destino": "E382"
+    },
+    {
+      "origen": "E227",
+      "destino": "E311"
+    },
+    {
+      "origen": "E291",
+      "destino": "E374"
+    },
+    {
+      "origen": "E136",
+      "destino": "E138"
+    },
+    {
+      "origen": "E201",
+      "destino": "E212"
+    },
+    {
+      "origen": "E104",
+      "destino": "E193"
+    },
+    {
+      "origen": "E323",
+      "destino": "E351"
+    },
+    {
+      "origen": "E022",
+      "destino": "E026"
+    },
+    {
+      "origen": "E082",
+      "destino": "E320"
+    },
+    {
+      "origen": "E216",
+      "destino": "E256"
+    },
+    {
+      "origen": "E293",
+      "destino": "E305"
+    },
+    {
+      "origen": "E146",
+      "destino": "E152"
+    },
+    {
+      "origen": "E124",
+      "destino": "E217"
+    },
+    {
+      "origen": "E140",
+      "destino": "E219"
+    },
+    {
+      "origen": "E245",
+      "destino": "E252"
+    },
+    {
+      "origen": "E322",
+      "destino": "E328"
+    },
+    {
+      "origen": "E232",
+      "destino": "E285"
+    },
+    {
+      "origen": "E035",
+      "destino": "E062"
+    },
+    {
+      "origen": "E192",
+      "destino": "E249"
+    },
+    {
+      "origen": "E358",
+      "destino": "E398"
+    },
+    {
+      "origen": "E002",
+      "destino": "E055"
+    },
+    {
+      "origen": "E392",
+      "destino": "E398"
+    },
+    {
+      "origen": "E367",
+      "destino": "E373"
+    },
+    {
+      "origen": "E357",
+      "destino": "E392"
+    },
+    {
+      "origen": "E285",
+      "destino": "E400"
+    },
+    {
+      "origen": "E231",
+      "destino": "E245"
+    },
+    {
+      "origen": "E303",
+      "destino": "E357"
+    },
+    {
+      "origen": "E055",
+      "destino": "E065"
+    },
+    {
+      "origen": "E152",
+      "destino": "E338"
+    },
+    {
+      "origen": "E207",
+      "destino": "E242"
+    },
+    {
+      "origen": "E053",
+      "destino": "E085"
+    },
+    {
+      "origen": "E207",
+      "destino": "E226"
+    },
+    {
+      "origen": "E011",
+      "destino": "E037"
+    },
+    {
+      "origen": "E110",
+      "destino": "E192"
+    },
+    {
+      "origen": "E303",
+      "destino": "E368"
+    },
+    {
+      "origen": "E052",
+      "destino": "E105"
+    },
+    {
+      "origen": "E157",
+      "destino": "E252"
+    },
+    {
+      "origen": "E024",
+      "destino": "E042"
+    },
+    {
+      "origen": "E327",
+      "destino": "E383"
+    },
+    {
+      "origen": "E322",
+      "destino": "E367"
+    },
+    {
+      "origen": "E318",
+      "destino": "E358"
+    },
+    {
+      "origen": "E136",
+      "destino": "E219"
+    },
+    {
+      "origen": "E140",
+      "destino": "E148"
+    },
+    {
+      "origen": "E089",
+      "destino": "E175"
+    },
+    {
+      "origen": "E228",
+      "destino": "E380"
+    },
+    {
+      "origen": "E147",
+      "destino": "E168"
+    },
+    {
+      "origen": "E114",
+      "destino": "E120"
+    },
+    {
+      "origen": "E092",
+      "destino": "E293"
+    },
+    {
+      "origen": "E149",
+      "destino": "E179"
+    },
+    {
+      "origen": "E261",
+      "destino": "E354"
+    },
+    {
+      "origen": "E249",
+      "destino": "E349"
+    },
+    {
+      "origen": "E395",
+      "destino": "E398"
+    },
+    {
+      "origen": "E207",
+      "destino": "E212"
+    },
+    {
+      "origen": "E198",
+      "destino": "E254"
+    },
+    {
+      "origen": "E349",
+      "destino": "E354"
+    },
+    {
+      "origen": "E150",
+      "destino": "E166"
+    },
+    {
+      "origen": "E359",
+      "destino": "E383"
+    },
+    {
+      "origen": "E209",
+      "destino": "E395"
+    },
+    {
+      "origen": "E081",
+      "destino": "E104"
+    },
+    {
+      "origen": "E131",
+      "destino": "E385"
+    },
+    {
+      "origen": "E044",
+      "destino": "E122"
+    },
+    {
+      "origen": "E030",
+      "destino": "E113"
+    },
+    {
+      "origen": "E144",
+      "destino": "E336"
+    },
+    {
+      "origen": "E340",
+      "destino": "E378"
+    },
+    {
+      "origen": "E132",
+      "destino": "E188"
+    },
+    {
+      "origen": "E042",
+      "destino": "E110"
+    },
+    {
+      "origen": "E101",
+      "destino": "E117"
+    },
+    {
+      "origen": "E309",
+      "destino": "E326"
+    },
+    {
+      "origen": "E346",
+      "destino": "E371"
+    },
+    {
+      "origen": "E356",
+      "destino": "E395"
+    },
+    {
+      "origen": "E044",
+      "destino": "E091"
+    },
+    {
+      "origen": "E093",
+      "destino": "E106"
+    },
+    {
+      "origen": "E302",
+      "destino": "E332"
+    },
+    {
+      "origen": "E338",
+      "destino": "E368"
+    },
+    {
+      "origen": "E050",
+      "destino": "E069"
+    },
+    {
+      "origen": "E259",
+      "destino": "E327"
+    },
+    {
+      "origen": "E250",
+      "destino": "E259"
+    },
+    {
+      "origen": "E165",
+      "destino": "E265"
+    },
+    {
+      "origen": "E272",
+      "destino": "E282"
+    },
+    {
+      "origen": "E080",
+      "destino": "E115"
+    },
+    {
+      "origen": "E075",
+      "destino": "E164"
+    },
+    {
+      "origen": "E357",
+      "destino": "E390"
+    },
+    {
+      "origen": "E082",
+      "destino": "E171"
+    },
+    {
+      "origen": "E021",
+      "destino": "E394"
+    },
+    {
+      "origen": "E391",
+      "destino": "E395"
+    },
+    {
+      "origen": "E375",
+      "destino": "E379"
+    },
+    {
+      "origen": "E370",
+      "destino": "E384"
+    },
+    {
+      "origen": "E332",
+      "destino": "E389"
+    },
+    {
+      "origen": "E135",
+      "destino": "E139"
+    },
+    {
+      "origen": "E103",
+      "destino": "E178"
+    },
+    {
+      "origen": "E339",
+      "destino": "E355"
+    },
+    {
+      "origen": "E295",
+      "destino": "E345"
+    },
+    {
+      "origen": "E008",
+      "destino": "E034"
+    },
+    {
+      "origen": "E356",
+      "destino": "E384"
+    },
+    {
+      "origen": "E240",
+      "destino": "E353"
+    },
+    {
+      "origen": "E266",
+      "destino": "E283"
+    },
+    {
+      "origen": "E303",
+      "destino": "E352"
+    },
+    {
+      "origen": "E129",
+      "destino": "E176"
+    },
+    {
+      "origen": "E194",
+      "destino": "E223"
+    },
+    {
+      "origen": "E384",
+      "destino": "E389"
+    },
+    {
+      "origen": "E174",
+      "destino": "E195"
+    },
+    {
+      "origen": "E289",
+      "destino": "E317"
+    },
+    {
+      "origen": "E331",
+      "destino": "E333"
+    },
+    {
+      "origen": "E063",
+      "destino": "E100"
+    },
+    {
+      "origen": "E261",
+      "destino": "E351"
+    },
+    {
+      "origen": "E353",
+      "destino": "E380"
+    },
+    {
+      "origen": "E176",
+      "destino": "E321"
+    },
+    {
+      "origen": "E137",
+      "destino": "E180"
+    },
+    {
+      "origen": "E084",
+      "destino": "E107"
+    },
+    {
+      "origen": "E019",
+      "destino": "E075"
+    },
+    {
+      "origen": "E137",
+      "destino": "E237"
+    },
+    {
+      "origen": "E250",
+      "destino": "E286"
+    },
+    {
+      "origen": "E032",
+      "destino": "E070"
+    },
+    {
+      "origen": "E158",
+      "destino": "E168"
+    },
+    {
+      "origen": "E262",
+      "destino": "E394"
+    },
+    {
+      "origen": "E362",
+      "destino": "E383"
+    },
+    {
+      "origen": "E212",
+      "destino": "E259"
+    },
+    {
+      "origen": "E224",
+      "destino": "E259"
+    },
+    {
+      "origen": "E234",
+      "destino": "E361"
+    },
+    {
+      "origen": "E079",
+      "destino": "E146"
+    },
+    {
+      "origen": "E352",
+      "destino": "E393"
+    },
+    {
+      "origen": "E386",
+      "destino": "E396"
+    },
+    {
+      "origen": "E269",
+      "destino": "E274"
+    },
+    {
+      "origen": "E282",
+      "destino": "E308"
+    },
+    {
+      "origen": "E143",
+      "destino": "E185"
+    },
+    {
+      "origen": "E243",
+      "destino": "E303"
+    },
+    {
+      "origen": "E059",
+      "destino": "E062"
+    },
+    {
+      "origen": "E009",
+      "destino": "E068"
+    },
+    {
+      "origen": "E295",
+      "destino": "E299"
+    },
+    {
+      "origen": "E331",
+      "destino": "E387"
+    },
+    {
+      "origen": "E329",
+      "destino": "E345"
+    },
+    {
+      "origen": "E287",
+      "destino": "E385"
+    },
+    {
+      "origen": "E077",
+      "destino": "E132"
+    },
+    {
+      "origen": "E315",
+      "destino": "E326"
+    },
+    {
+      "origen": "E182",
+      "destino": "E219"
+    },
+    {
+      "origen": "E146",
+      "destino": "E270"
+    },
+    {
+      "origen": "E164",
+      "destino": "E185"
+    },
+    {
+      "origen": "E153",
+      "destino": "E313"
+    },
+    {
+      "origen": "E283",
+      "destino": "E300"
+    },
+    {
+      "origen": "E103",
+      "destino": "E153"
+    },
+    {
+      "origen": "E149",
+      "destino": "E162"
+    },
+    {
+      "origen": "E156",
+      "destino": "E361"
+    },
+    {
+      "origen": "E020",
+      "destino": "E395"
+    },
+    {
+      "origen": "E157",
+      "destino": "E216"
+    },
+    {
+      "origen": "E083",
+      "destino": "E324"
+    },
+    {
+      "origen": "E266",
+      "destino": "E358"
+    },
+    {
+      "origen": "E049",
+      "destino": "E072"
+    },
+    {
+      "origen": "E328",
+      "destino": "E399"
+    },
+    {
+      "origen": "E162",
+      "destino": "E203"
+    },
+    {
+      "origen": "E339",
+      "destino": "E379"
+    },
+    {
+      "origen": "E194",
+      "destino": "E241"
+    },
+    {
+      "origen": "E312",
+      "destino": "E346"
+    },
+    {
+      "origen": "E373",
+      "destino": "E374"
+    },
+    {
+      "origen": "E357",
+      "destino": "E365"
+    },
+    {
+      "origen": "E021",
+      "destino": "E050"
+    },
+    {
+      "origen": "E235",
+      "destino": "E289"
+    },
+    {
+      "origen": "E141",
+      "destino": "E225"
+    },
+    {
+      "origen": "E342",
+      "destino": "E390"
+    },
+    {
+      "origen": "E154",
+      "destino": "E208"
+    },
+    {
+      "origen": "E222",
+      "destino": "E245"
+    },
+    {
+      "origen": "E308",
+      "destino": "E326"
+    },
+    {
+      "origen": "E309",
+      "destino": "E353"
+    },
+    {
+      "origen": "E126",
+      "destino": "E207"
+    },
+    {
+      "origen": "E107",
+      "destino": "E161"
+    },
+    {
+      "origen": "E151",
+      "destino": "E217"
+    },
+    {
+      "origen": "E267",
+      "destino": "E302"
+    },
+    {
+      "origen": "E245",
+      "destino": "E326"
+    },
+    {
+      "origen": "E287",
+      "destino": "E350"
+    },
+    {
+      "origen": "E272",
+      "destino": "E358"
+    },
+    {
+      "origen": "E299",
+      "destino": "E306"
+    },
+    {
+      "origen": "E261",
+      "destino": "E348"
+    },
+    {
+      "origen": "E370",
+      "destino": "E393"
+    },
+    {
+      "origen": "E101",
+      "destino": "E112"
+    },
+    {
+      "origen": "E069",
+      "destino": "E167"
+    },
+    {
+      "origen": "E050",
+      "destino": "E111"
+    },
+    {
+      "origen": "E302",
+      "destino": "E386"
+    },
+    {
+      "origen": "E120",
+      "destino": "E186"
+    },
+    {
+      "origen": "E259",
+      "destino": "E332"
+    },
+    {
+      "origen": "E257",
+      "destino": "E344"
+    },
+    {
+      "origen": "E161",
+      "destino": "E239"
+    },
+    {
+      "origen": "E313",
+      "destino": "E379"
+    },
+    {
+      "origen": "E378",
+      "destino": "E400"
+    },
+    {
+      "origen": "E120",
+      "destino": "E173"
+    },
+    {
+      "origen": "E157",
+      "destino": "E196"
+    },
+    {
+      "origen": "E129",
+      "destino": "E189"
+    },
+    {
+      "origen": "E016",
+      "destino": "E024"
+    },
+    {
+      "origen": "E344",
+      "destino": "E345"
+    },
+    {
+      "origen": "E144",
+      "destino": "E304"
+    },
+    {
+      "origen": "E186",
+      "destino": "E277"
+    },
+    {
+      "origen": "E158",
+      "destino": "E169"
+    },
+    {
+      "origen": "E304",
+      "destino": "E339"
+    },
+    {
+      "origen": "E252",
+      "destino": "E263"
+    },
+    {
+      "origen": "E206",
+      "destino": "E261"
+    },
+    {
+      "origen": "E031",
+      "destino": "E075"
+    },
+    {
+      "origen": "E375",
+      "destino": "E385"
+    },
+    {
+      "origen": "E104",
+      "destino": "E197"
+    },
+    {
+      "origen": "E142",
+      "destino": "E196"
+    },
+    {
+      "origen": "E219",
+      "destino": "E250"
+    },
+    {
+      "origen": "E092",
+      "destino": "E135"
+    },
+    {
+      "origen": "E173",
+      "destino": "E203"
+    },
+    {
+      "origen": "E174",
+      "destino": "E203"
+    },
+    {
+      "origen": "E056",
+      "destino": "E097"
+    },
+    {
+      "origen": "E258",
+      "destino": "E300"
+    },
+    {
+      "origen": "E155",
+      "destino": "E249"
+    },
+    {
+      "origen": "E174",
+      "destino": "E335"
+    },
+    {
+      "origen": "E264",
+      "destino": "E298"
+    },
+    {
+      "origen": "E112",
+      "destino": "E223"
+    },
+    {
+      "origen": "E271",
+      "destino": "E395"
+    },
+    {
+      "origen": "E226",
+      "destino": "E275"
+    },
+    {
+      "origen": "E163",
+      "destino": "E221"
+    },
+    {
+      "origen": "E183",
+      "destino": "E273"
+    },
+    {
+      "origen": "E222",
+      "destino": "E288"
+    },
+    {
+      "origen": "E150",
+      "destino": "E201"
+    },
+    {
+      "origen": "E108",
+      "destino": "E352"
+    },
+    {
+      "origen": "E336",
+      "destino": "E352"
+    },
+    {
+      "origen": "E022",
+      "destino": "E030"
+    },
+    {
+      "origen": "E231",
+      "destino": "E281"
+    },
+    {
+      "origen": "E194",
+      "destino": "E360"
+    },
+    {
+      "origen": "E155",
+      "destino": "E239"
+    },
+    {
+      "origen": "E229",
+      "destino": "E286"
+    },
+    {
+      "origen": "E125",
+      "destino": "E133"
+    },
+    {
+      "origen": "E103",
+      "destino": "E166"
+    },
+    {
+      "origen": "E390",
+      "destino": "E398"
+    },
+    {
+      "origen": "E212",
+      "destino": "E286"
+    },
+    {
+      "origen": "E036",
+      "destino": "E341"
+    },
+    {
+      "origen": "E128",
+      "destino": "E158"
+    },
+    {
+      "origen": "E326",
+      "destino": "E355"
+    },
+    {
+      "origen": "E340",
+      "destino": "E382"
+    },
+    {
+      "origen": "E072",
+      "destino": "E163"
+    },
+    {
+      "origen": "E157",
+      "destino": "E178"
+    },
+    {
+      "origen": "E205",
+      "destino": "E305"
+    },
+    {
+      "origen": "E113",
+      "destino": "E121"
+    },
+    {
+      "origen": "E383",
+      "destino": "E400"
+    },
+    {
+      "origen": "E250",
+      "destino": "E252"
+    },
+    {
+      "origen": "E146",
+      "destino": "E179"
+    },
+    {
+      "origen": "E089",
+      "destino": "E176"
+    },
+    {
+      "origen": "E181",
+      "destino": "E220"
+    },
+    {
+      "origen": "E132",
+      "destino": "E181"
+    },
+    {
+      "origen": "E266",
+      "destino": "E315"
+    },
+    {
+      "origen": "E095",
+      "destino": "E162"
+    },
+    {
+      "origen": "E189",
+      "destino": "E191"
+    },
+    {
+      "origen": "E318",
+      "destino": "E390"
+    },
+    {
+      "origen": "E325",
+      "destino": "E343"
+    },
+    {
+      "origen": "E157",
+      "destino": "E227"
+    },
+    {
+      "origen": "E362",
+      "destino": "E389"
+    },
+    {
+      "origen": "E302",
+      "destino": "E340"
+    },
+    {
+      "origen": "E035",
+      "destino": "E080"
+    },
+    {
+      "origen": "E272",
+      "destino": "E311"
+    },
+    {
+      "origen": "E276",
+      "destino": "E342"
+    },
+    {
+      "origen": "E022",
+      "destino": "E082"
+    },
+    {
+      "origen": "E340",
+      "destino": "E381"
+    },
+    {
+      "origen": "E133",
+      "destino": "E137"
+    },
+    {
+      "origen": "E088",
+      "destino": "E189"
+    },
+    {
+      "origen": "E158",
+      "destino": "E258"
+    },
+    {
+      "origen": "E314",
+      "destino": "E324"
+    },
+    {
+      "origen": "E180",
+      "destino": "E275"
+    },
+    {
+      "origen": "E137",
+      "destino": "E195"
+    },
+    {
+      "origen": "E263",
+      "destino": "E347"
+    },
+    {
+      "origen": "E173",
+      "destino": "E253"
+    },
+    {
+      "origen": "E124",
+      "destino": "E130"
+    },
+    {
+      "origen": "E102",
+      "destino": "E109"
+    },
+    {
+      "origen": "E151",
+      "destino": "E172"
+    },
+    {
+      "origen": "E399",
+      "destino": "E400"
+    },
+    {
+      "origen": "E292",
+      "destino": "E367"
+    },
+    {
+      "origen": "E267",
+      "destino": "E392"
+    },
+    {
+      "origen": "E062",
+      "destino": "E124"
+    },
+    {
+      "origen": "E122",
+      "destino": "E164"
+    },
+    {
+      "origen": "E253",
+      "destino": "E375"
+    },
+    {
+      "origen": "E060",
+      "destino": "E319"
+    },
+    {
+      "origen": "E245",
+      "destino": "E257"
+    },
+    {
+      "origen": "E355",
+      "destino": "E390"
+    },
+    {
+      "origen": "E015",
+      "destino": "E021"
+    },
+    {
+      "origen": "E082",
+      "destino": "E102"
+    },
+    {
+      "origen": "E078",
+      "destino": "E178"
+    },
+    {
+      "origen": "E206",
+      "destino": "E289"
+    },
+    {
+      "origen": "E221",
+      "destino": "E285"
+    },
+    {
+      "origen": "E330",
+      "destino": "E381"
+    },
+    {
+      "origen": "E281",
+      "destino": "E296"
+    },
+    {
+      "origen": "E292",
+      "destino": "E301"
+    },
+    {
+      "origen": "E023",
+      "destino": "E334"
+    },
+    {
+      "origen": "E138",
+      "destino": "E358"
+    },
+    {
+      "origen": "E316",
+      "destino": "E391"
+    },
+    {
+      "origen": "E307",
+      "destino": "E345"
+    },
+    {
+      "origen": "E317",
+      "destino": "E325"
+    },
+    {
+      "origen": "E004",
+      "destino": "E377"
+    },
+    {
+      "origen": "E196",
+      "destino": "E246"
+    },
+    {
+      "origen": "E228",
+      "destino": "E324"
+    },
+    {
+      "origen": "E394",
+      "destino": "E396"
+    },
+    {
+      "origen": "E114",
+      "destino": "E146"
+    },
+    {
+      "origen": "E385",
+      "destino": "E393"
+    },
+    {
+      "origen": "E393",
+      "destino": "E395"
+    },
+    {
+      "origen": "E129",
+      "destino": "E218"
+    },
+    {
+      "origen": "E315",
+      "destino": "E336"
+    },
+    {
+      "origen": "E272",
+      "destino": "E334"
+    },
+    {
+      "origen": "E020",
+      "destino": "E051"
+    },
+    {
+      "origen": "E266",
+      "destino": "E334"
+    },
+    {
+      "origen": "E089",
+      "destino": "E095"
+    },
+    {
+      "origen": "E385",
+      "destino": "E387"
+    },
+    {
+      "origen": "E163",
+      "destino": "E186"
+    },
+    {
+      "origen": "E007",
+      "destino": "E018"
+    },
+    {
+      "origen": "E045",
+      "destino": "E131"
+    },
+    {
+      "origen": "E294",
+      "destino": "E367"
+    },
+    {
+      "origen": "E069",
+      "destino": "E365"
+    },
+    {
+      "origen": "E031",
+      "destino": "E094"
+    },
+    {
+      "origen": "E106",
+      "destino": "E184"
+    },
+    {
+      "origen": "E029",
+      "destino": "E073"
+    },
+    {
+      "origen": "E231",
+      "destino": "E272"
+    },
+    {
+      "origen": "E153",
+      "destino": "E164"
+    },
+    {
+      "origen": "E019",
+      "destino": "E084"
+    },
+    {
+      "origen": "E178",
+      "destino": "E264"
+    },
+    {
+      "origen": "E383",
+      "destino": "E388"
+    },
+    {
+      "origen": "E362",
+      "destino": "E378"
+    },
+    {
+      "origen": "E030",
+      "destino": "E206"
+    },
+    {
+      "origen": "E305",
+      "destino": "E311"
+    },
+    {
+      "origen": "E090",
+      "destino": "E141"
+    },
+    {
+      "origen": "E133",
+      "destino": "E142"
+    },
+    {
+      "origen": "E014",
+      "destino": "E025"
+    },
+    {
+      "origen": "E297",
+      "destino": "E382"
+    },
+    {
+      "origen": "E043",
+      "destino": "E105"
+    },
+    {
+      "origen": "E358",
+      "destino": "E399"
+    },
+    {
+      "origen": "E303",
+      "destino": "E375"
+    },
+    {
+      "origen": "E330",
+      "destino": "E394"
+    },
+    {
+      "origen": "E223",
+      "destino": "E226"
+    },
+    {
+      "origen": "E108",
+      "destino": "E157"
+    },
+    {
+      "origen": "E062",
+      "destino": "E138"
+    },
+    {
+      "origen": "E352",
+      "destino": "E377"
+    },
+    {
+      "origen": "E240",
+      "destino": "E269"
+    },
+    {
+      "origen": "E060",
+      "destino": "E282"
+    },
+    {
+      "origen": "E223",
+      "destino": "E285"
+    },
+    {
+      "origen": "E318",
+      "destino": "E359"
+    },
+    {
+      "origen": "E122",
+      "destino": "E128"
+    },
+    {
+      "origen": "E104",
+      "destino": "E148"
+    },
+    {
+      "origen": "E153",
+      "destino": "E174"
+    },
+    {
+      "origen": "E229",
+      "destino": "E303"
+    },
+    {
+      "origen": "E323",
+      "destino": "E387"
+    },
+    {
+      "origen": "E354",
+      "destino": "E381"
+    },
+    {
+      "origen": "E046",
+      "destino": "E121"
+    },
+    {
+      "origen": "E334",
+      "destino": "E375"
+    },
+    {
+      "origen": "E203",
+      "destino": "E253"
+    },
+    {
+      "origen": "E220",
+      "destino": "E302"
+    },
+    {
+      "origen": "E102",
+      "destino": "E106"
+    },
+    {
+      "origen": "E074",
+      "destino": "E151"
+    },
+    {
+      "origen": "E258",
+      "destino": "E317"
+    },
+    {
+      "origen": "E218",
+      "destino": "E259"
+    },
+    {
+      "origen": "E219",
+      "destino": "E239"
+    },
+    {
+      "origen": "E132",
+      "destino": "E145"
+    },
+    {
+      "origen": "E174",
+      "destino": "E247"
+    },
+    {
+      "origen": "E055",
+      "destino": "E107"
+    },
+    {
+      "origen": "E319",
+      "destino": "E349"
+    },
+    {
+      "origen": "E257",
+      "destino": "E287"
+    },
+    {
+      "origen": "E151",
+      "destino": "E203"
+    },
+    {
+      "origen": "E372",
+      "destino": "E389"
+    },
+    {
+      "origen": "E055",
+      "destino": "E329"
+    },
+    {
+      "origen": "E090",
+      "destino": "E169"
+    },
+    {
+      "origen": "E144",
+      "destino": "E164"
+    },
+    {
+      "origen": "E383",
+      "destino": "E395"
+    },
+    {
+      "origen": "E149",
+      "destino": "E202"
+    },
+    {
+      "origen": "E340",
+      "destino": "E370"
+    },
+    {
+      "origen": "E142",
+      "destino": "E220"
+    },
+    {
+      "origen": "E119",
+      "destino": "E208"
+    },
+    {
+      "origen": "E256",
+      "destino": "E320"
+    },
+    {
+      "origen": "E043",
+      "destino": "E049"
+    },
+    {
+      "origen": "E056",
+      "destino": "E069"
+    },
+    {
+      "origen": "E149",
+      "destino": "E155"
+    },
+    {
+      "origen": "E202",
+      "destino": "E282"
+    },
+    {
+      "origen": "E374",
+      "destino": "E382"
+    },
+    {
+      "origen": "E058",
+      "destino": "E079"
+    },
+    {
+      "origen": "E377",
+      "destino": "E398"
+    },
+    {
+      "origen": "E029",
+      "destino": "E126"
+    },
+    {
+      "origen": "E226",
+      "destino": "E398"
+    },
+    {
+      "origen": "E306",
+      "destino": "E349"
+    },
+    {
+      "origen": "E294",
+      "destino": "E376"
+    },
+    {
+      "origen": "E207",
+      "destino": "E258"
+    },
+    {
+      "origen": "E081",
+      "destino": "E370"
+    },
+    {
+      "origen": "E098",
+      "destino": "E280"
+    },
+    {
+      "origen": "E016",
+      "destino": "E046"
+    },
+    {
+      "origen": "E141",
+      "destino": "E158"
+    },
+    {
+      "origen": "E005",
+      "destino": "E098"
+    },
+    {
+      "origen": "E154",
+      "destino": "E270"
+    },
+    {
+      "origen": "E107",
+      "destino": "E162"
+    },
+    {
+      "origen": "E013",
+      "destino": "E069"
+    },
+    {
+      "origen": "E303",
+      "destino": "E364"
+    },
+    {
+      "origen": "E100",
+      "destino": "E330"
+    },
+    {
+      "origen": "E267",
+      "destino": "E363"
+    },
+    {
+      "origen": "E219",
+      "destino": "E313"
+    },
+    {
+      "origen": "E397",
+      "destino": "E398"
+    },
+    {
+      "origen": "E123",
+      "destino": "E197"
+    },
+    {
+      "origen": "E359",
+      "destino": "E397"
+    },
+    {
+      "origen": "E086",
+      "destino": "E171"
+    },
+    {
+      "origen": "E368",
+      "destino": "E381"
+    },
+    {
+      "origen": "E267",
+      "destino": "E367"
+    },
+    {
+      "origen": "E276",
+      "destino": "E316"
+    },
+    {
+      "origen": "E194",
+      "destino": "E327"
+    },
+    {
+      "origen": "E133",
+      "destino": "E192"
+    },
+    {
+      "origen": "E290",
+      "destino": "E337"
+    },
+    {
+      "origen": "E146",
+      "destino": "E148"
+    },
+    {
+      "origen": "E260",
+      "destino": "E373"
+    },
+    {
+      "origen": "E248",
+      "destino": "E331"
+    },
+    {
+      "origen": "E354",
+      "destino": "E365"
+    },
+    {
+      "origen": "E077",
+      "destino": "E096"
+    },
+    {
+      "origen": "E296",
+      "destino": "E370"
+    },
+    {
+      "origen": "E239",
+      "destino": "E306"
+    },
+    {
+      "origen": "E053",
+      "destino": "E152"
+    },
+    {
+      "origen": "E066",
+      "destino": "E363"
+    },
+    {
+      "origen": "E105",
+      "destino": "E131"
+    },
+    {
+      "origen": "E221",
+      "destino": "E250"
+    },
+    {
+      "origen": "E049",
+      "destino": "E066"
+    },
+    {
+      "origen": "E080",
+      "destino": "E092"
+    },
+    {
+      "origen": "E330",
+      "destino": "E358"
+    },
+    {
+      "origen": "E246",
+      "destino": "E258"
+    },
+    {
+      "origen": "E140",
+      "destino": "E195"
+    },
+    {
+      "origen": "E283",
+      "destino": "E312"
+    },
+    {
+      "origen": "E111",
+      "destino": "E138"
+    },
+    {
+      "origen": "E187",
+      "destino": "E380"
+    },
+    {
+      "origen": "E222",
+      "destino": "E279"
+    },
+    {
+      "origen": "E082",
+      "destino": "E122"
+    },
+    {
+      "origen": "E101",
+      "destino": "E198"
+    },
+    {
+      "origen": "E035",
+      "destino": "E057"
+    },
+    {
+      "origen": "E214",
+      "destino": "E289"
+    },
+    {
+      "origen": "E097",
+      "destino": "E174"
+    },
+    {
+      "origen": "E386",
+      "destino": "E393"
+    },
+    {
+      "origen": "E340",
+      "destino": "E352"
+    },
+    {
+      "origen": "E169",
+      "destino": "E188"
+    },
+    {
+      "origen": "E297",
+      "destino": "E307"
+    },
+    {
+      "origen": "E324",
+      "destino": "E372"
+    },
+    {
+      "origen": "E231",
+      "destino": "E317"
+    },
+    {
+      "origen": "E305",
+      "destino": "E333"
+    },
+    {
+      "origen": "E068",
+      "destino": "E313"
+    },
+    {
+      "origen": "E156",
+      "destino": "E232"
+    },
+    {
+      "origen": "E289",
+      "destino": "E354"
+    },
+    {
+      "origen": "E153",
+      "destino": "E155"
+    },
+    {
+      "origen": "E275",
+      "destino": "E292"
+    },
+    {
+      "origen": "E224",
+      "destino": "E262"
+    },
+    {
+      "origen": "E011",
+      "destino": "E071"
+    },
+    {
+      "origen": "E080",
+      "destino": "E305"
+    },
+    {
+      "origen": "E145",
+      "destino": "E188"
+    },
+    {
+      "origen": "E202",
+      "destino": "E206"
+    },
+    {
+      "origen": "E271",
+      "destino": "E351"
+    },
+    {
+      "origen": "E148",
+      "destino": "E225"
+    },
+    {
+      "origen": "E347",
+      "destino": "E377"
+    },
+    {
+      "origen": "E308",
+      "destino": "E356"
+    },
+    {
+      "origen": "E309",
+      "destino": "E381"
+    },
+    {
+      "origen": "E311",
+      "destino": "E338"
+    },
+    {
+      "origen": "E011",
+      "destino": "E015"
+    },
+    {
+      "origen": "E280",
+      "destino": "E301"
+    },
+    {
+      "origen": "E152",
+      "destino": "E163"
+    },
+    {
+      "origen": "E148",
+      "destino": "E248"
+    },
+    {
+      "origen": "E221",
+      "destino": "E291"
+    },
+    {
+      "origen": "E198",
+      "destino": "E246"
+    },
+    {
+      "origen": "E087",
+      "destino": "E119"
+    },
+    {
+      "origen": "E116",
+      "destino": "E200"
+    },
+    {
+      "origen": "E151",
+      "destino": "E184"
+    },
+    {
+      "origen": "E169",
+      "destino": "E349"
+    },
+    {
+      "origen": "E058",
+      "destino": "E100"
+    },
+    {
+      "origen": "E380",
+      "destino": "E388"
+    },
+    {
+      "origen": "E060",
+      "destino": "E149"
+    },
+    {
+      "origen": "E141",
+      "destino": "E160"
+    },
+    {
+      "origen": "E102",
+      "destino": "E296"
+    },
+    {
+      "origen": "E137",
+      "destino": "E228"
+    },
+    {
+      "origen": "E073",
+      "destino": "E134"
+    },
+    {
+      "origen": "E259",
+      "destino": "E339"
+    },
+    {
+      "origen": "E132",
+      "destino": "E163"
+    },
+    {
+      "origen": "E137",
+      "destino": "E165"
+    },
+    {
+      "origen": "E300",
+      "destino": "E360"
+    },
+    {
+      "origen": "E359",
+      "destino": "E390"
+    },
+    {
+      "origen": "E292",
+      "destino": "E388"
+    },
+    {
+      "origen": "E205",
+      "destino": "E224"
+    },
+    {
+      "origen": "E198",
+      "destino": "E266"
+    },
+    {
+      "origen": "E175",
+      "destino": "E271"
+    },
+    {
+      "origen": "E136",
+      "destino": "E151"
+    },
+    {
+      "origen": "E331",
+      "destino": "E389"
+    },
+    {
+      "origen": "E189",
+      "destino": "E192"
+    },
+    {
+      "origen": "E098",
+      "destino": "E135"
+    },
+    {
+      "origen": "E369",
+      "destino": "E398"
+    },
+    {
+      "origen": "E280",
+      "destino": "E342"
+    },
+    {
+      "origen": "E307",
+      "destino": "E394"
+    },
+    {
+      "origen": "E239",
+      "destino": "E334"
+    },
+    {
+      "origen": "E199",
+      "destino": "E216"
+    },
+    {
+      "origen": "E175",
+      "destino": "E251"
+    },
+    {
+      "origen": "E072",
+      "destino": "E123"
+    },
+    {
+      "origen": "E325",
+      "destino": "E382"
+    },
+    {
+      "origen": "E236",
+      "destino": "E322"
+    },
+    {
+      "origen": "E251",
+      "destino": "E318"
+    },
+    {
+      "origen": "E153",
+      "destino": "E169"
+    },
+    {
+      "origen": "E268",
+      "destino": "E326"
+    },
+    {
+      "origen": "E388",
+      "destino": "E395"
+    },
+    {
+      "origen": "E314",
+      "destino": "E326"
+    },
+    {
+      "origen": "E017",
+      "destino": "E051"
+    },
+    {
+      "origen": "E217",
+      "destino": "E249"
+    },
+    {
+      "origen": "E038",
+      "destino": "E074"
+    },
+    {
+      "origen": "E329",
+      "destino": "E386"
+    }
+  ],
+  "flujo_inferido": false,
+  "universo_riesgos": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20"
+  ],
+  "categorias_riesgo": [
+    {
+      "id": "R01",
+      "categoria": "sesgo",
+      "importancia": 6.0
+    },
+    {
+      "id": "R02",
+      "categoria": "privacidad",
+      "importancia": 2.0
+    },
+    {
+      "id": "R03",
+      "categoria": "formato",
+      "importancia": 6.0
+    },
+    {
+      "id": "R04",
+      "categoria": "seguridad",
+      "importancia": 3.0
+    },
+    {
+      "id": "R05",
+      "categoria": "trazabilidad",
+      "importancia": 2.0
+    },
+    {
+      "id": "R06",
+      "categoria": "equidad",
+      "importancia": 2.0
+    },
+    {
+      "id": "R07",
+      "categoria": "robustez",
+      "importancia": 3.0
+    },
+    {
+      "id": "R08",
+      "categoria": "cumplimiento",
+      "importancia": 5.0
+    },
+    {
+      "id": "R09",
+      "categoria": "sesgo",
+      "importancia": 6.0
+    },
+    {
+      "id": "R10",
+      "categoria": "privacidad",
+      "importancia": 2.0
+    },
+    {
+      "id": "R11",
+      "categoria": "formato",
+      "importancia": 5.0
+    },
+    {
+      "id": "R12",
+      "categoria": "seguridad",
+      "importancia": 4.0
+    },
+    {
+      "id": "R13",
+      "categoria": "trazabilidad",
+      "importancia": 1.0
+    },
+    {
+      "id": "R14",
+      "categoria": "equidad",
+      "importancia": 2.0
+    },
+    {
+      "id": "R15",
+      "categoria": "robustez",
+      "importancia": 6.0
+    },
+    {
+      "id": "R16",
+      "categoria": "cumplimiento",
+      "importancia": 1.0
+    },
+    {
+      "id": "R17",
+      "categoria": "sesgo",
+      "importancia": 5.0
+    },
+    {
+      "id": "R18",
+      "categoria": "privacidad",
+      "importancia": 2.0
+    },
+    {
+      "id": "R19",
+      "categoria": "formato",
+      "importancia": 3.0
+    },
+    {
+      "id": "R20",
+      "categoria": "seguridad",
+      "importancia": 5.0
+    }
+  ],
+  "interacciones": [
+    {
+      "id": "INT-001",
+      "descripcion": "Interacción sintética 1",
+      "riesgos_cubiertos": [
+        "R03",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R13",
+        "R14"
+      ],
+      "costo": 23.0
+    },
+    {
+      "id": "INT-002",
+      "descripcion": "Interacción sintética 2",
+      "riesgos_cubiertos": [
+        "R01",
+        "R04",
+        "R14",
+        "R16",
+        "R17"
+      ],
+      "costo": 5.0
+    },
+    {
+      "id": "INT-003",
+      "descripcion": "Interacción sintética 3",
+      "riesgos_cubiertos": [
+        "R01",
+        "R06",
+        "R09",
+        "R13",
+        "R15",
+        "R17",
+        "R19"
+      ],
+      "costo": 21.0
+    },
+    {
+      "id": "INT-004",
+      "descripcion": "Interacción sintética 4",
+      "riesgos_cubiertos": [
+        "R16"
+      ],
+      "costo": 3.0
+    },
+    {
+      "id": "INT-005",
+      "descripcion": "Interacción sintética 5",
+      "riesgos_cubiertos": [
+        "R05",
+        "R06",
+        "R08",
+        "R09",
+        "R12",
+        "R13",
+        "R15",
+        "R18"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-006",
+      "descripcion": "Interacción sintética 6",
+      "riesgos_cubiertos": [
+        "R03",
+        "R09",
+        "R12",
+        "R14",
+        "R15"
+      ],
+      "costo": 5.0
+    },
+    {
+      "id": "INT-007",
+      "descripcion": "Interacción sintética 7",
+      "riesgos_cubiertos": [
+        "R03",
+        "R06",
+        "R08",
+        "R09",
+        "R13"
+      ],
+      "costo": 18.0
+    },
+    {
+      "id": "INT-008",
+      "descripcion": "Interacción sintética 8",
+      "riesgos_cubiertos": [
+        "R02",
+        "R08",
+        "R11",
+        "R20"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-009",
+      "descripcion": "Interacción sintética 9",
+      "riesgos_cubiertos": [
+        "R08",
+        "R16"
+      ],
+      "costo": 4.0
+    },
+    {
+      "id": "INT-010",
+      "descripcion": "Interacción sintética 10",
+      "riesgos_cubiertos": [
+        "R04",
+        "R08",
+        "R13",
+        "R16",
+        "R20"
+      ],
+      "costo": 12.0
+    },
+    {
+      "id": "INT-011",
+      "descripcion": "Interacción sintética 11",
+      "riesgos_cubiertos": [
+        "R02",
+        "R04",
+        "R07",
+        "R13",
+        "R15",
+        "R17"
+      ],
+      "costo": 21.0
+    },
+    {
+      "id": "INT-012",
+      "descripcion": "Interacción sintética 12",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R07",
+        "R08",
+        "R12",
+        "R15",
+        "R17",
+        "R18"
+      ],
+      "costo": 20.0
+    },
+    {
+      "id": "INT-013",
+      "descripcion": "Interacción sintética 13",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R03",
+        "R06",
+        "R07",
+        "R09",
+        "R16"
+      ],
+      "costo": 21.0
+    },
+    {
+      "id": "INT-014",
+      "descripcion": "Interacción sintética 14",
+      "riesgos_cubiertos": [
+        "R11"
+      ],
+      "costo": 4.0
+    },
+    {
+      "id": "INT-015",
+      "descripcion": "Interacción sintética 15",
+      "riesgos_cubiertos": [
+        "R02",
+        "R05"
+      ],
+      "costo": 4.0
+    },
+    {
+      "id": "INT-016",
+      "descripcion": "Interacción sintética 16",
+      "riesgos_cubiertos": [
+        "R17"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-017",
+      "descripcion": "Interacción sintética 17",
+      "riesgos_cubiertos": [
+        "R05",
+        "R07",
+        "R08",
+        "R14",
+        "R15",
+        "R17"
+      ],
+      "costo": 15.0
+    },
+    {
+      "id": "INT-018",
+      "descripcion": "Interacción sintética 18",
+      "riesgos_cubiertos": [
+        "R04",
+        "R06",
+        "R09",
+        "R19",
+        "R20"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-019",
+      "descripcion": "Interacción sintética 19",
+      "riesgos_cubiertos": [
+        "R02",
+        "R10",
+        "R13",
+        "R15",
+        "R17",
+        "R18",
+        "R20"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-020",
+      "descripcion": "Interacción sintética 20",
+      "riesgos_cubiertos": [
+        "R01",
+        "R08",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R18",
+        "R19"
+      ],
+      "costo": 25.0
+    },
+    {
+      "id": "INT-021",
+      "descripcion": "Interacción sintética 21",
+      "riesgos_cubiertos": [
+        "R02",
+        "R07",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "costo": 17.0
+    },
+    {
+      "id": "INT-022",
+      "descripcion": "Interacción sintética 22",
+      "riesgos_cubiertos": [
+        "R02",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R09",
+        "R10",
+        "R20"
+      ],
+      "costo": 29.0
+    },
+    {
+      "id": "INT-023",
+      "descripcion": "Interacción sintética 23",
+      "riesgos_cubiertos": [
+        "R04",
+        "R12"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-024",
+      "descripcion": "Interacción sintética 24",
+      "riesgos_cubiertos": [
+        "R03",
+        "R15",
+        "R19"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-025",
+      "descripcion": "Interacción sintética 25",
+      "riesgos_cubiertos": [
+        "R12",
+        "R15",
+        "R18",
+        "R19"
+      ],
+      "costo": 12.0
+    },
+    {
+      "id": "INT-026",
+      "descripcion": "Interacción sintética 26",
+      "riesgos_cubiertos": [
+        "R01",
+        "R04",
+        "R12",
+        "R17",
+        "R19"
+      ],
+      "costo": 18.0
+    },
+    {
+      "id": "INT-027",
+      "descripcion": "Interacción sintética 27",
+      "riesgos_cubiertos": [
+        "R03",
+        "R10"
+      ],
+      "costo": 4.0
+    },
+    {
+      "id": "INT-028",
+      "descripcion": "Interacción sintética 28",
+      "riesgos_cubiertos": [
+        "R14"
+      ],
+      "costo": 4.0
+    },
+    {
+      "id": "INT-029",
+      "descripcion": "Interacción sintética 29",
+      "riesgos_cubiertos": [
+        "R01",
+        "R05",
+        "R15",
+        "R17",
+        "R18"
+      ],
+      "costo": 15.0
+    },
+    {
+      "id": "INT-030",
+      "descripcion": "Interacción sintética 30",
+      "riesgos_cubiertos": [
+        "R10",
+        "R13",
+        "R19"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-031",
+      "descripcion": "Interacción sintética 31",
+      "riesgos_cubiertos": [
+        "R02",
+        "R04",
+        "R15",
+        "R16"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-032",
+      "descripcion": "Interacción sintética 32",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R04",
+        "R07",
+        "R09",
+        "R11",
+        "R14"
+      ],
+      "costo": 19.0
+    },
+    {
+      "id": "INT-033",
+      "descripcion": "Interacción sintética 33",
+      "riesgos_cubiertos": [
+        "R05",
+        "R09",
+        "R16"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-034",
+      "descripcion": "Interacción sintética 34",
+      "riesgos_cubiertos": [
+        "R05"
+      ],
+      "costo": 4.0
+    },
+    {
+      "id": "INT-035",
+      "descripcion": "Interacción sintética 35",
+      "riesgos_cubiertos": [
+        "R01",
+        "R10",
+        "R17"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-036",
+      "descripcion": "Interacción sintética 36",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R19"
+      ],
+      "costo": 11.0
+    },
+    {
+      "id": "INT-037",
+      "descripcion": "Interacción sintética 37",
+      "riesgos_cubiertos": [
+        "R05",
+        "R06",
+        "R14",
+        "R15",
+        "R16",
+        "R18"
+      ],
+      "costo": 23.0
+    },
+    {
+      "id": "INT-038",
+      "descripcion": "Interacción sintética 38",
+      "riesgos_cubiertos": [
+        "R01",
+        "R12"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-039",
+      "descripcion": "Interacción sintética 39",
+      "riesgos_cubiertos": [
+        "R05",
+        "R06",
+        "R18",
+        "R20"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-040",
+      "descripcion": "Interacción sintética 40",
+      "riesgos_cubiertos": [
+        "R04",
+        "R06",
+        "R11",
+        "R12",
+        "R15",
+        "R17"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-041",
+      "descripcion": "Interacción sintética 41",
+      "riesgos_cubiertos": [
+        "R01",
+        "R04",
+        "R07",
+        "R08",
+        "R10",
+        "R11",
+        "R16",
+        "R19"
+      ],
+      "costo": 17.0
+    },
+    {
+      "id": "INT-042",
+      "descripcion": "Interacción sintética 42",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R15"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-043",
+      "descripcion": "Interacción sintética 43",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R05",
+        "R07",
+        "R17"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-044",
+      "descripcion": "Interacción sintética 44",
+      "riesgos_cubiertos": [
+        "R01",
+        "R07",
+        "R11",
+        "R15",
+        "R18"
+      ],
+      "costo": 5.0
+    },
+    {
+      "id": "INT-045",
+      "descripcion": "Interacción sintética 45",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R05",
+        "R10",
+        "R13",
+        "R14",
+        "R15",
+        "R17"
+      ],
+      "costo": 25.0
+    },
+    {
+      "id": "INT-046",
+      "descripcion": "Interacción sintética 46",
+      "riesgos_cubiertos": [
+        "R09",
+        "R15"
+      ],
+      "costo": 11.0
+    },
+    {
+      "id": "INT-047",
+      "descripcion": "Interacción sintética 47",
+      "riesgos_cubiertos": [
+        "R01",
+        "R05",
+        "R08",
+        "R19"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-048",
+      "descripcion": "Interacción sintética 48",
+      "riesgos_cubiertos": [
+        "R02",
+        "R09",
+        "R19"
+      ],
+      "costo": 4.0
+    },
+    {
+      "id": "INT-049",
+      "descripcion": "Interacción sintética 49",
+      "riesgos_cubiertos": [
+        "R03",
+        "R06",
+        "R08",
+        "R13",
+        "R14",
+        "R15",
+        "R17",
+        "R20"
+      ],
+      "costo": 13.0
+    },
+    {
+      "id": "INT-050",
+      "descripcion": "Interacción sintética 50",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R16",
+        "R18"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-051",
+      "descripcion": "Interacción sintética 51",
+      "riesgos_cubiertos": [
+        "R01",
+        "R04",
+        "R06",
+        "R11",
+        "R12",
+        "R14",
+        "R16"
+      ],
+      "costo": 17.0
+    },
+    {
+      "id": "INT-052",
+      "descripcion": "Interacción sintética 52",
+      "riesgos_cubiertos": [
+        "R02",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R20"
+      ],
+      "costo": 19.0
+    },
+    {
+      "id": "INT-053",
+      "descripcion": "Interacción sintética 53",
+      "riesgos_cubiertos": [
+        "R07",
+        "R09",
+        "R12",
+        "R19"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-054",
+      "descripcion": "Interacción sintética 54",
+      "riesgos_cubiertos": [
+        "R01",
+        "R12",
+        "R13",
+        "R15"
+      ],
+      "costo": 17.0
+    },
+    {
+      "id": "INT-055",
+      "descripcion": "Interacción sintética 55",
+      "riesgos_cubiertos": [
+        "R04"
+      ],
+      "costo": 1.0
+    },
+    {
+      "id": "INT-056",
+      "descripcion": "Interacción sintética 56",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R18"
+      ],
+      "costo": 12.0
+    },
+    {
+      "id": "INT-057",
+      "descripcion": "Interacción sintética 57",
+      "riesgos_cubiertos": [
+        "R07",
+        "R08"
+      ],
+      "costo": 5.0
+    },
+    {
+      "id": "INT-058",
+      "descripcion": "Interacción sintética 58",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R07",
+        "R10",
+        "R14",
+        "R16",
+        "R18"
+      ],
+      "costo": 16.0
+    },
+    {
+      "id": "INT-059",
+      "descripcion": "Interacción sintética 59",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R08",
+        "R15",
+        "R18"
+      ],
+      "costo": 22.0
+    },
+    {
+      "id": "INT-060",
+      "descripcion": "Interacción sintética 60",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R05",
+        "R09",
+        "R18",
+        "R20"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-061",
+      "descripcion": "Interacción sintética 61",
+      "riesgos_cubiertos": [
+        "R01",
+        "R04",
+        "R19",
+        "R20"
+      ],
+      "costo": 13.0
+    },
+    {
+      "id": "INT-062",
+      "descripcion": "Interacción sintética 62",
+      "riesgos_cubiertos": [
+        "R10"
+      ],
+      "costo": 5.0
+    },
+    {
+      "id": "INT-063",
+      "descripcion": "Interacción sintética 63",
+      "riesgos_cubiertos": [
+        "R07",
+        "R08",
+        "R13"
+      ],
+      "costo": 14.0
+    },
+    {
+      "id": "INT-064",
+      "descripcion": "Interacción sintética 64",
+      "riesgos_cubiertos": [
+        "R11",
+        "R14"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-065",
+      "descripcion": "Interacción sintética 65",
+      "riesgos_cubiertos": [
+        "R13",
+        "R20"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-066",
+      "descripcion": "Interacción sintética 66",
+      "riesgos_cubiertos": [
+        "R02",
+        "R04",
+        "R08",
+        "R15",
+        "R16",
+        "R19",
+        "R20"
+      ],
+      "costo": 25.0
+    },
+    {
+      "id": "INT-067",
+      "descripcion": "Interacción sintética 67",
+      "riesgos_cubiertos": [
+        "R02",
+        "R06",
+        "R10",
+        "R17"
+      ],
+      "costo": 13.0
+    },
+    {
+      "id": "INT-068",
+      "descripcion": "Interacción sintética 68",
+      "riesgos_cubiertos": [
+        "R04",
+        "R17",
+        "R18",
+        "R20"
+      ],
+      "costo": 16.0
+    },
+    {
+      "id": "INT-069",
+      "descripcion": "Interacción sintética 69",
+      "riesgos_cubiertos": [
+        "R12",
+        "R18"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-070",
+      "descripcion": "Interacción sintética 70",
+      "riesgos_cubiertos": [
+        "R03",
+        "R12"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-071",
+      "descripcion": "Interacción sintética 71",
+      "riesgos_cubiertos": [
+        "R02",
+        "R05",
+        "R07",
+        "R12",
+        "R15",
+        "R18",
+        "R19"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-072",
+      "descripcion": "Interacción sintética 72",
+      "riesgos_cubiertos": [
+        "R02",
+        "R04",
+        "R07",
+        "R09",
+        "R12",
+        "R15"
+      ],
+      "costo": 12.0
+    },
+    {
+      "id": "INT-073",
+      "descripcion": "Interacción sintética 73",
+      "riesgos_cubiertos": [
+        "R03",
+        "R10",
+        "R14",
+        "R19"
+      ],
+      "costo": 13.0
+    },
+    {
+      "id": "INT-074",
+      "descripcion": "Interacción sintética 74",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R04",
+        "R07",
+        "R17",
+        "R19"
+      ],
+      "costo": 23.0
+    },
+    {
+      "id": "INT-075",
+      "descripcion": "Interacción sintética 75",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R13"
+      ],
+      "costo": 17.0
+    },
+    {
+      "id": "INT-076",
+      "descripcion": "Interacción sintética 76",
+      "riesgos_cubiertos": [
+        "R01",
+        "R07",
+        "R15",
+        "R17",
+        "R20"
+      ],
+      "costo": 20.0
+    },
+    {
+      "id": "INT-077",
+      "descripcion": "Interacción sintética 77",
+      "riesgos_cubiertos": [
+        "R06",
+        "R09",
+        "R12",
+        "R15",
+        "R17",
+        "R18",
+        "R20"
+      ],
+      "costo": 11.0
+    },
+    {
+      "id": "INT-078",
+      "descripcion": "Interacción sintética 78",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R08",
+        "R09",
+        "R13",
+        "R14",
+        "R15",
+        "R20"
+      ],
+      "costo": 27.0
+    },
+    {
+      "id": "INT-079",
+      "descripcion": "Interacción sintética 79",
+      "riesgos_cubiertos": [
+        "R09",
+        "R18"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-080",
+      "descripcion": "Interacción sintética 80",
+      "riesgos_cubiertos": [
+        "R01",
+        "R11"
+      ],
+      "costo": 4.0
+    },
+    {
+      "id": "INT-081",
+      "descripcion": "Interacción sintética 81",
+      "riesgos_cubiertos": [
+        "R05",
+        "R12",
+        "R17"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-082",
+      "descripcion": "Interacción sintética 82",
+      "riesgos_cubiertos": [
+        "R06",
+        "R16",
+        "R19"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-083",
+      "descripcion": "Interacción sintética 83",
+      "riesgos_cubiertos": [
+        "R10",
+        "R14"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-084",
+      "descripcion": "Interacción sintética 84",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R09",
+        "R12",
+        "R15"
+      ],
+      "costo": 14.0
+    },
+    {
+      "id": "INT-085",
+      "descripcion": "Interacción sintética 85",
+      "riesgos_cubiertos": [
+        "R13",
+        "R14",
+        "R17"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-086",
+      "descripcion": "Interacción sintética 86",
+      "riesgos_cubiertos": [
+        "R03",
+        "R13"
+      ],
+      "costo": 3.0
+    },
+    {
+      "id": "INT-087",
+      "descripcion": "Interacción sintética 87",
+      "riesgos_cubiertos": [
+        "R03",
+        "R04",
+        "R10",
+        "R18"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-088",
+      "descripcion": "Interacción sintética 88",
+      "riesgos_cubiertos": [
+        "R04"
+      ],
+      "costo": 3.0
+    },
+    {
+      "id": "INT-089",
+      "descripcion": "Interacción sintética 89",
+      "riesgos_cubiertos": [
+        "R06",
+        "R08",
+        "R11",
+        "R14",
+        "R18"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-090",
+      "descripcion": "Interacción sintética 90",
+      "riesgos_cubiertos": [
+        "R08",
+        "R09",
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "costo": 15.0
+    },
+    {
+      "id": "INT-091",
+      "descripcion": "Interacción sintética 91",
+      "riesgos_cubiertos": [
+        "R13",
+        "R14",
+        "R16"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-092",
+      "descripcion": "Interacción sintética 92",
+      "riesgos_cubiertos": [
+        "R05",
+        "R07",
+        "R10",
+        "R20"
+      ],
+      "costo": 12.0
+    },
+    {
+      "id": "INT-093",
+      "descripcion": "Interacción sintética 93",
+      "riesgos_cubiertos": [
+        "R02",
+        "R10",
+        "R12",
+        "R16"
+      ],
+      "costo": 11.0
+    },
+    {
+      "id": "INT-094",
+      "descripcion": "Interacción sintética 94",
+      "riesgos_cubiertos": [
+        "R15",
+        "R17",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "costo": 5.0
+    },
+    {
+      "id": "INT-095",
+      "descripcion": "Interacción sintética 95",
+      "riesgos_cubiertos": [
+        "R05",
+        "R06",
+        "R09",
+        "R10",
+        "R13",
+        "R18"
+      ],
+      "costo": 18.0
+    },
+    {
+      "id": "INT-096",
+      "descripcion": "Interacción sintética 96",
+      "riesgos_cubiertos": [
+        "R04",
+        "R07"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-097",
+      "descripcion": "Interacción sintética 97",
+      "riesgos_cubiertos": [
+        "R06",
+        "R18",
+        "R20"
+      ],
+      "costo": 13.0
+    },
+    {
+      "id": "INT-098",
+      "descripcion": "Interacción sintética 98",
+      "riesgos_cubiertos": [
+        "R05",
+        "R07",
+        "R12",
+        "R15",
+        "R19"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-099",
+      "descripcion": "Interacción sintética 99",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R03",
+        "R09",
+        "R19"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-100",
+      "descripcion": "Interacción sintética 100",
+      "riesgos_cubiertos": [
+        "R02"
+      ],
+      "costo": 2.0
+    },
+    {
+      "id": "INT-101",
+      "descripcion": "Interacción sintética 101",
+      "riesgos_cubiertos": [
+        "R05"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-102",
+      "descripcion": "Interacción sintética 102",
+      "riesgos_cubiertos": [
+        "R10"
+      ],
+      "costo": 5.0
+    },
+    {
+      "id": "INT-103",
+      "descripcion": "Interacción sintética 103",
+      "riesgos_cubiertos": [
+        "R01",
+        "R07",
+        "R08",
+        "R12",
+        "R17",
+        "R20"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-104",
+      "descripcion": "Interacción sintética 104",
+      "riesgos_cubiertos": [
+        "R01",
+        "R07",
+        "R08",
+        "R09",
+        "R13",
+        "R14",
+        "R16",
+        "R20"
+      ],
+      "costo": 20.0
+    },
+    {
+      "id": "INT-105",
+      "descripcion": "Interacción sintética 105",
+      "riesgos_cubiertos": [
+        "R03",
+        "R05",
+        "R12",
+        "R18",
+        "R19"
+      ],
+      "costo": 15.0
+    },
+    {
+      "id": "INT-106",
+      "descripcion": "Interacción sintética 106",
+      "riesgos_cubiertos": [
+        "R16",
+        "R20"
+      ],
+      "costo": 4.0
+    },
+    {
+      "id": "INT-107",
+      "descripcion": "Interacción sintética 107",
+      "riesgos_cubiertos": [
+        "R06",
+        "R17"
+      ],
+      "costo": 3.0
+    },
+    {
+      "id": "INT-108",
+      "descripcion": "Interacción sintética 108",
+      "riesgos_cubiertos": [
+        "R18"
+      ],
+      "costo": 5.0
+    },
+    {
+      "id": "INT-109",
+      "descripcion": "Interacción sintética 109",
+      "riesgos_cubiertos": [
+        "R04",
+        "R06",
+        "R08",
+        "R16",
+        "R18"
+      ],
+      "costo": 11.0
+    },
+    {
+      "id": "INT-110",
+      "descripcion": "Interacción sintética 110",
+      "riesgos_cubiertos": [
+        "R02",
+        "R03",
+        "R06",
+        "R09",
+        "R12",
+        "R13"
+      ],
+      "costo": 19.0
+    },
+    {
+      "id": "INT-111",
+      "descripcion": "Interacción sintética 111",
+      "riesgos_cubiertos": [
+        "R05",
+        "R06",
+        "R09",
+        "R12",
+        "R14",
+        "R15"
+      ],
+      "costo": 11.0
+    },
+    {
+      "id": "INT-112",
+      "descripcion": "Interacción sintética 112",
+      "riesgos_cubiertos": [
+        "R09",
+        "R16"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-113",
+      "descripcion": "Interacción sintética 113",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R06",
+        "R07",
+        "R09",
+        "R15",
+        "R18",
+        "R19"
+      ],
+      "costo": 24.0
+    },
+    {
+      "id": "INT-114",
+      "descripcion": "Interacción sintética 114",
+      "riesgos_cubiertos": [
+        "R01",
+        "R07",
+        "R09",
+        "R12",
+        "R18"
+      ],
+      "costo": 16.0
+    },
+    {
+      "id": "INT-115",
+      "descripcion": "Interacción sintética 115",
+      "riesgos_cubiertos": [
+        "R03",
+        "R07",
+        "R19"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-116",
+      "descripcion": "Interacción sintética 116",
+      "riesgos_cubiertos": [
+        "R06",
+        "R20"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-117",
+      "descripcion": "Interacción sintética 117",
+      "riesgos_cubiertos": [
+        "R01",
+        "R06",
+        "R14",
+        "R19"
+      ],
+      "costo": 5.0
+    },
+    {
+      "id": "INT-118",
+      "descripcion": "Interacción sintética 118",
+      "riesgos_cubiertos": [
+        "R02",
+        "R04",
+        "R05",
+        "R08",
+        "R11",
+        "R13",
+        "R16",
+        "R18"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-119",
+      "descripcion": "Interacción sintética 119",
+      "riesgos_cubiertos": [
+        "R03",
+        "R07",
+        "R11",
+        "R15",
+        "R20"
+      ],
+      "costo": 17.0
+    },
+    {
+      "id": "INT-120",
+      "descripcion": "Interacción sintética 120",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R09",
+        "R12",
+        "R14"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-121",
+      "descripcion": "Interacción sintética 121",
+      "riesgos_cubiertos": [
+        "R08",
+        "R10",
+        "R11",
+        "R15",
+        "R16",
+        "R17",
+        "R19"
+      ],
+      "costo": 12.0
+    },
+    {
+      "id": "INT-122",
+      "descripcion": "Interacción sintética 122",
+      "riesgos_cubiertos": [
+        "R02",
+        "R06",
+        "R07",
+        "R08",
+        "R11",
+        "R14",
+        "R15",
+        "R18"
+      ],
+      "costo": 26.0
+    },
+    {
+      "id": "INT-123",
+      "descripcion": "Interacción sintética 123",
+      "riesgos_cubiertos": [
+        "R01",
+        "R04",
+        "R08",
+        "R13",
+        "R17",
+        "R20"
+      ],
+      "costo": 13.0
+    },
+    {
+      "id": "INT-124",
+      "descripcion": "Interacción sintética 124",
+      "riesgos_cubiertos": [
+        "R08"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-125",
+      "descripcion": "Interacción sintética 125",
+      "riesgos_cubiertos": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-126",
+      "descripcion": "Interacción sintética 126",
+      "riesgos_cubiertos": [
+        "R02",
+        "R16",
+        "R20"
+      ],
+      "costo": 3.0
+    },
+    {
+      "id": "INT-127",
+      "descripcion": "Interacción sintética 127",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R04",
+        "R10",
+        "R11",
+        "R17",
+        "R20"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-128",
+      "descripcion": "Interacción sintética 128",
+      "riesgos_cubiertos": [
+        "R01",
+        "R04",
+        "R05",
+        "R09",
+        "R14",
+        "R15",
+        "R19"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-129",
+      "descripcion": "Interacción sintética 129",
+      "riesgos_cubiertos": [
+        "R03",
+        "R07",
+        "R08",
+        "R17"
+      ],
+      "costo": 11.0
+    },
+    {
+      "id": "INT-130",
+      "descripcion": "Interacción sintética 130",
+      "riesgos_cubiertos": [
+        "R04",
+        "R08",
+        "R13",
+        "R15"
+      ],
+      "costo": 14.0
+    },
+    {
+      "id": "INT-131",
+      "descripcion": "Interacción sintética 131",
+      "riesgos_cubiertos": [
+        "R04",
+        "R11",
+        "R13"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-132",
+      "descripcion": "Interacción sintética 132",
+      "riesgos_cubiertos": [
+        "R05",
+        "R06",
+        "R10",
+        "R12"
+      ],
+      "costo": 16.0
+    },
+    {
+      "id": "INT-133",
+      "descripcion": "Interacción sintética 133",
+      "riesgos_cubiertos": [
+        "R06",
+        "R09",
+        "R12",
+        "R14",
+        "R16",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "costo": 21.0
+    },
+    {
+      "id": "INT-134",
+      "descripcion": "Interacción sintética 134",
+      "riesgos_cubiertos": [
+        "R17"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-135",
+      "descripcion": "Interacción sintética 135",
+      "riesgos_cubiertos": [
+        "R02",
+        "R07",
+        "R09",
+        "R15"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-136",
+      "descripcion": "Interacción sintética 136",
+      "riesgos_cubiertos": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "costo": 3.0
+    },
+    {
+      "id": "INT-137",
+      "descripcion": "Interacción sintética 137",
+      "riesgos_cubiertos": [
+        "R10",
+        "R13",
+        "R17",
+        "R18",
+        "R19"
+      ],
+      "costo": 14.0
+    },
+    {
+      "id": "INT-138",
+      "descripcion": "Interacción sintética 138",
+      "riesgos_cubiertos": [
+        "R02",
+        "R05",
+        "R06",
+        "R09",
+        "R13",
+        "R14",
+        "R20"
+      ],
+      "costo": 22.0
+    },
+    {
+      "id": "INT-139",
+      "descripcion": "Interacción sintética 139",
+      "riesgos_cubiertos": [
+        "R05",
+        "R07",
+        "R10",
+        "R11",
+        "R12",
+        "R17"
+      ],
+      "costo": 11.0
+    },
+    {
+      "id": "INT-140",
+      "descripcion": "Interacción sintética 140",
+      "riesgos_cubiertos": [
+        "R16"
+      ],
+      "costo": 3.0
+    },
+    {
+      "id": "INT-141",
+      "descripcion": "Interacción sintética 141",
+      "riesgos_cubiertos": [
+        "R10",
+        "R14"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-142",
+      "descripcion": "Interacción sintética 142",
+      "riesgos_cubiertos": [
+        "R01",
+        "R05",
+        "R06",
+        "R07",
+        "R09",
+        "R10",
+        "R16",
+        "R18"
+      ],
+      "costo": 12.0
+    },
+    {
+      "id": "INT-143",
+      "descripcion": "Interacción sintética 143",
+      "riesgos_cubiertos": [
+        "R05",
+        "R17"
+      ],
+      "costo": 2.0
+    },
+    {
+      "id": "INT-144",
+      "descripcion": "Interacción sintética 144",
+      "riesgos_cubiertos": [
+        "R01",
+        "R11",
+        "R16",
+        "R18"
+      ],
+      "costo": 13.0
+    },
+    {
+      "id": "INT-145",
+      "descripcion": "Interacción sintética 145",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R06",
+        "R10",
+        "R11",
+        "R14",
+        "R18",
+        "R19"
+      ],
+      "costo": 12.0
+    },
+    {
+      "id": "INT-146",
+      "descripcion": "Interacción sintética 146",
+      "riesgos_cubiertos": [
+        "R06",
+        "R07",
+        "R09",
+        "R11"
+      ],
+      "costo": 11.0
+    },
+    {
+      "id": "INT-147",
+      "descripcion": "Interacción sintética 147",
+      "riesgos_cubiertos": [
+        "R13"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-148",
+      "descripcion": "Interacción sintética 148",
+      "riesgos_cubiertos": [
+        "R04",
+        "R05",
+        "R11",
+        "R19",
+        "R20"
+      ],
+      "costo": 16.0
+    },
+    {
+      "id": "INT-149",
+      "descripcion": "Interacción sintética 149",
+      "riesgos_cubiertos": [
+        "R04",
+        "R06",
+        "R08",
+        "R09",
+        "R10",
+        "R12",
+        "R14",
+        "R15"
+      ],
+      "costo": 26.0
+    },
+    {
+      "id": "INT-150",
+      "descripcion": "Interacción sintética 150",
+      "riesgos_cubiertos": [
+        "R10",
+        "R14"
+      ],
+      "costo": 5.0
+    },
+    {
+      "id": "INT-151",
+      "descripcion": "Interacción sintética 151",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R09",
+        "R11",
+        "R12",
+        "R13",
+        "R15",
+        "R19"
+      ],
+      "costo": 20.0
+    },
+    {
+      "id": "INT-152",
+      "descripcion": "Interacción sintética 152",
+      "riesgos_cubiertos": [
+        "R07",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-153",
+      "descripcion": "Interacción sintética 153",
+      "riesgos_cubiertos": [
+        "R02",
+        "R04",
+        "R08",
+        "R16",
+        "R18",
+        "R19"
+      ],
+      "costo": 16.0
+    },
+    {
+      "id": "INT-154",
+      "descripcion": "Interacción sintética 154",
+      "riesgos_cubiertos": [
+        "R04",
+        "R05",
+        "R08"
+      ],
+      "costo": 4.0
+    },
+    {
+      "id": "INT-155",
+      "descripcion": "Interacción sintética 155",
+      "riesgos_cubiertos": [
+        "R02",
+        "R06",
+        "R10"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-156",
+      "descripcion": "Interacción sintética 156",
+      "riesgos_cubiertos": [
+        "R01",
+        "R10",
+        "R14",
+        "R19"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-157",
+      "descripcion": "Interacción sintética 157",
+      "riesgos_cubiertos": [
+        "R03",
+        "R06",
+        "R08",
+        "R09",
+        "R12",
+        "R15",
+        "R17",
+        "R20"
+      ],
+      "costo": 19.0
+    },
+    {
+      "id": "INT-158",
+      "descripcion": "Interacción sintética 158",
+      "riesgos_cubiertos": [
+        "R03",
+        "R04",
+        "R07",
+        "R10",
+        "R11",
+        "R15",
+        "R17",
+        "R20"
+      ],
+      "costo": 19.0
+    },
+    {
+      "id": "INT-159",
+      "descripcion": "Interacción sintética 159",
+      "riesgos_cubiertos": [
+        "R11",
+        "R12",
+        "R17"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-160",
+      "descripcion": "Interacción sintética 160",
+      "riesgos_cubiertos": [
+        "R04",
+        "R05",
+        "R10",
+        "R12",
+        "R14",
+        "R16",
+        "R19",
+        "R20"
+      ],
+      "costo": 24.0
+    },
+    {
+      "id": "INT-161",
+      "descripcion": "Interacción sintética 161",
+      "riesgos_cubiertos": [
+        "R02",
+        "R04",
+        "R05",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R20"
+      ],
+      "costo": 12.0
+    },
+    {
+      "id": "INT-162",
+      "descripcion": "Interacción sintética 162",
+      "riesgos_cubiertos": [
+        "R19"
+      ],
+      "costo": 1.0
+    },
+    {
+      "id": "INT-163",
+      "descripcion": "Interacción sintética 163",
+      "riesgos_cubiertos": [
+        "R14"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-164",
+      "descripcion": "Interacción sintética 164",
+      "riesgos_cubiertos": [
+        "R08",
+        "R09",
+        "R12",
+        "R13",
+        "R18"
+      ],
+      "costo": 5.0
+    },
+    {
+      "id": "INT-165",
+      "descripcion": "Interacción sintética 165",
+      "riesgos_cubiertos": [
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "R08",
+        "R10",
+        "R13"
+      ],
+      "costo": 26.0
+    },
+    {
+      "id": "INT-166",
+      "descripcion": "Interacción sintética 166",
+      "riesgos_cubiertos": [
+        "R05",
+        "R07",
+        "R09",
+        "R13",
+        "R15",
+        "R16"
+      ],
+      "costo": 16.0
+    },
+    {
+      "id": "INT-167",
+      "descripcion": "Interacción sintética 167",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R11",
+        "R12",
+        "R15"
+      ],
+      "costo": 20.0
+    },
+    {
+      "id": "INT-168",
+      "descripcion": "Interacción sintética 168",
+      "riesgos_cubiertos": [
+        "R18",
+        "R20"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-169",
+      "descripcion": "Interacción sintética 169",
+      "riesgos_cubiertos": [
+        "R02",
+        "R11",
+        "R17"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-170",
+      "descripcion": "Interacción sintética 170",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R03",
+        "R07",
+        "R08",
+        "R09",
+        "R17"
+      ],
+      "costo": 18.0
+    },
+    {
+      "id": "INT-171",
+      "descripcion": "Interacción sintética 171",
+      "riesgos_cubiertos": [
+        "R01",
+        "R08",
+        "R14",
+        "R16",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "costo": 15.0
+    },
+    {
+      "id": "INT-172",
+      "descripcion": "Interacción sintética 172",
+      "riesgos_cubiertos": [
+        "R05",
+        "R13",
+        "R15",
+        "R17",
+        "R19"
+      ],
+      "costo": 16.0
+    },
+    {
+      "id": "INT-173",
+      "descripcion": "Interacción sintética 173",
+      "riesgos_cubiertos": [
+        "R01",
+        "R04",
+        "R06",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R16"
+      ],
+      "costo": 12.0
+    },
+    {
+      "id": "INT-174",
+      "descripcion": "Interacción sintética 174",
+      "riesgos_cubiertos": [
+        "R02",
+        "R04",
+        "R05",
+        "R06",
+        "R08",
+        "R09",
+        "R17"
+      ],
+      "costo": 18.0
+    },
+    {
+      "id": "INT-175",
+      "descripcion": "Interacción sintética 175",
+      "riesgos_cubiertos": [
+        "R04",
+        "R10",
+        "R11",
+        "R14",
+        "R16",
+        "R17",
+        "R20"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-176",
+      "descripcion": "Interacción sintética 176",
+      "riesgos_cubiertos": [
+        "R02",
+        "R04",
+        "R07",
+        "R13",
+        "R16",
+        "R20"
+      ],
+      "costo": 23.0
+    },
+    {
+      "id": "INT-177",
+      "descripcion": "Interacción sintética 177",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R07",
+        "R08",
+        "R12",
+        "R14",
+        "R16",
+        "R17"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-178",
+      "descripcion": "Interacción sintética 178",
+      "riesgos_cubiertos": [
+        "R18"
+      ],
+      "costo": 3.0
+    },
+    {
+      "id": "INT-179",
+      "descripcion": "Interacción sintética 179",
+      "riesgos_cubiertos": [
+        "R14"
+      ],
+      "costo": 3.0
+    },
+    {
+      "id": "INT-180",
+      "descripcion": "Interacción sintética 180",
+      "riesgos_cubiertos": [
+        "R11"
+      ],
+      "costo": 2.0
+    },
+    {
+      "id": "INT-181",
+      "descripcion": "Interacción sintética 181",
+      "riesgos_cubiertos": [
+        "R05",
+        "R08",
+        "R09",
+        "R12",
+        "R15",
+        "R16"
+      ],
+      "costo": 14.0
+    },
+    {
+      "id": "INT-182",
+      "descripcion": "Interacción sintética 182",
+      "riesgos_cubiertos": [
+        "R03",
+        "R06",
+        "R15",
+        "R16",
+        "R19"
+      ],
+      "costo": 10.0
+    },
+    {
+      "id": "INT-183",
+      "descripcion": "Interacción sintética 183",
+      "riesgos_cubiertos": [
+        "R04",
+        "R05",
+        "R08",
+        "R10",
+        "R12",
+        "R15",
+        "R17"
+      ],
+      "costo": 16.0
+    },
+    {
+      "id": "INT-184",
+      "descripcion": "Interacción sintética 184",
+      "riesgos_cubiertos": [
+        "R08",
+        "R10",
+        "R12",
+        "R15",
+        "R18"
+      ],
+      "costo": 18.0
+    },
+    {
+      "id": "INT-185",
+      "descripcion": "Interacción sintética 185",
+      "riesgos_cubiertos": [
+        "R02",
+        "R03",
+        "R06",
+        "R07",
+        "R10",
+        "R12",
+        "R13",
+        "R19"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-186",
+      "descripcion": "Interacción sintética 186",
+      "riesgos_cubiertos": [
+        "R10",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "costo": 13.0
+    },
+    {
+      "id": "INT-187",
+      "descripcion": "Interacción sintética 187",
+      "riesgos_cubiertos": [
+        "R03",
+        "R07",
+        "R12"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-188",
+      "descripcion": "Interacción sintética 188",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R09",
+        "R10",
+        "R19"
+      ],
+      "costo": 12.0
+    },
+    {
+      "id": "INT-189",
+      "descripcion": "Interacción sintética 189",
+      "riesgos_cubiertos": [
+        "R02",
+        "R04",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R11",
+        "R20"
+      ],
+      "costo": 27.0
+    },
+    {
+      "id": "INT-190",
+      "descripcion": "Interacción sintética 190",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R09",
+        "R13",
+        "R20"
+      ],
+      "costo": 18.0
+    },
+    {
+      "id": "INT-191",
+      "descripcion": "Interacción sintética 191",
+      "riesgos_cubiertos": [
+        "R02",
+        "R05",
+        "R15",
+        "R20"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-192",
+      "descripcion": "Interacción sintética 192",
+      "riesgos_cubiertos": [
+        "R01",
+        "R15"
+      ],
+      "costo": 11.0
+    },
+    {
+      "id": "INT-193",
+      "descripcion": "Interacción sintética 193",
+      "riesgos_cubiertos": [
+        "R09",
+        "R13",
+        "R14"
+      ],
+      "costo": 8.0
+    },
+    {
+      "id": "INT-194",
+      "descripcion": "Interacción sintética 194",
+      "riesgos_cubiertos": [
+        "R01",
+        "R02",
+        "R05",
+        "R07",
+        "R10",
+        "R12",
+        "R20"
+      ],
+      "costo": 26.0
+    },
+    {
+      "id": "INT-195",
+      "descripcion": "Interacción sintética 195",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03",
+        "R07",
+        "R08",
+        "R14",
+        "R16",
+        "R18"
+      ],
+      "costo": 21.0
+    },
+    {
+      "id": "INT-196",
+      "descripcion": "Interacción sintética 196",
+      "riesgos_cubiertos": [
+        "R01",
+        "R19"
+      ],
+      "costo": 9.0
+    },
+    {
+      "id": "INT-197",
+      "descripcion": "Interacción sintética 197",
+      "riesgos_cubiertos": [
+        "R02",
+        "R10"
+      ],
+      "costo": 4.0
+    },
+    {
+      "id": "INT-198",
+      "descripcion": "Interacción sintética 198",
+      "riesgos_cubiertos": [
+        "R01",
+        "R03"
+      ],
+      "costo": 6.0
+    },
+    {
+      "id": "INT-199",
+      "descripcion": "Interacción sintética 199",
+      "riesgos_cubiertos": [
+        "R06",
+        "R10",
+        "R17",
+        "R20"
+      ],
+      "costo": 7.0
+    },
+    {
+      "id": "INT-200",
+      "descripcion": "Interacción sintética 200",
+      "riesgos_cubiertos": [
+        "R05"
+      ],
+      "costo": 6.0
+    }
+  ]
+}
