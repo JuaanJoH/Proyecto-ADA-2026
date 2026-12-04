@@ -12,11 +12,17 @@ class ResultadoEjecucionCaso:
     auditoria_ponderada: Dict[str, Any]
     ruta_critica_dag: Optional[Dict[str, Any]] = None
     aceleracion_dag: Optional[Dict[str, Any]] = None
+    auditoria_importancia: Optional[Dict[str, Any]] = None
+    optimizacion_conjunta: Optional[Dict[str, Any]] = None
 
     def a_diccionario(self) -> Dict[str, Any]:
         datos = asdict(self)
-        if self.ruta_critica_dag is None:
-            datos.pop("ruta_critica_dag", None)
-        if self.aceleracion_dag is None:
-            datos.pop("aceleracion_dag", None)
+        for clave in (
+            "ruta_critica_dag",
+            "aceleracion_dag",
+            "auditoria_importancia",
+            "optimizacion_conjunta",
+        ):
+            if datos.get(clave) is None:
+                datos.pop(clave, None)
         return datos

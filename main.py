@@ -2,7 +2,7 @@ import argparse
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 
 from src.models.caso_prueba_entrada import CasoPruebaEntrada
 from src.models.resultado_ejecucion_caso import ResultadoEjecucionCaso
@@ -15,6 +15,8 @@ from src.algorithms.aceleracion_dag import (
     acelerar_dag_voraz,
     acelerar_dag_exacto,
 )
+from src.algorithms.auditoria_importancia import seleccionar_cobertura_por_importancia
+from src.algorithms.optimizacion_conjunta import optimizar_flujo_y_auditoria_conjunta
 from src.utils.io_handler import cargar_caso_prueba, guardar_resultado
 from src.utils.timer import medir_tiempo
 
@@ -33,6 +35,8 @@ def procesar_caso(
     verbose: bool = False,
     metodo_dag: str = "auto",
     limite_bb: int = 2_000_000,
+    metodo_conjunto: str = "auto",
+    tope_aceleracion: Optional[int] = None,
 ) -> Path:
     tipo_flujo = (
         "Cadena en serie (inferida)"
@@ -110,7 +114,32 @@ def procesar_caso(
             )
         tiempo_acel_dag = timer_dag["segundos"]
 
-    tiempo_total = tiempo_dp + tiempo_voraz + tiempo_ponderada + tiempo_cpm + tiempo_acel_dag
+    # 6. VARIANTE 1: Cobertura ponderada por IMPORTANCIA de categorías de riesgo
+    with medir_tiempo() as timer_imp:
+        resultado_imp = seleccionar_cobertura_por_importancia(
+            universo_riesgos=caso.universo_riesgos,
+            interacciones=caso.interacciones,
+            importancias=caso.importancias,
+        )
+    tiempo_imp = timer_imp["segundos"]
+
+    # 7. VARIANTE 2: Optimización conjunta (solo si el caso define presupuesto conjunto)
+    resultado_conjunto = None
+    tiempo_conjunto = 0.0
+    if caso.presupuesto_conjunto is not None:
+        with medir_tiempo() as timer_conj:
+            resultado_conjunto = optimizar_flujo_y_auditoria_conjunta(
+                caso,
+                metodo=metodo_conjunto,
+                tope_aceleracion=tope_aceleracion,
+                limite_nodos_bb=limite_bb,
+            )
+        tiempo_conjunto = timer_conj["segundos"]
+
+    tiempo_total = (
+        tiempo_dp + tiempo_voraz + tiempo_ponderada + tiempo_cpm + tiempo_acel_dag
+        + tiempo_imp + tiempo_conjunto
+    )
 
     tiempos = {
         "aceleracion_dp_segundos": round(tiempo_dp, 8),
@@ -118,6 +147,8 @@ def procesar_caso(
         "auditoria_ponderada_segundos": round(tiempo_ponderada, 8),
         "ruta_critica_dag_segundos": round(tiempo_cpm, 8),
         "aceleracion_dag_segundos": round(tiempo_acel_dag, 8),
+        "auditoria_importancia_segundos": round(tiempo_imp, 8),
+        "optimizacion_conjunta_segundos": round(tiempo_conjunto, 8),
         "total_ejecucion_segundos": round(tiempo_total, 8),
     }
 
@@ -134,6 +165,8 @@ def procesar_caso(
         auditoria_ponderada=resultado_ponderada.a_diccionario(),
         ruta_critica_dag=resultado_cpm.a_diccionario(),
         aceleracion_dag=payload_acel_dag,
+        auditoria_importancia=resultado_imp.a_diccionario(),
+        optimizacion_conjunta=resultado_conjunto.a_diccionario() if resultado_conjunto else None,
     )
 
     nombre_archivo_salida = f"{caso.id_caso}_resultado.json"
@@ -203,7 +236,42 @@ def procesar_caso(
         print(f"     - Comparativa DAG: Voraz = {v_fin} u (costo {v_cost}) vs. Exacto B&B = {e_fin} u (costo {e_cost})")
     print(f"     - Tiempo de cómputo Aceleración DAG: {tiempo_acel_dag*1000:.4f} ms")
 
+    print("\n [7] AUDITORÍA PONDERADA POR IMPORTANCIA DE RIESGOS (VARIANTE 1):")
+    print(f"     - Interacciones Seleccionadas ({resultado_imp.cardinalidad_cobertura}): {resultado_imp.interacciones_seleccionadas}")
+    print(f"     - Costo Total: {resultado_imp.costo_total:.2f} | Importancia cubierta: {resultado_imp.importancia_cubierta}/{resultado_imp.importancia_total_universo}")
+    print(
+        f"     - Cotas sobre OPT: H_r = {resultado_imp.cota_armonica_clasica_Hr:.3f} | "
+        f"1 + ln(P/p_min) = {resultado_imp.cota_armonica_importancia_continua:.3f} | "
+        f"H_P (p enteras) = {resultado_imp.cota_armonica_importancia_discreta}"
+    )
+    print(f"     - Tiempo de cómputo Importancia: {tiempo_imp*1000:.4f} ms")
+
+    if resultado_conjunto is not None:
+        rc = resultado_conjunto
+        print(f"\n [8] OPTIMIZACIÓN CONJUNTA BAJO PRESUPUESTO GLOBAL (VARIANTE 2 — método: {rc.metodo}):")
+        print(f"     - Presupuesto Conjunto: {rc.presupuesto_conjunto_disponible} | Factible: {'SÍ' if rc.es_factible else 'NO'} | Óptimo certificado: {'SÍ' if rc.es_optimo_certificado else 'NO'}")
+        if rc.es_factible:
+            print(f"     - Auditoría: costo {rc.costo_auditoria:.2f} -> {rc.interacciones_auditadas}")
+            print(f"     - Aceleración: costo {rc.costo_aceleracion} -> {rc.etapas_aceleradas}")
+            print(f"     - Gasto total: {rc.costo_conjunto_usado:.2f} / {rc.presupuesto_conjunto_disponible} (remanente {rc.presupuesto_conjunto_remanente:.2f})")
+            print(f"     - Duración crítica: {rc.duracion_original} -> {rc.duracion_final} (ahorro {rc.ahorro_tiempo})")
+        print(f"     - Decisión: {rc.motivo_decision}")
+        for rep in rc.comparativa_repartos:
+            print(
+                f"       · {rep.estrategia_auditoria:<26} audit={rep.costo_auditoria:>6.2f} "
+                f"b_acel={rep.presupuesto_aceleracion_disponible:>3} M={rep.duracion_critica_final:>4} "
+                f"[{'factible' if rep.factible else 'infactible'}]"
+            )
+        print(f"     - Tiempo de cómputo Conjunta: {tiempo_conjunto*1000:.4f} ms")
+
     if verbose:
+        print("\n [TRAZA DETALLADA: AUDITORÍA POR IMPORTANCIA]")
+        for paso in resultado_imp.traza_paso_a_paso:
+            print(
+                f"   Paso {paso['iteracion']}: Elegida {paso['interaccion_elegida']} "
+                f"(costo {paso.get('costo_interaccion')}, dP {paso.get('importancia_marginal')}, "
+                f"ratio {paso.get('ratio_costo_importancia')}) -> Cubre {paso.get('riesgos_nuevos_cubiertos')}"
+            )
         print("\n [TRAZA DETALLADA: ACELERACIÓN DP EN SERIE]")
         for paso in resultado_dp.traza_decisiones:
             estado = "ACELERADA" if paso["acelerada"] else "NORMAL"
@@ -281,6 +349,19 @@ def main() -> None:
         help="Límite máximo de nodos explorados en Branch & Bound (default: 2000000).",
     )
     parser.add_argument(
+        "--metodo-conjunto",
+        type=str,
+        choices=["auto", "exacto", "heuristico"],
+        default="auto",
+        help="Estrategia de la optimización conjunta (default: auto).",
+    )
+    parser.add_argument(
+        "--tope-aceleracion",
+        type=int,
+        default=None,
+        help="Tope opcional de gasto en aceleración dentro del presupuesto conjunto (default: sin tope).",
+    )
+    parser.add_argument(
         "--verbose",
         "-v",
         action="store_true",
@@ -318,6 +399,8 @@ def main() -> None:
                 verbose=args.verbose,
                 metodo_dag=args.metodo_dag,
                 limite_bb=args.limite_bb,
+                metodo_conjunto=args.metodo_conjunto,
+                tope_aceleracion=args.tope_aceleracion,
             )
         except Exception as e:
             print(f"Error procesando {archivo.name}: {e}", file=sys.stderr)
