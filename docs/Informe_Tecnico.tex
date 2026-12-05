@@ -1,0 +1,712 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\refname}{Referencias Bibliográficas}
+\renewcommand{\proofname}{Demostración}
+
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{lema}{Lema}
+\newtheorem{corolario}{Corolario}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \textbf{Formalización Matemática, Demostraciones de NP-Dureza, Variantes en DAG y Validación Experimental}}\\[0.8em]
+  {\large Proyecto Semestral ADAG --- Grupo 3 (Ruta)}\\[0.3em]
+  {\large Entrega Final: Ruta Crítica con Aceleración bajo Presupuesto, Auditoría Ponderada y Optimización Conjunta}\\[1.2em]
+  \textbf{Grupo 3 (Ruta)}\\
+  Juan José Hernández Velásquez\\
+  Víctor Manuel Valencia Álvarez\\[0.6em]
+  Análisis y Diseño de Algoritmos (ADAG)\\
+  Facultad de Ingeniería --- Periodo 2026-2\\[0.6em]
+  5 de diciembre de 2026
+\end{center}
+
+\vspace{0.4em}
+\hrule
+\begin{abstract}
+\noindent
+Este informe técnico presenta la fundamentación matemática, algorítmica y experimental completa para la \textbf{Entrega Final} del Proyecto Semestral de Análisis y Diseño de Algoritmos (ADAG), incorporando la totalidad de las correcciones derivadas de la evaluación previa y las tres variantes obligatorias del enunciado. En primer lugar, se formaliza la \emph{Aceleración Óptima de una Cadena en Serie bajo Presupuesto} sobre el dominio general entero $t_i \ge 0$, $c_i \ge 0$ y $0 \le d_i \le t_i$, demostrando su NP-dureza mediante una reducción polinomial $\Theta(m)$ desde \emph{Mochila 0/1} con normalización explícita de instancias triviales, deduciendo paso a paso la complejidad exacta $T(n,B)=\Theta(n\cdot B)$ de la Programación Dinámica y justificando rigurosamente su carácter pseudo-polinomial $\Theta(n\cdot 2^k)$ en el tamaño en bits $k=\lfloor \log_2 \max(1,B)\rfloor + 1$. En segundo lugar, se modela la \emph{Cobertura de Auditoría Normativa} con verificación global previa de factibilidad $\bigcup_j S_j = U$, probando su NP-completitud desde \emph{Vertex Cover}, deduciendo $T(n_{\text{aud}},r)=\mathcal{O}(n_{\text{aud}}\cdot r^2)$ para los algoritmos voraces (cardinal y ponderado por costo de Chvátal) y resolviendo la \textbf{Variante 1} (categorías de riesgo con distinta importancia $p_k > 0$), para la cual se demuestra la cota armónica adaptada $\text{Costo}(\text{Voraz}_{\text{imp}}) \le (1 + \ln(P/p_{\min}))\,OPT$ (y $H_P\cdot OPT$ para pesos enteros). En tercer lugar, se desarrolla la \textbf{Variante 3} sobre Grafos Acíclicos Dirigidos (DAG) generales con etapas en paralelo, deduciendo $T(n,m)=\Theta(n+m)$ para el cálculo de ruta más larga (Kahn + DP sobre orden topológico) e implementando tanto una heurística voraz fuertemente polinomial $\mathcal{O}(k\cdot n(n+m))\subseteq \mathcal{O}(n^2(n+m))$ como un algoritmo exacto \emph{Branch \& Bound} con reducción exacta de dominio. En cuarto lugar, se formula y resuelve la \textbf{Variante 2} de optimización conjunta bajo presupuesto único $B_{\text{conj}}$, demostrando la propiedad de descomposición exacta por monotonía de la duración crítica óptima $M^*(b)$. Finalmente, se reportan las trazas completas (incluyendo estados y reconstrucción paso a paso de la matriz DP sobre el caso docente) y una validación experimental reproducible (\texttt{seed=2026}) sobre $\ge 6$ escalas crecientes con ajustes $R^2 \in [0.9236, 0.9999]$ y $0$ violaciones empíricas a las cotas armónicas frente al óptimo exacto certificado en $159$ instancias.
+\end{abstract}
+\hrule
+\vspace{0.8em}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Introducción y Definición Unificada del Tamaño de Entrada}
+% =============================================================================
+
+En plataformas de procesamiento transaccional y flujos de trabajo regulados convergen dos objetivos acoplados por recursos presupuestales finitos: (i) reducir la duración crítica (latencia extremo a extremo o \emph{makespan}) acelerando selectivamente etapas del flujo, y (ii) garantizar el cumplimiento normativo auditando un subconjunto de interacciones que cubra la totalidad de las categorías de riesgo identificadas.
+
+Para mantener rigor notacional absoluto a lo largo de las dos partes base y de las tres variantes obligatorias (especialmente cuando ambos subproblemas se acoplan en la Variante 2), la Tabla~\ref{tab:parametros_tamano} establece de forma inequívoca los parámetros que definen el tamaño de una instancia.
+
+\begin{table}[H]
+\centering
+\caption{Parámetros formales de tamaño de entrada en el sistema completo.}
+\label{tab:parametros_tamano}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cll@{}}
+\toprule
+\textbf{Símbolo} & \textbf{Dominio} & \textbf{Significado estructural (qué crece con la instancia)} \\
+\midrule
+$n$ & $\mathbb{Z}_{\ge 0}$ & Número de etapas (vértices $V$) del flujo de trabajo. \\
+$m$ & $\mathbb{Z}_{\ge 0}$ & Número de aristas dirigidas de precedencia $E$ en el DAG ($m=n-1$ en serie si $n\ge 1$). \\
+$B$ & $\mathbb{Z}_{\ge 0}$ & Presupuesto disponible para acelerar etapas en el problema individual. \\
+$r$ & $\mathbb{Z}_{\ge 0}$ & Cardinalidad $|U|$ del universo de categorías de riesgo normativo distintas. \\
+$n_{\text{aud}}$ & $\mathbb{Z}_{\ge 0}$ & Número de interacciones candidatas disponibles para auditoría ($|\mathcal{S}|$). \\
+$B_{\text{conj}}$ & $\mathbb{Z}_{\ge 0}$ & Presupuesto global compartido para aceleración y auditoría (Variante 2). \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Nota sobre notación en Parte 2 aislada:} En el enunciado original de la Parte 2 aislada se emplea la letra $n$ para denotar el número de interacciones candidatas; en este documento escribimos explícitamente $n_{\text{aud}} = |\mathcal{S}|$ (indicando la equivalencia $n \equiv n_{\text{aud}}$ cuando la Parte 2 se analiza por separado) con el fin de evitar cualquier colisión simbólica con las $n = |V|$ etapas del flujo.
+
+% =============================================================================
+\section{Parte 1: Aceleración Óptima de la Cadena bajo Presupuesto}
+% =============================================================================
+
+\subsection{Formalización Matemática del Problema}
+
+\begin{definicion}[Tamaño de la Entrada --- Parte 1]
+La instancia del problema en cadena secuencial viene parametrizada por el par $(n, B)$, donde $n \in \mathbb{Z}_{\ge 0}$ es el número de etapas dispuestas en serie y $B \in \mathbb{Z}_{\ge 0}$ es el presupuesto entero disponible para acelerar etapas.
+\end{definicion}
+
+\begin{definicion}[Conjunto de Entradas y Dominio General]
+El problema recibe formalmente:
+\begin{itemize}[nosep]
+  \item Una secuencia ordenada de etapas $V = \{1, 2, \dots, n\}$ conectadas en serie ($1 \to 2 \to \dots \to n$).
+  \item Para cada etapa $i \in V$, una terna de parámetros enteros no negativos:
+  \[
+    (t_i, c_i, d_i) \in \mathbb{Z}_{\ge 0} \times \mathbb{Z}_{\ge 0} \times \mathbb{Z}_{\ge 0}
+    \quad \text{tal que} \quad 0 \le d_i \le t_i,
+  \]
+  donde $t_i$ es la duración nominal sin acelerar, $c_i$ es el costo de aceleración y $d_i$ es la reducción de tiempo obtenida si la etapa $i$ se acelera. Este dominio admite explícitamente etapas no acelerables ($d_i = 0$), etapas completamente anulables cuya duración acelerada pasa a ser nula ($d_i = t_i \implies t_i - d_i = 0$) y etapas de aceleración sin costo ($c_i = 0$).
+  \item Un presupuesto total disponible $B \in \mathbb{Z}_{\ge 0}$ (admitiendo $B = 0$).
+\end{itemize}
+\end{definicion}
+
+\begin{definicion}[Espacio de Salidas, Restricciones y Equivalencia con Mochila 0/1]
+Una solución es un vector binario de decisión $X = (x_1, \dots, x_n) \in \{0,1\}^n$, donde $x_i = 1$ indica que la etapa $i$ se acelera y $x_i = 0$ en caso contrario, sujeto a la restricción presupuestal:
+\begin{equation}
+  C_{\text{acel}}(X) = \sum_{i=1}^{n} c_i x_i \le B, \qquad x_i \in \{0,1\}\;\;\forall i \in \{1,\dots,n\}.
+\end{equation}
+Al formar una única cadena en serie, todas las etapas pertenecen siempre al único camino del flujo, por lo que la duración total es $T_{\text{final}}(X) = \sum_{i=1}^{n} (t_i - d_i x_i)$. Como $T_{\text{nom}} = \sum_{i=1}^{n} t_i$ es constante para una instancia fija:
+\begin{equation}
+  \min_{X \in \{0,1\}^n} \sum_{i=1}^{n} (t_i - d_i x_i)
+  \;=\; T_{\text{nom}} - \max_{X \in \{0,1\}^n} \sum_{i=1}^{n} d_i x_i.
+\end{equation}
+En consecuencia, minimizar la duración total de la cadena bajo $\sum_{i=1}^n c_i x_i \le B$ es matemáticamente idéntico al problema de optimización de la \textbf{Mochila 0/1} con pesos $c_i$, valores $d_i$ y capacidad $B$.
+\end{definicion}
+
+\subsection{Demostración Formal de NP-Dureza por Reducción Polinomial}
+
+\begin{definicion}[Mochila 0/1 --- Versión de Decisión]
+Dados $m \in \mathbb{Z}^+$ objetos con pesos $w_j \in \mathbb{Z}^+$, valores $v_j \in \mathbb{Z}^+$, una capacidad $W \in \mathbb{Z}^+$ y un umbral de valor $V^* \in \mathbb{Z}^+$, ¿existe un subconjunto $S \subseteq \{1,\dots,m\}$ tal que $\sum_{j \in S} w_j \le W$ y $\sum_{j \in S} v_j \ge V^*$?
+\end{definicion}
+
+\begin{definicion}[Aceleración de Cadena bajo Presupuesto --- Decisión (ACP-D)]
+Dada una cadena de $n \in \mathbb{Z}^+$ etapas con ternas $(t_i, c_i, d_i) \in \mathbb{Z}_{\ge 0}^3$ ($0 \le d_i \le t_i$), un presupuesto $B \in \mathbb{Z}_{\ge 0}$ y una cota superior de duración total $K \in \mathbb{Z}^+$, ¿existe $X \in \{0,1\}^n$ tal que $\sum_{i=1}^n c_i x_i \le B$ y $\sum_{i=1}^n (t_i - d_i x_i) \le K$?
+\end{definicion}
+
+\begin{teorema}[NP-Completitud de ACP-D]
+\label{teo:np_parte1}
+El problema de decisión \emph{ACP-D} es NP-completo, y su versión de optimización asociada es NP-difícil.
+\end{teorema}
+
+\begin{proof}
+Demostramos pertenencia a $\mathrm{NP}$, transformabilidad polinomial con normalización de casos borde y equivalencia lógica.
+
+\textbf{1. Pertenencia a NP:} Dado un certificado $X = (x_1,\dots,x_n) \in \{0,1\}^n$, el verificador comprueba que cada $x_i \in \{0,1\}$, calcula $\sum_{i=1}^n c_i x_i$ y verifica si es $\le B$, y calcula $\sum_{i=1}^n (t_i - d_i x_i)$ verificando si es $\le K$. Esto requiere $\mathcal{O}(n)$ sumas y comparaciones de enteros cuyos tamaños binarios están acotados por la longitud de entrada $L$, tomando tiempo polinomial en $L$. Luego $\text{ACP-D} \in \mathrm{NP}$.
+
+\textbf{2. Reducción polinomial ($\text{Mochila 0/1} \le_P \text{ACP-D}$) y tratamiento del caso borde $V^* > \sum_{j=1}^m v_j$:}
+Sea $I_{\text{KP}} = (\{w_j\}_{j=1}^m, \{v_j\}_{j=1}^m, W, V^*)$ una instancia arbitraria de Mochila 0/1. Primero calculamos la suma total de valores disponibles $V_{\text{tot}} = \sum_{j=1}^m v_j$ mediante $m - 1$ adiciones. Distinguimos dos casos exhaustivos:
+\begin{itemize}[nosep]
+  \item \textbf{Caso A ($V^* > V_{\text{tot}}$, instancia trivialmente infactible):} Como para todo subconjunto $S \subseteq \{1,\dots,m\}$ se cumple $\sum_{j \in S} v_j \le \sum_{j=1}^m v_j = V_{\text{tot}} < V^*$, $I_{\text{KP}}$ es con certeza una instancia \textbf{NO}. En lugar de definir $K = \sum t_i - V^*$ (lo cual podría producir un umbral $K \le 0$ fuera del dominio $K \in \mathbb{Z}^+$), mapeamos $I_{\text{KP}}$ en tiempo $\mathcal{O}(1)$ adicional a la instancia fija constante de ACP-D:
+  \[
+    I_{\text{ACP}}^{\text{NO}} = \big(n = 1,\; \{(t_1 = 2,\, c_1 = 1,\, d_1 = 1)\},\; B = 0,\; K = 1\big),
+  \]
+  la cual respeta $0 \le d_1 \le t_1$, $B \ge 0$ y $K = 1 \in \mathbb{Z}^+$, y cuya única solución factible bajo $c_1 x_1 \le 0$ es $x_1 = 0$ con duración $t_1 = 2 > K = 1$ (respuesta \textbf{NO}).
+  \item \textbf{Caso B ($V^* \le V_{\text{tot}}$, régimen general):} Construimos $I_{\text{ACP}}$ fijando $n = m$, $B = W$, para cada $i \in \{1,\dots,m\}$:
+  \[
+    c_i = w_i \in \mathbb{Z}^+, \qquad d_i = v_i \in \mathbb{Z}^+, \qquad t_i = v_i + 1 \in \mathbb{Z}^+ \quad (0 < d_i < t_i),
+  \]
+  y la cota de duración máxima:
+  \[
+    K = \sum_{i=1}^{n} t_i - V^* = \sum_{j=1}^{m} (v_j + 1) - V^* = m + (V_{\text{tot}} - V^*).
+  \]
+  Como $m \ge 1$ y $V_{\text{tot}} - V^* \ge 0$, se garantiza estrictamente $K \ge m \ge 1$, es decir, $K \in \mathbb{Z}^+$.
+\end{itemize}
+\textbf{Costo de la reducción:} Evaluar $V_{\text{tot}}$ toma $\Theta(m)$ sumas y construir la salida requiere $\mathcal{O}(1)$ en el Caso A o $\Theta(m)$ asignaciones en el Caso B. Por tanto, la reducción se ejecuta en tiempo y espacio $\Theta(m)$, polinomial en el tamaño de entrada de $I_{\text{KP}}$.
+
+\textbf{3. Doble implicación ($I_{\text{KP}} \in \text{SÍ} \iff I_{\text{ACP}} \in \text{SÍ}$):}
+Si $V^* > V_{\text{tot}}$ (Caso A), tanto $I_{\text{KP}}$ como $I_{\text{ACP}}^{\text{NO}}$ son instancias \textbf{NO}, cumpliéndose la bicondicionalidad. Supongamos ahora $V^* \le V_{\text{tot}}$ (Caso B):
+\begin{itemize}[nosep]
+  \item[$(\Rightarrow)$] Si existe $S \subseteq \{1,\dots,m\}$ con $\sum_{j\in S} w_j \le W$ y $\sum_{j\in S} v_j \ge V^*$, definimos $x_i = 1$ si $i \in S$ y $x_i = 0$ si $i \notin S$. Entonces $\sum_{i=1}^n c_i x_i = \sum_{j\in S} w_j \le W = B$, y la duración resultante satisface:
+  \[
+    \sum_{i=1}^{n} (t_i - d_i x_i) = \sum_{i=1}^{n} t_i - \sum_{j \in S} v_j \le \sum_{i=1}^{n} t_i - V^* = K.
+  \]
+  \item[$(\Leftarrow)$] Recíprocamente, si existe $X \in \{0,1\}^n$ con $\sum_{i=1}^n c_i x_i \le B$ y $\sum_{i=1}^n (t_i - d_i x_i) \le K$, definimos $S = \{j \in \{1,\dots,m\} \mid x_j = 1\}$. Se cumple $\sum_{j\in S} w_j = \sum_{i=1}^n c_i x_i \le B = W$, y además:
+  \[
+    \sum_{i=1}^{n} t_i - \sum_{j \in S} v_j \le K = \sum_{i=1}^{n} t_i - V^* \implies \sum_{j \in S} v_j \ge V^*.
+  \]
+\end{itemize}
+Como Mochila 0/1 es NP-completo (Karp, 1972; Garey \& Johnson, 1979), concluimos que ACP-D es NP-completo y su problema de optimización es NP-difícil.
+\end{proof}
+
+\begin{corolario}[Extensión a Flujos Generales en DAG]
+\label{cor:np_dag}
+Dado que una cadena en serie de $n$ etapas es el caso particular de un Grafo Acíclico Dirigido $G=(V,E)$ con $E = \{(i, i+1) \mid 1 \le i < n\}$ ($m = n-1$), el problema general de minimizar la ruta crítica bajo presupuesto en un DAG arbitrario contiene a ACP como subproblema directo y es, por consiguiente, NP-difícil (de hecho, fuertemente NP-difícil en redes generales; véase De, Dunne, Ghosh \& Wells, 1997).
+\end{corolario}
+
+\subsection{Algoritmo Exacto por Programación Dinámica y Eficiencia}
+
+Sea $\text{DP}[i][b]$ la máxima reducción de tiempo alcanzable seleccionando un subconjunto de las primeras $i$ etapas ($0 \le i \le n$) con gasto total a lo sumo $b$ ($0 \le b \le B$):
+\begin{align}
+  \text{Caso base:} \quad & \text{DP}[0][b] = 0 \quad (0 \le b \le B), \label{eq:dp_base}\\
+  \text{Recurrencia ($1 \le i \le n$):} \quad & \text{DP}[i][b] =
+  \begin{cases}
+    \text{DP}[i-1][b], & \text{si } c_i > b,\\
+    \max\big(\text{DP}[i-1][b],\; \text{DP}[i-1][b - c_i] + d_i\big), & \text{si } c_i \le b.
+  \end{cases} \label{eq:dp_rec}
+\end{align}
+\emph{Observación sobre $b = 0$ y $c_i = 0$:} A diferencia de formulaciones restringidas a $c_i > 0$, no se fuerza $\text{DP}[i][0] = 0$ como caso base independiente; evaluar $b = 0$ mediante~\eqref{eq:dp_rec} permite incorporar correctamente cualquier etapa gratuita ($c_i = 0, d_i > 0$), acumulando $\text{DP}[i][0] = \text{DP}[i-1][0] + d_i$. La reconstrucción óptima desciende para $i = n, n-1, \dots, 1$ desde $b = B$: fija $x_i = 1$ (y actualiza $b \leftarrow b - c_i$) si y solo si $c_i \le b$, $\text{DP}[i][b] = \text{DP}[i-1][b-c_i] + d_i$ y dicho valor supera estrictamente a $\text{DP}[i-1][b]$.
+
+\begin{teorema}[Complejidad Exacta y Naturaleza Pseudo-Polinomial]
+\label{teo:dp_complejidad}
+El algoritmo de Programación Dinámica resuelve exactamente la Parte 1 en tiempo $T(n, B) = \Theta(n \cdot B)$ y espacio $\Theta(n \cdot B)$, lo cual constituye una complejidad \textbf{pseudo-polinomial} $\Theta(n \cdot 2^k)$ respecto a la longitud en bits $k$ del presupuesto $B$.
+\end{teorema}
+
+\begin{proof}
+\textbf{1. Deducción paso a paso de $T(n, B)$:}
+\begin{itemize}[nosep]
+  \item Inicialización de la fila base $\text{DP}[0][0\dots B]$: $B + 1$ asignaciones $\implies \Theta(B)$.
+  \item Llenado de la tabla: dos bucles anidados ($i = 1\dots n$ y $b = 0\dots B$). En cada celda $(i, b)$ se ejecuta a lo sumo una comparación $c_i > b$, una resta $b - c_i$, una suma y un máximo entre dos enteros, tomando tiempo constante $\Theta(1)$ en el modelo RAM uniforme:
+  \[
+    T_{\text{tabla}}(n, B) = \sum_{i=1}^{n} \sum_{b=0}^{B} \Theta(1) = n(B + 1)\,\Theta(1) = \Theta(n \cdot B + n).
+  \]
+  \item Reconstrucción (\emph{backtracking}): un único bucle desde $i = n$ hasta $1$ realizando $\Theta(1)$ consultas por etapa $\implies T_{\text{rec}}(n) = \Theta(n)$.
+\end{itemize}
+Sumando las tres fases (para $B \ge 1$): $T(n, B) = \Theta(B) + \Theta(n \cdot B + n) + \Theta(n) = \Theta(n \cdot B)$.
+
+\textbf{2. Tamaño de entrada en bits y justificación formal de pseudo-polinomialidad:}
+Sea $\text{bits}(x) = \lfloor \log_2 \max(1, x) \rfloor + 1$ la cantidad exacta de bits requerida para representar en binario un entero no negativo $x \in \mathbb{Z}_{\ge 0}$. En una instancia de la Parte 1, la longitud binaria total $L$ se descompone separadamente en tres componentes:
+\begin{enumerate}[nosep]
+  \item \textbf{El escalar $n$ (número de etapas):} requiere $\text{bits}(n) = \lfloor \log_2 \max(1, n) \rfloor + 1 = \Theta(\log n)$ bits. (Nótese que $n$ es un único entero y \emph{no} ocupa $\mathcal{O}(n \log n)$ bits).
+  \item \textbf{Los parámetros de las $n$ etapas $\{(t_i, c_i, d_i)\}_{i=1}^n$:} requieren en conjunto
+  \[
+    L_{\text{etapas}} = \sum_{i=1}^{n} \big(\text{bits}(t_i) + \text{bits}(c_i) + \text{bits}(d_i)\big) \ge 3n = \Omega(n)\text{ bits}.
+  \]
+  \item \textbf{El presupuesto escalar $B$:} se codifica en $k = \text{bits}(B) = \lfloor \log_2 \max(1, B) \rfloor + 1$ bits. Para todo $B \ge 1$, por definición de parte entera se cumple $k - 1 \le \log_2 B < k$, es decir:
+  \[
+    2^{k-1} \le B < 2^k \implies B = \Theta(2^k).
+  \]
+\end{enumerate}
+Al expresar $T(n, B) = \Theta(n \cdot B)$ en función de los tamaños de codificación, mientras que el factor $n \le L_{\text{etapas}}$ sí es polinomial en la longitud de la entrada, el factor $B$ produce:
+\[
+  T(n, k) = \Theta(n \cdot 2^k).
+\]
+Por consiguiente, el tiempo de ejecución y el consumo de memoria crecen \textbf{exponencialmente} con el número de bits $k$ de $B$ (duplicándose cada vez que se añade un bit a $B$). El algoritmo es eficiente cuando la magnitud numérica $B \le \text{poly}(n)$, pero no es polinomial en sentido estricto sobre codificación binaria.
+\end{proof}
+
+% =============================================================================
+\section{Parte 2 y Variante 1: Cobertura de Auditoría e Importancia de Riesgos}
+% =============================================================================
+
+\subsection{Formalización Matemática y Condición Global de Factibilidad}
+
+\begin{definicion}[Instancia y Objetivos de Cobertura de Auditoría]
+Sea $U = \{R_1, \dots, R_r\}$ el universo finito de categorías de riesgo normativo ($|U| = r$) y sea $\mathcal{S} = \{S_1, \dots, S_{n_{\text{aud}}}\}$ con $S_j \subseteq U$ la familia de interacciones candidatas ($|\mathcal{S}| = n_{\text{aud}}$), cada una con costo operativo $w_j \in \mathbb{R}_{>0}$. Un vector binario $Y = (y_1,\dots,y_{n_{\text{aud}}}) \in \{0,1\}^{n_{\text{aud}}}$ es factible si cubre íntegramente el universo:
+\begin{equation}
+  \bigcup_{j\,:\,y_j = 1} S_j = U. \label{eq:cobertura_total}
+\end{equation}
+En el \textbf{caso base cardinal} ($w_j = 1$) se busca minimizar $\sum_{j=1}^{n_{\text{aud}}} y_j$; en la versión \textbf{ponderada por costo de interacción} (Chvátal, 1979) se busca minimizar $\sum_{j=1}^{n_{\text{aud}}} w_j y_j$.
+\end{definicion}
+
+\textbf{Condición necesaria y suficiente de factibilidad previa al bucle:} Existe al menos una solución factible si y solo si la unión global de todas las interacciones candidatas cubre el universo completo:
+\begin{equation}
+  \bigcup_{j=1}^{n_{\text{aud}}} S_j = U. \label{eq:factibilidad_global}
+\end{equation}
+Tanto en el modelo teórico como en la implementación (módulos \texttt{auditoria\_voraz.py}, \texttt{auditoria\_ponderada.py} y \texttt{auditoria\_importancia.py}), esta condición se verifica \textbf{antes de entrar al bucle voraz} en tiempo $\mathcal{O}(n_{\text{aud}}\cdot r)$. Si $U_{\text{huérf}} = U \setminus \bigcup_{j=1}^{n_{\text{aud}}} S_j \neq \emptyset$, el algoritmo retorna de inmediato infactibilidad con selección vacía ($\emptyset$, costo $0$) y el listado exacto $U_{\text{huérf}}$, evitando iteraciones estériles.
+
+\subsection{Demostración Formal de NP-Dureza desde Vertex Cover}
+
+\begin{teorema}[NP-Completitud de Cobertura de Auditoría --- Audit Cover-D]
+\label{teo:np_parte2}
+Dado $(U, \mathcal{S}, k)$ con $k \in \mathbb{Z}_{\ge 0}$, decidir si existe $\mathcal{C} \subseteq \mathcal{S}$ con $|\mathcal{C}| \le k$ y $\bigcup_{S \in \mathcal{C}} S = U$ es NP-completo, y su versión de optimización es NP-difícil.
+\end{teorema}
+
+\begin{proof}
+\textbf{1. Pertenencia a NP:} Dado un certificado $\mathcal{C} \subseteq \mathcal{S}$, comprobar $|\mathcal{C}| \le k$ toma $\mathcal{O}(n_{\text{aud}})$ y construir $\bigcup_{S_j \in \mathcal{C}} S_j$ verificando pertenencia de los $r$ elementos de $U$ toma $\mathcal{O}(n_{\text{aud}}\cdot r)$, polinomial en el tamaño de entrada.
+
+\textbf{2. Reducción polinomial ($\text{Vertex Cover} \le_P \text{Audit Cover-D}$):} Dada una instancia arbitraria $(G=(V_G, E_G), k)$ del problema NP-completo \emph{Vertex Cover} (Karp, 1972), construimos $(U, \mathcal{S}, k')$ fijando:
+\begin{itemize}[nosep]
+  \item Universo de riesgos: $U = E_G$ (cada arista $e = \{u,v\} \in E_G$ es un riesgo normativo, $r = |E_G|$).
+  \item Interacciones candidatas: para cada vértice $v \in V_G$, definimos $S_v = \{e \in E_G \mid v \in e\}$ ($n_{\text{aud}} = |V_G|$).
+  \item Umbral: $k' = k$.
+\end{itemize}
+Recorrer las listas de incidencia de $G$ construye todos los $S_v$ en tiempo $\mathcal{O}(|V_G| + |E_G|)$, lineal y polinomial.
+
+\textbf{3. Doble implicación:}
+$(\Rightarrow)$ Si $V' \subseteq V_G$ es un \emph{Vertex Cover} con $|V'| \le k$, sea $\mathcal{C} = \{S_v \mid v \in V'\}$. Entonces $|\mathcal{C}| \le |V'| \le k$, y para toda arista $e = \{u,v\} \in E_G = U$, al menos un extremo (digamos $u$) pertenece a $V'$, luego $e \in S_u \in \mathcal{C}$, cubriendo todo $U$.
+$(\Leftarrow)$ Si $\mathcal{C} \subseteq \mathcal{S}$ satisface $|\mathcal{C}| \le k$ y $\bigcup_{S \in \mathcal{C}} S = U$, definimos $V' = \{v \in V_G \mid S_v \in \mathcal{C}\}$ con $|V'| = |\mathcal{C}| \le k$. Para toda arista $e = \{u,v\} \in E_G$, existe $S_w \in \mathcal{C}$ tal que $e \in S_w$, lo que por definición de $S_w$ implica $w \in \{u,v\}$ y por ende $\{u,v\} \cap V' \neq \emptyset$. Así, $V'$ es un \emph{Vertex Cover} de tamaño $\le k$.
+\end{proof}
+
+\subsection{Algoritmos Voraces, Complejidad $\mathcal{O}(n_{\text{aud}}\cdot r^2)$ y Cota Armónica $H_r$}
+
+Sea $U_t \subseteq U$ el conjunto de riesgos aún no cubiertos al inicio de la iteración $t$ ($U_1 = U$). El \textbf{voraz estándar} elige $j_t^* = \arg\max_j |S_j \cap U_t|$; el \textbf{voraz ponderado por costo} (Chvátal, 1979) elige $j_t^* = \arg\min_{|S_j \cap U_t| > 0} \frac{w_j}{|S_j \cap U_t|}$. Ambos son algoritmos de \emph{aproximación} (no certifican optimalidad global). Para obtener el verdadero óptimo $OPT$ con fines de certificación experimental y en la optimización conjunta exacta, se implementó adicionalmente un solucionador exacto \emph{Branch \& Bound} por máscaras de bits (\texttt{auditoria\_exacta.py}) con eliminación por dominancia y cota inferior por empaquetamiento de riesgos disjuntos.
+
+\begin{teorema}[Eficiencia Asintótica del Algoritmo Voraz]
+\label{teo:voraz_complejidad}
+En el peor caso, los algoritmos voraces de auditoría ejecutan $T(n_{\text{aud}}, r) = \mathcal{O}(n_{\text{aud}} \cdot r^2)$ operaciones elementales.
+\end{teorema}
+
+\begin{proof}
+\begin{enumerate}[nosep]
+  \item \textbf{Verificación previa de factibilidad global:} acumular $\bigcup_{j=1}^{n_{\text{aud}}} (S_j \cap U)$ mediante tablas hash recorre a lo sumo $r$ elementos por cada una de las $n_{\text{aud}}$ interacciones $\implies \mathcal{O}(n_{\text{aud}} \cdot r)$, más $\mathcal{O}(r)$ para comparar con $U$.
+  \item \textbf{Cota de iteraciones del bucle:} una vez garantizada la factibilidad global, en cada iteración $t$ mientras $U_t \neq \emptyset$ la interacción elegida cubre al menos un riesgo nuevo ($|S_{j_t^*} \cap U_t| \ge 1$). Como $|U_1| = r$, el bucle ejecuta a lo sumo $T \le r$ iteraciones (alcanzando exactamente $r$ cuando cada elección aporta un único riesgo nuevo).
+  \item \textbf{Costo por iteración:} se inspeccionan hasta $n_{\text{aud}}$ candidatas; calcular $S_j \cap U_t$ con conjuntos hash toma $\mathcal{O}(\min(|S_j|, |U_t|)) \le \mathcal{O}(r)$ y evaluar el cociente toma $\mathcal{O}(1)$, sumando $\mathcal{O}(n_{\text{aud}} \cdot r)$ por paso. Actualizar $U_{t+1} = U_t \setminus S_{j_t^*}$ cuesta $\mathcal{O}(r)$.
+\end{enumerate}
+Acumulando sobre las $T \le r$ iteraciones:
+\[
+  T(n_{\text{aud}}, r) = \mathcal{O}(n_{\text{aud}} \cdot r) + \sum_{t=1}^{r} \big(\mathcal{O}(n_{\text{aud}} \cdot r) + \mathcal{O}(r)\big) = \mathcal{O}(n_{\text{aud}} \cdot r^2). \qedhere
+\]
+\end{proof}
+
+\begin{teorema}[Cota Armónica Clásica --- Johnson (1974), Lovász (1975), Chvátal (1979)]
+\label{teo:cota_hr}
+Sea $OPT$ el valor óptimo exacto (cardinal o de costo) y $SOL_{\text{voraz}}$ el valor entregado por el algoritmo voraz correspondiente. Entonces:
+\[
+  SOL_{\text{voraz}} \le H_r \cdot OPT \le (\ln r + 1)\cdot OPT, \qquad \text{donde } H_r = \sum_{k=1}^{r} \frac{1}{k}.
+\]
+\end{teorema}
+
+\begin{proof}
+Cuando el voraz elige $S_j$ en el paso $t$ cubriendo $C_t = S_j \cap U_t \neq \emptyset$, distribuimos su costo asignando a cada riesgo recién cubierto $e \in C_t$ el precio $\text{precio}(e) = w_j / |C_t|$, de modo que $SOL_{\text{voraz}} = \sum_{e \in U} \text{precio}(e)$. Sea $\mathcal{C}^* \subseteq \mathcal{S}$ una cobertura óptima ($\sum_{S^* \in \mathcal{C}^*} w(S^*) = OPT$). Para cualquier $S^* \in \mathcal{C}^*$ con $|S^*| = k \le r$, ordenemos sus elementos $e_1, \dots, e_k$ según el instante en que el voraz los cubre. Justo antes de cubrir $e_m$ ($1 \le m \le k$), al menos $\{e_m, \dots, e_k\}$ ($k - m + 1$ elementos de $S^*$) siguen en $U_t$. Por optimalidad local de la elección voraz frente al candidato disponible $S^*$, $\text{precio}(e_m) \le \frac{w(S^*)}{k - m + 1}$. Sumando sobre $S^*$ y luego sobre todo $\mathcal{C}^*$:
+\begin{align*}
+  SOL_{\text{voraz}} = \sum_{e \in U} \text{precio}(e)
+  &\le \sum_{S^* \in \mathcal{C}^*} \sum_{m=1}^{|S^*|} \frac{w(S^*)}{|S^*| - m + 1} \\
+  &= \sum_{S^* \in \mathcal{C}^*} w(S^*) H_{|S^*|} \le H_r \sum_{S^* \in \mathcal{C}^*} w(S^*) = H_r \cdot OPT.
+\end{align*}
+Finalmente, $H_r = 1 + \sum_{k=2}^r \frac{1}{k} \le 1 + \int_1^r \frac{dx}{x} = \ln r + 1$. Por el teorema de Feige (1998), ningún algoritmo polinomial puede aproximar \emph{Set Cover} dentro de $(1-\epsilon)\ln r$ salvo que $\mathrm{P} = \mathrm{NP}$.
+\end{proof}
+
+\subsection{Variante Obligatoria 1: Categorías de Riesgo con Distinta Importancia y Adaptación de $H_r$}
+
+En la \textbf{Variante 1} (Sección 4.4.1 del enunciado), cada categoría de riesgo $R_k \in U$ posee una importancia estrictamente positiva $p_k \in \mathbb{R}_{>0}$. Definimos la importancia total del universo $P = \sum_{k=1}^r p_k$, la importancia mínima $p_{\min} = \min_{1 \le k \le r} p_k$ y la importancia media $\bar{p} = P / r$.
+
+\textbf{Criterio voraz ponderado por importancia (\texttt{auditoria\_importancia.py}):} En la iteración $t$, con riesgos descubiertos $U_t$ e importancia remanente $W_t = \sum_{R_k \in U_t} p_k$, el beneficio marginal de auditar $S_j$ es $\Delta P_t(S_j) = \sum_{R_k \in S_j \cap U_t} p_k$, y se selecciona:
+\begin{equation}
+  j_t^* = \arg\min_{\substack{j \in \mathcal{I}_{\text{disp}} \\ \Delta P_t(S_j) > 0}} \frac{w_j}{\Delta P_t(S_j)}. \label{eq:voraz_importancia}
+\end{equation}
+Cuando todas las importancias son uniformes ($p_k = p_0$), $\frac{w_j}{\Delta P_t(S_j)} = \frac{1}{p_0}\frac{w_j}{|S_j \cap U_t|}$ y el criterio coincide exactamente con el algoritmo de Chvátal. Su complejidad temporal se mantiene en $T(n_{\text{aud}}, r) = \mathcal{O}(n_{\text{aud}} \cdot r^2)$, pues evaluar $\Delta P_t(S_j)$ suma a lo sumo $r$ pesos en $\mathcal{O}(r)$ a lo largo de $\le n_{\text{aud}}$ candidatas y $\le r$ iteraciones.
+
+\begin{teorema}[Adaptación Formal de la Cota Armónica bajo Importancias Heterogéneas]
+\label{teo:cota_importancia}
+Sea $OPT = \sum_{j \in \mathcal{C}^*} w_j$ el costo mínimo de cubrir todo $U$. El algoritmo voraz ponderado por importancia satisface para cualesquiera reales $p_k > 0$:
+\begin{equation}
+  \mathrm{Costo}(\mathrm{Voraz}_{\mathrm{imp}}) \;\le\; \left(1 + \ln\frac{P}{p_{\min}}\right) OPT \;=\; \left(1 + \ln r + \ln\frac{\bar{p}}{p_{\min}}\right) OPT. \label{eq:cota_imp_cont}
+\end{equation}
+Además, si todas las importancias son enteras positivas ($p_k \in \mathbb{Z}^+$), satisface simultáneamente la cota armónica discreta:
+\begin{equation}
+  \mathrm{Costo}(\mathrm{Voraz}_{\mathrm{imp}}) \;\le\; H_P \cdot OPT, \qquad P = \sum_{k=1}^{r} p_k. \label{eq:cota_imp_disc}
+\end{equation}
+\end{teorema}
+
+\begin{proof}
+Sea $T \ge 1$ el número de iteraciones ejecutadas hasta cubrir $U$ ($W_1 = P > W_2 > \dots > W_T > W_{T+1} = 0$).
+\begin{enumerate}[nosep]
+  \item \textbf{Cobertura de la importancia remanente por $\mathcal{C}^*$:} En cualquier paso $t \in \{1,\dots,T\}$, como $\bigcup_{j \in \mathcal{C}^*} S_j = U \supseteq U_t$ y $p_k > 0$, se cumple $\sum_{j \in \mathcal{C}^*} \Delta P_t(S_j) \ge \sum_{R_k \in U_t} p_k = W_t$. Más aún, toda $j \in \mathcal{C}^*$ con $\Delta P_t(S_j) > 0$ no pudo haber sido elegida en pasos previos $s < t$ (pues de haberlo sido tendría $S_j \cap U_t = \emptyset$), así que permanece disponible en $\mathcal{I}_{\text{disp}}$.
+  \item \textbf{Argumento del promedio:} Existe al menos un $j \in \mathcal{C}^*$ con $\Delta P_t(S_j) > 0$ tal que
+  \[
+    \frac{w_j}{\Delta P_t(S_j)} \le \frac{\sum_{i \in \mathcal{C}^*} w_i}{\sum_{i \in \mathcal{C}^*} \Delta P_t(S_i)} \le \frac{OPT}{W_t}.
+  \]
+  Como el algoritmo voraz minimiza dicho cociente en~\eqref{eq:voraz_importancia}, la interacción elegida $j_t^*$ cumple:
+  \[
+    w_{j_t^*} \;\le\; \Delta P_t(S_{j_t^*}) \cdot \frac{OPT}{W_t} \;=\; (W_t - W_{t+1}) \cdot \frac{OPT}{W_t}.
+  \]
+  \item \textbf{Acotación exacta del último paso $t = T$:} Como $W_{T+1} = 0$, en el paso final $\Delta P_T = W_T \ge p_{\min} > 0$, de donde $w_{j_T^*} \le W_T \cdot \frac{OPT}{W_T} = OPT$.
+  \item \textbf{Acotación integral de los pasos $t \in \{1,\dots,T-1\}$:} Para todo $x \in [W_{t+1}, W_t]$ se tiene $0 < p_{\min} \le W_T \le W_{t+1} \le x \le W_t$, luego $\frac{1}{W_t} \le \frac{1}{x}$. Integrando en $[W_{t+1}, W_t]$:
+  \[
+    \frac{W_t - W_{t+1}}{W_t} = \int_{W_{t+1}}^{W_t} \frac{dx}{W_t} \le \int_{W_{t+1}}^{W_t} \frac{dx}{x} = \ln\!\left(\frac{W_t}{W_{t+1}}\right).
+  \]
+  \item \textbf{Suma telescópica:} Sumando desde $t=1$ hasta $T-1$ y añadiendo el paso $T$:
+  \[
+    \sum_{t=1}^{T} w_{j_t^*} \;\le\; OPT \left(1 + \sum_{t=1}^{T-1} \ln\frac{W_t}{W_{t+1}}\right) \;=\; OPT\left(1 + \ln\frac{W_1}{W_T}\right) \;\le\; \left(1 + \ln\frac{P}{p_{\min}}\right) OPT.
+  \]
+  Sustituyendo $P = r\bar{p}$ resulta $1 + \ln(P/p_{\min}) = 1 + \ln r + \ln(\bar{p}/p_{\min})$, demostrando~\eqref{eq:cota_imp_cont}.
+\end{enumerate}
+Finalmente, si $p_k \in \mathbb{Z}^+$, reemplazamos conceptualmente cada categoría $R_k$ por $p_k$ sub-elementos clónicos $\{R_{k,1},\dots,R_{k,p_k}\}$ formando un universo expandido $\tilde{U}$ de cardinalidad $|\tilde{U}| = \sum_{k=1}^r p_k = P$, donde cada interacción $\tilde{S}_j$ incluye los $p_k$ clones de todo $R_k \in S_j$. Para cualquier estado $U_t$, $|\tilde{S}_j \cap \tilde{U}_t| = \Delta P_t(S_j)$, de modo que la ejecución de $\mathrm{Voraz}_{\mathrm{imp}}$ sobre $U$ es paso a paso idéntica a la de Chvátal sobre $\tilde{U}$, aplicando el Teorema~\ref{teo:cota_hr} para obtener $\mathrm{Costo}(\mathrm{Voraz}_{\mathrm{imp}}) \le H_P \cdot OPT$. Cuando $p_k = 1\;\forall k$, $\ln(\bar{p}/p_{\min}) = 0$ y $P = r$, recuperando exactamente $1 + \ln r$ y $H_r$.
+\end{proof}
+
+% =============================================================================
+\section{Variante Obligatoria 3: Etapas en Paralelo (DAG General) y Ruta Crítica}
+% =============================================================================
+
+\subsection{Modelo en Grafo Acíclico Dirigido y Ruta Más Larga en $\Theta(n+m)$}
+
+En un flujo general con etapas concurrentes (Sección 4.4.3 del enunciado), las dependencias de precedencia directa forman un Grafo Acíclico Dirigido (DAG) $G = (V, E)$ con $n = |V|$ etapas y $m = |E|$ aristas dirigidas $(u, v) \in E$ ($u$ debe concluir antes de iniciar $v$). Dado un subconjunto de etapas aceleradas $X \subseteq V$, cada etapa $v \in V$ tiene duración efectiva $\tau_v(X) = t_v - d_v \mathbb{I}[v \in X] \ge 0$. La duración total del proyecto ya no es la suma de todas las etapas, sino la longitud de la \textbf{ruta más larga} (camino crítico o \emph{makespan} $M(X)$) en $G$.
+
+\textbf{Algoritmo de Ruta Crítica por Ordenamiento Topológico + DP (\texttt{orden\_topologico.py}, \texttt{ruta\_critica\_dag.py}):}
+\begin{enumerate}[nosep]
+  \item \textbf{Ordenamiento topológico y validación de aciclicidad (Kahn, 1962):} Se calculan los grados de entrada $\text{indeg}(v)$ para todo $v \in V$, se encolan en una cola FIFO las fuentes ($\text{indeg}(v)=0$) y se extraen iterativamente decrementando los grados de sus sucesores. Si el orden generado contiene menos de $n$ vértices, el grafo posee un ciclo dirigido (que \texttt{extraer\_ciclo\_dirigido} reporta explícitamente por DFS tricolor) y se rechaza.
+  \item \textbf{Pasada DP hacia adelante (tiempos tempranos $ES, EF$):} Recorriendo $v$ en el orden topológico $(v_1,\dots,v_n)$, toda arista entrante $(u,v) \in E$ satisface que $EF(u)$ ya fue calculado:
+  \begin{align}
+    ES(v) &= \begin{cases} 0, & \text{si } \text{pred}(v) = \emptyset,\\ \max_{(u,v) \in E} EF(u), & \text{si } \text{pred}(v) \neq \emptyset, \end{cases}
+    & EF(v) &= ES(v) + \tau_v, \quad M = \max_{v \in V} EF(v).
+  \end{align}
+  \item \textbf{Pasada DP hacia atrás (tiempos tardíos $LF, LS$ y holgura $H$):} Recorriendo $(v_n,\dots,v_1)$ en orden topológico inverso:
+  \begin{align}
+    LF(v) &= \begin{cases} M, & \text{si } \text{suc}(v) = \emptyset,\\ \min_{(v,w) \in E} LS(w), & \text{si } \text{suc}(v) \neq \emptyset, \end{cases}\\[0.2em]
+    LS(v) &= LF(v) - \tau_v, \qquad H(v) = LS(v) - ES(v).
+  \end{align}
+  Una etapa $v$ es crítica si y solo si su holgura es nula ($H(v) = 0$).
+\end{enumerate}
+
+\begin{teorema}[Complejidad Lineal Exacta de la Ruta Más Larga en DAG]
+\label{teo:cpm_lineal}
+El cálculo del orden topológico, la duración crítica $M$, las holguras de todas las etapas y la reconstrucción de un camino crítico en un DAG $G=(V,E)$ tiene complejidad temporal exacta $T(n, m) = \Theta(n + m)$ y espacial $\Theta(n + m)$.
+\end{teorema}
+
+\begin{proof}
+Contando operaciones elementales sobre listas de adyacencia ($\text{pred}$ y $\text{suc}$):
+\begin{enumerate}[nosep]
+  \item \textbf{Algoritmo de Kahn:} inicializar $\text{indeg}[v]=0$ toma $\Theta(n)$; acumular grados recorriendo todas las listas de sucesores visita $\sum_{u \in V} \text{outdeg}(u) = m$ aristas en $\Theta(n+m)$; cada vértice entra y sale de la cola exactamente una vez ($\Theta(n)$) y cada arista decrementa $\text{indeg}$ exactamente una vez ($\Theta(m)$). Subtotal: $\Theta(n + m)$.
+  \item \textbf{Pasada DP hacia adelante:} para cada $v \in V$ se evalúa $\max$ sobre $\text{pred}(v)$ y una suma $ES(v)+\tau_v$:
+  \[
+    T_{\text{adelante}}(n,m) = \sum_{v \in V} \big(\Theta(1) + \Theta(\text{indeg}(v))\big) = \Theta(n) + \Theta\!\left(\sum_{v \in V} \text{indeg}(v)\right) = \Theta(n + m).
+  \]
+  \item \textbf{Pasada DP hacia atrás:} simétricamente, $\sum_{v \in V} (\Theta(1) + \Theta(\text{outdeg}(v))) = \Theta(n + m)$.
+  \item \textbf{Reconstrucción del camino crítico:} seguir los punteros $\text{pred\_critico}[v]$ desde el vértice que alcanza $M$ visita a lo sumo $n$ vértices $\implies \mathcal{O}(n)$.
+\end{enumerate}
+Sumando las cuatro etapas: $T(n, m) = \Theta(n + m) + \Theta(n + m) + \Theta(n + m) + \mathcal{O}(n) = \Theta(n + m)$.
+\end{proof}
+
+\textbf{Cadena en serie como caso particular:} Si $m = n - 1$ con $\text{indeg}(v) \le 1$ y $\text{outdeg}(v) \le 1$ en un DAG acíclico, existe un único camino hamiltoniano $v_1 \to v_2 \to \dots \to v_n$; por inducción $EF(v_k) = \sum_{i=1}^k \tau_{v_i}$, $M(X) = \sum_{i=1}^n \tau_{v_i}(X)$ y $H(v_i) = 0\;\forall i$, recuperando exactamente el modelo de Mochila 0/1 de la Sección~2.
+
+\subsection{Aceleración bajo Presupuesto $B$ sobre un DAG General}
+
+En un DAG con ramas paralelas, acelerar una etapa con $H(v) > 0$ no reduce $M(X)$, y cuando coexisten dos o más rutas críticas paralelas de igual duración $M(X)$, acelerar una sola rama deja $M$ invariante ($g_v = M(X) - M(X \cup \{v\}) = 0$). El módulo \texttt{aceleracion\_dag.py} implementa tres mecanismos complementarios:
+\begin{enumerate}[nosep]
+  \item \textbf{Delegación exacta en cadenas (\texttt{es\_cadena\_en\_serie}):} detecta en $\mathcal{O}(n)$ si el DAG es una cadena y delega en la DP exacta $\Theta(n\cdot B)$.
+  \item \textbf{Heurística voraz de ruta crítica (\texttt{acelerar\_dag\_voraz}):} en cada iteración identifica las etapas críticas no aceleradas con $d_v > 0$ y $c_v \le B_{\text{rest}}$, y evalúa para cada una la ganancia inmediata $g_v = M(X) - M(X \cup \{v\})$ en $\Theta(n+m)$. Si $\max_v g_v > 0$, elige $\arg\max_v g_v / c_v$. Si $\max_v g_v = 0$ (cuellos de botella paralelos simultáneos), construye el subgrafo crítico $G_{\text{crit}}$ de aristas tensas ($H(u)=H(v)=0, EF(u)=ES(v)$) y cuenta por DP en $\Theta(n+m)$ el número $N(v) = \text{rutas\_hasta}(v)\cdot\text{rutas\_desde}(v)$ de rutas críticas que atraviesan $v$, priorizando $\arg\max_v N(v)/c_v$. Al terminar, una \textbf{poda reversa} revierte cualquier etapa cuya exclusión no empeore el $M$ alcanzado, recuperando presupuesto de ramas parcialmente aceleradas.
+  \begin{itemize}[nosep]
+    \item \emph{Eficiencia del voraz en DAG:} cada iteración evalúa a lo sumo $n$ candidatas mediante llamadas CPM de costo $\Theta(n+m)$, tomando $\mathcal{O}(n(n+m))$. Como se incorporan $k \le n$ etapas sin repetición (más $\le n$ pruebas de poda reversa), $T_{\text{voraz-DAG}}(n,m) = \mathcal{O}(k \cdot n(n+m)) \subseteq \mathcal{O}(n^2(n+m))$, \textbf{fuertemente polinomial}.
+  \end{itemize}
+  \item \textbf{Solucionador exacto \emph{Branch \& Bound} (\texttt{acelerar\_dag\_exacto}):} certifica el óptimo global $M^*(B)$ (desempatando por menor gasto). Incorpora:
+  \begin{itemize}[nosep]
+    \item \emph{Reducción exacta de dominio en $\Theta(n+m)$:} sea $M_{\text{todo}}$ la duración crítica acelerando simultáneamente todas las etapas con $c_u \le B$; toda solución factible cumple $M(X) \ge M_{\text{todo}}$. A su vez, como $M_{\text{normal}} - LS_{\text{normal}}(v)$ es el camino más largo desde $v$ hasta un sumidero, la ruta sin acelerar más larga que pasa por $v$ mide exactamente $L_{\max}(v) = ES_{\text{normal}}(v) + (M_{\text{normal}} - LS_{\text{normal}}(v)) = M_{\text{normal}} - H_{\text{normal}}(v)$. Si $L_{\max}(v) \le M_{\text{todo}}$ (o $d_v = 0$ o $c_v > B$), ningún camino que pase por $v$ puede superar $M_{\text{todo}} \le M(X)$ aunque $x_v = 0$, por lo que fijar $x_v = 0$ preserva el óptimo exacto, reduciendo el árbol a $n' \le n$ etapas relevantes.
+    \item \emph{Doble cota inferior admisible:} en cada nodo parcial con presupuesto restante $R$, toma el máximo entre (a) la cota paralela (acelerar toda etapa indecisa con $c_u \le R$) y (b) la cota de mochila fraccionaria en aritmética entera exacta sobre el camino crítico actual $P$: $M_{\text{act}} - \lfloor \text{FracKnapsack}(P, R) \rfloor$. Su complejidad en peor caso es $\mathcal{O}(2^{n'}(n+m))$, marcando \texttt{es\_optimo\_certificado = True} únicamente si finaliza sin agotar \texttt{limite\_nodos}.
+  \end{itemize}
+\end{enumerate}
+
+% =============================================================================
+\section{Variante 2: Optimización Conjunta Bajo Presupuesto Global}
+% =============================================================================
+
+\subsection{Formulación Acoplada y Propiedad de Descomposición Exacta por Monotonía}
+
+Dado un presupuesto único global $B_{\text{conj}} \in \mathbb{Z}_{\ge 0}$ (Sección 4.4.2 del enunciado), el problema combinado busca decidir simultáneamente qué etapas acelerar ($X \subseteq V$) y qué interacciones auditar ($Y \subseteq \mathcal{S}$) resolviendo:
+\begin{equation}
+  \min_{X \subseteq V,\; Y \subseteq \mathcal{S}} M(X)
+  \quad \text{sujeto a} \quad
+  \bigcup_{j \in Y} S_j = U
+  \;\;\land\;\;
+  \sum_{i \in X} c_i + \sum_{j \in Y} w_j \le B_{\text{conj}}. \label{eq:modelo_conjunto}
+\end{equation}
+El problema~\eqref{eq:modelo_conjunto} es NP-difícil tanto por contener a ACP como caso particular ($U = \emptyset$) como porque decidir siquiera la existencia de $(X, Y)$ factible equivale al problema de decisión de \emph{Weighted Set Cover} ($\min_Y \sum_{j\in Y} w_j \le B_{\text{conj}}$).
+
+\begin{proposicion}[Descomposición Exacta por Monotonía Presupuestal]
+\label{prop:monotonia_conjunta}
+Sea $M^*(b) = \min\{M(X) \mid X \subseteq V,\; \sum_{i \in X} c_i \le b\}$ la duración crítica mínima alcanzable con presupuesto entero de aceleración $b \in \mathbb{Z}_{\ge 0}$. Entonces:
+\begin{enumerate}[nosep]
+  \item $M^*(b)$ es monótona no creciente: $0 \le b_1 \le b_2 \implies M^*(b_2) \le M^*(b_1)$.
+  \item Si $Y^*$ minimiza $C_{\text{aud}}(Y) = \sum_{j \in Y} w_j$ sujeto a $\bigcup_{j \in Y} S_j = U$ y cumple $C_{\text{aud}}(Y^*) \le B_{\text{conj}}$, entonces con $b^* = \lfloor B_{\text{conj}} - C_{\text{aud}}(Y^*) \rfloor \in \mathbb{Z}_{\ge 0}$ y $X^* \in \arg\min_{\sum_{i\in X} c_i \le b^*} M(X)$, el par $(X^*, Y^*)$ es \textbf{óptimo global exacto} de~\eqref{eq:modelo_conjunto}. En cambio, si $\min_Y C_{\text{aud}}(Y) > B_{\text{conj}}$ (o $\bigcup_j S_j \subsetneq U$),~\eqref{eq:modelo_conjunto} es infactible.
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+(1) Si $b_1 \le b_2$, todo subconjunto $X \subseteq V$ que cumple $\sum_{i\in X} c_i \le b_1$ cumple también $\sum_{i\in X} c_i \le b_2$; al minimizar sobre un conjunto factible mayor o igual, $M^*(b_2) \le M^*(b_1)$.
+(2) Sea $(X, Y)$ cualquier par factible de~\eqref{eq:modelo_conjunto}. Como $c_i \in \mathbb{Z}_{\ge 0}\;\forall i$, la suma $\sum_{i \in X} c_i$ es un entero, por lo que:
+\[
+  \sum_{i \in X} c_i \le B_{\text{conj}} - C_{\text{aud}}(Y)
+  \iff
+  \sum_{i \in X} c_i \le \big\lfloor B_{\text{conj}} - C_{\text{aud}}(Y) \big\rfloor =: b(Y).
+\]
+Por minimalidad de $Y^*$, $C_{\text{aud}}(Y^*) \le C_{\text{aud}}(Y)$, y por monotonía de la función piso, $b^* = \lfloor B_{\text{conj}} - C_{\text{aud}}(Y^*) \rfloor \ge b(Y) \ge 0$. Aplicando (1):
+\[
+  M(X^*) = M^*(b^*) \le M^*(b(Y)) \le M(X),
+\]
+demostrando que $(X^*, Y^*)$ alcanza el mínimo global de $M$ sobre todo el espacio acoplado. (Si además existe un tope opcional $B_{\text{tope}}$, basta sustituir $b(Y) = \min(B_{\text{tope}}, \lfloor B_{\text{conj}} - C_{\text{aud}}(Y) \rfloor)$, preservándose la monotonía).
+\end{proof}
+
+\textbf{Modos algorítmicos y deducción de complejidad (\texttt{optimizacion\_conjunta.py}):}
+\begin{itemize}[nosep]
+  \item \textbf{Modo Exacto:} Halla $Y^*$ invocando \texttt{seleccionar\_cobertura\_exacta} con \texttt{tope\_costo}$= B_{\text{conj}}$ y luego resuelve $X^*$ con presupuesto $b^*$ mediante DP (si es cadena) o B\&B (si es DAG). Complejidad de peor caso: $\mathcal{O}(n_{\text{aud}}^r + n \cdot B_{\text{conj}})$ en cadena y $\mathcal{O}(n_{\text{aud}}^r + 2^{n'}(n+m))$ en DAG.
+  \item \textbf{Modo Heurístico:} Ejecuta los tres algoritmos voraces (estándar, Chvátal e importancia) seguidos de poda de redundancia $\mathcal{O}(k\cdot r)$ en $\mathcal{O}(n_{\text{aud}}\cdot r^2)$. Para el conjunto $\mathcal{Y}_{\text{fact}}$ de repartos factibles ($C_{\text{aud}}(Y) \le B_{\text{conj}}$), si el flujo es una cadena construye \textbf{una única tabla DP} hasta $b_{\max} = \max_{Y \in \mathcal{Y}_{\text{fact}}} b(Y) \le B_{\text{conj}}$ en $\Theta(n \cdot b_{\max}) \subseteq \mathcal{O}(n \cdot B_{\text{conj}})$ y evalúa cada reparto en $\mathcal{O}(n)$, obteniendo $T_{\text{conj-serie}} = \mathcal{O}(n_{\text{aud}}\cdot r^2 + n \cdot B_{\text{conj}})$. En un DAG general invoca \texttt{acelerar\_dag\_voraz}, resultando en $T_{\text{conj-DAG}} = \mathcal{O}(n_{\text{aud}}\cdot r^2 + n^2(n+m))$.
+\end{itemize}
+
+% =============================================================================
+\section{Resultados y Trazas sobre los Casos de Prueba Oficiales}
+% =============================================================================
+
+\subsection{Caso Docente en Serie (\texttt{entrada\_G3\_mochila\_20\_nodos.json})}
+
+La instancia oficial cuenta con $n = 20$ etapas en cadena explícita ($m = 19$, $T_{\text{nom}} = \sum_{i=1}^{20} t_i = 501$), presupuesto $B = 72$, universo de $r = 12$ categorías de riesgo con importancias enteras en $[2, 5]$ ($P = 42$, $p_{\min} = 2$), $n_{\text{aud}} = 35$ interacciones candidatas y presupuesto conjunto $B_{\text{conj}} = 100$.
+
+\subsubsection{Estados de la Matriz DP y Traza Completa de Reconstrucción ($501 \to 446$)}
+
+La matriz construida por \texttt{aceleracion\_dp.py} tiene dimensión $21 \times 73$ ($1\,533$ celdas), alcanzando $\text{DP}[20][72] = 55$ ($T_{\text{final}} = 501 - 55 = 446$, presupuesto usado $72/72$). La Tabla~\ref{tab:estados_dp} exhibe los estados internos $\text{DP}[i][b]$ en las columnas de presupuesto visitadas durante el retroceso óptimo ($b \in \{0, 12, 17, 33, 46, 63, 72\}$), y la Tabla~\ref{tab:reconstruccion_dp} documenta las $20$ comparaciones exactas de reconstrucción desde $i = 20$ hasta $i = 1$.
+
+\begin{table}[H]
+\centering
+\caption{Estados representativos $\text{DP}[i][b]$ en la instancia oficial ($n=20, B=72$).}
+\label{tab:estados_dp}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Fila / Etapa} & $b=0$ & $b=12$ & $b=17$ & $b=33$ & $b=46$ & $b=63$ & $b=72$ \\
+\midrule
+Base ($i=0$) & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+$i=1$ (\texttt{E01}, $c_1=7, d_1=5$) & 0 & 5 & 5 & 5 & 5 & 5 & 5 \\
+$i=2$ (\texttt{E02}, $c_2=12, d_2=9$) & 0 & \textbf{9} & 9 & 14 & 14 & 14 & 14 \\
+$i=3$ (\texttt{E03}, $c_3=5, d_3=4$) & 0 & 9 & \textbf{13} & 18 & 18 & 18 & 18 \\
+$i=4$ (\texttt{E04}, $c_4=16, d_4=12$) & 0 & 9 & 13 & \textbf{25} & 30 & 30 & 30 \\
+$i=6$ (\texttt{E06}, $c_6=13, d_6=10$) & 0 & 9 & 13 & 25 & \textbf{35} & 46 & 46 \\
+$i=8$ (\texttt{E08}, $c_8=17, d_8=13$) & 0 & 9 & 13 & 25 & 35 & \textbf{48} & 54 \\
+$i=12$ (\texttt{E12}, $c_{12}=9, d_{12}=7$) & 0 & 9 & 13 & 25 & 35 & 48 & \textbf{55} \\
+$i=16$ (\texttt{E16}, $c_{16}=16, d_{16}=12$) & 0 & 9 & 13 & 25 & 35 & 48 & 55 \\
+$i=20$ (\texttt{E20}, $c_{20}=10, d_{20}=7$) & 0 & 9 & 13 & 25 & 35 & 48 & \textbf{55} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Traza completa de reconstrucción DP (\emph{backtracking} $i=20 \to 1$) en el caso docente.}
+\label{tab:reconstruccion_dp}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clrrrrrrrl@{}}
+\toprule
+$i$ & \textbf{Etapa} & $t_i$ & $c_i$ & $d_i$ & $b_{\text{prev}}$ & $\text{DP}[i][b]$ & $\text{DP}[i\!-\!1][b]$ & $\text{DP}[i\!-\!1][b\!-\!c_i]\!+\!d_i$ & \textbf{Decisión ($x_i \to b_{\text{rest}}$)} \\
+\midrule
+20 & \texttt{E20} & 24 & 10 & 7 & 72 & 55 & 55 & 54 & $x_{20}=0 \to b=72$ ($55 \ge 54$) \\
+19 & \texttt{E19} & 32 & 15 & 11 & 72 & 55 & 55 & 54 & $x_{19}=0 \to b=72$ ($55 \ge 54$) \\
+18 & \texttt{E18} & 26 & 12 & 9 & 72 & 55 & 55 & 55 & $x_{18}=0 \to b=72$ (empate $55 = 55$) \\
+17 & \texttt{E17} & 21 & 8 & 6 & 72 & 55 & 55 & 54 & $x_{17}=0 \to b=72$ ($55 \ge 54$) \\
+16 & \texttt{E16} & 34 & 16 & 12 & 72 & 55 & 55 & 55 & $x_{16}=0 \to b=72$ (empate $55 = 55$) \\
+15 & \texttt{E15} & 28 & 11 & 8 & 72 & 55 & 55 & 54 & $x_{15}=0 \to b=72$ ($55 \ge 54$) \\
+14 & \texttt{E14} & 17 & 6 & 4 & 72 & 55 & 55 & 54 & $x_{14}=0 \to b=72$ ($55 \ge 54$) \\
+13 & \texttt{E13} & 29 & 14 & 10 & 72 & 55 & 55 & 54 & $x_{13}=0 \to b=72$ ($55 \ge 54$) \\
+12 & \texttt{E12} & 23 & 9 & 7 & 72 & \textbf{55} & 54 & \textbf{55} & $\mathbf{x_{12}=1 \to b=63}$ ($55 > 54$) \\
+11 & \texttt{E11} & 31 & 15 & 11 & 63 & 48 & 48 & 47 & $x_{11}=0 \to b=63$ ($48 \ge 47$) \\
+10 & \texttt{E10} & 25 & 12 & 9 & 63 & 48 & 48 & 48 & $x_{10}=0 \to b=63$ (empate $48 = 48$) \\
+9 & \texttt{E09} & 19 & 7 & 5 & 63 & 48 & 48 & 47 & $x_{9}=0 \to b=63$ ($48 \ge 47$) \\
+8 & \texttt{E08} & 35 & 17 & 13 & 63 & \textbf{48} & 47 & \textbf{48} & $\mathbf{x_{8}=1 \to b=46}$ ($48 > 47$) \\
+7 & \texttt{E07} & 20 & 10 & 7 & 46 & 35 & 35 & 34 & $x_{7}=0 \to b=46$ ($35 \ge 34$) \\
+6 & \texttt{E06} & 27 & 13 & 10 & 46 & \textbf{35} & 32 & \textbf{35} & $\mathbf{x_{6}=1 \to b=33}$ ($35 > 32$) \\
+5 & \texttt{E05} & 22 & 9 & 6 & 33 & 25 & 25 & 24 & $x_{5}=0 \to b=33$ ($25 \ge 24$) \\
+4 & \texttt{E04} & 30 & 16 & 12 & 33 & \textbf{25} & 18 & \textbf{25} & $\mathbf{x_{4}=1 \to b=17}$ ($25 > 18$) \\
+3 & \texttt{E03} & 16 & 5 & 4 & 17 & \textbf{13} & 9 & \textbf{13} & $\mathbf{x_{3}=1 \to b=12}$ ($13 > 9$) \\
+2 & \texttt{E02} & 24 & 12 & 9 & 12 & \textbf{9} & 5 & \textbf{9} & $\mathbf{x_{2}=1 \to b=0}$ ($9 > 5$) \\
+1 & \texttt{E01} & 18 & 7 & 5 & 0 & 0 & 0 & \text{---} & $x_{1}=0 \to b=0$ ($b=0 < c_1=7$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Las seis etapas aceleradas (\texttt{E02, E03, E04, E06, E08, E12}) suman costo $12+5+16+13+17+9 = 72$ y reducción $9+4+12+10+13+7 = 55$, certificando el óptimo exacto $T_{\text{final}} = 446$.
+
+\subsubsection{Auditoría (Estándar, Costo Chvátal, Importancia y Exacto) y Optimización Conjunta}
+
+\begin{itemize}[nosep]
+  \item \textbf{Voraz Estándar (cardinal):} elige 4 interacciones (\texttt{E01\_completa}, \texttt{E16\_completa}, \texttt{E06\_completa}, \texttt{E03\_completa}), cobertura $12/12$, \textbf{costo heurístico resultante} $= 29.00$.
+  \item \textbf{Voraz Ponderado por Costo (Chvátal):} elige 4 interacciones (\texttt{E01\_completa}, \texttt{E16\_completa}, \texttt{E06\_completa}, \texttt{E03\_parcial}), cobertura $12/12$, \textbf{costo heurístico obtenido} $= 26.00$.
+  \item \textbf{Variante 1 --- Voraz por Importancia ($P=42, p_{\min}=2$):} elige 6 interacciones en orden de cociente $w_j / \Delta P_t$: Paso 1 \texttt{E01\_parcial} ($3/9=0.3333$, \texttt{R01,R02}), Paso 2 \texttt{E20\_completa} ($8/16=0.5000$, \texttt{R06,R09,R10,R11}), Paso 3 \texttt{E19\_parcial} ($4/7=0.5714$, \texttt{R03,R04}), Paso 4 \texttt{E13\_parcial} ($3/3=1.0$, \texttt{R05}), Paso 5 \texttt{E18\_parcial} ($3/3=1.0$, \texttt{R08}) y Paso 6 \texttt{E12\_completa} ($7/4=1.75$, \texttt{R07,R12}), alcanzando importancia $42/42$ con \textbf{costo heurístico} $= 28.00$.
+  \item \textbf{Óptimo Exacto Certificado (Branch \& Bound):} \texttt{auditoria\_exacta.py} certifica $OPT_{\text{costo}} = \mathbf{24.00}$ con 4 interacciones (\texttt{E18\_completa}, \texttt{E20\_completa}, \texttt{E19\_completa}, \texttt{E01\_parcial}). Esto confirma empíricamente que $26.00$ era una buena aproximación heurística pero \emph{no} el mínimo global, verificándose las garantías teóricas: $26/24 = 1.0833 \le H_{12} = 3.1032$ y $28/24 = 1.1667 \le 1 + \ln(42/2) = 4.0445$.
+  \item \textbf{Variante 2 --- Optimización Conjunta ($B_{\text{conj}} = 100$):} Mientras que sumar ejecuciones independientes con voraz estándar excedía el techo ($72 + 29 = 101 > 100$), el optimizador conjunto exacto invierte $24.00$ en auditoría óptima y reasigna $b^* = 100 - 24 = 76$ a aceleración, activando \texttt{['E03', 'E04', 'E06', 'E08', 'E12', 'E16']} y reduciendo la duración crítica a $\mathbf{443}$ \textbf{unidades} (ahorro $58$, superando incluso las $446$ unidades de $B=72$).
+\end{itemize}
+
+\subsection{Caso Demostrativo en DAG Paralelo (\texttt{entrada\_G3\_dag\_paralelo.json})}
+
+Esta instancia modela un DAG convergente con $n = 10$ etapas, $m = 13$ aristas, $B = 19$, $r = 8$ riesgos ($P=31, p_{\min}=2$), $n_{\text{aud}} = 12$ interacciones y $B_{\text{conj}} = 35$:
+\begin{itemize}[nosep]
+  \item \textbf{Ruta crítica CPM ($\Theta(n+m)$):} mientras la suma ingenua en serie sería $170$ unidades, la ruta más larga real es $M_0 = 76$ unidades (\texttt{E01 $\to$ E02 $\to$ E05 $\to$ E08 $\to$ E10}), coexistiendo tres ramas críticas paralelas simultáneas que convergen en $EF = 50$ y dos consolidaciones críticas en $EF = 64$ ($10/10$ etapas con holgura $0$).
+  \item \textbf{Aceleración en DAG ($B = 19$):} la heurística voraz (\texttt{acelerar\_dag\_voraz}) alcanza $M = 67$ (costo $16$), mientras que \emph{Branch \& Bound} (\texttt{acelerar\_dag\_exacto}) explora apenas $33$ nodos y certifica el óptimo global $\mathbf{M^* = 66}$ (costo $19/19$), acelerando coordinadamente las dos ramas paralelas \texttt{E08}, \texttt{E09} y el sumidero común \texttt{E10}.
+  \item \textbf{Auditoría y Optimización Conjunta ($B_{\text{conj}} = 35$):} Voraz estándar y B\&B coinciden en $OPT_{\text{costo}} = 14.00$ (Chvátal: $16.00$; Importancia: $15.00$). El optimizador conjunto exacto deja $b^* = 35 - 14 = 21$ y certifica el óptimo global conjunto $76 \to \mathbf{66}$ con gasto total $14 + 19 = 33 \le 35$.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Tiempos reales de ejecución registrados en \texttt{data/resultados/*\_resultado.json}.}
+\label{tab:tiempos_casos}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Módulo Algorítmico Cronometrado (\texttt{time.perf\_counter})} & \textbf{Caso 20 Nodos (ms)} & \textbf{Caso DAG Paralelo (ms)} \\
+\midrule
+Parte 1: Programación Dinámica Mochila 0/1 ($\Theta(n\cdot B)$) & $0.1620$ & $0.0623$ \\
+Parte 2: Auditoría Voraz Estándar ($\mathcal{O}(n_{\text{aud}}\cdot r^2)$) & $0.1382$ & $0.0714$ \\
+Parte 2: Auditoría Voraz Ponderada Chvátal ($\mathcal{O}(n_{\text{aud}}\cdot r^2)$) & $0.2742$ & $0.1246$ \\
+Variante 1: Auditoría por Importancia ($\mathcal{O}(n_{\text{aud}}\cdot r^2)$) & $0.4920$ & $0.2193$ \\
+Variante 3a: Ruta Crítica CPM en DAG ($\Theta(n+m)$) & $0.1241$ & $0.0659$ \\
+Variante 3b: Aceleración bajo Presupuesto en DAG & $0.5875$ & $0.8074$ \\
+Variante 2: Optimización Conjunta Exacta & $4.8069$ & $2.6168$ \\
+\midrule
+\textbf{Total acumulado por caso} & \textbf{6.5849 ms} & \textbf{3.9677 ms} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% =============================================================================
+\section{Validación Experimental y Contraste Teórico-Práctico}
+% =============================================================================
+
+\subsection{Diseño Experimental Reproducible}
+
+El motor experimental (\texttt{experimentos.py}, \texttt{generador\_sintetico.py} y \texttt{analisis\_experimental.py}) construye instancias sintéticas válidas y reproducibles bajo semilla maestra fija \texttt{seed = 2026} en $\ge 6$ tamaños crecientes por experimento. Cada punto ejecuta calentamiento previo (\emph{warm-up}), desactiva temporalmente el recolector de basura durante la medición con \texttt{time.perf\_counter()} y toma la mediana y desviación estándar sobre $5$ a $7$ repeticiones independientes. Para contrastar rigurosamente la observación empírica contra la función teórica deducida $f(x)$, se ajusta por mínimos cuadrados sin intercepto $\hat{T}(x) = c \cdot f(x)$ con $c^* = (\sum_i f_i T_i)/(\sum_i f_i^2)$ y se reporta el coeficiente de determinación $R^2$ (Tabla~\ref{tab:resumen_r2}).
+
+\begin{table}[H]
+\centering
+\caption{Síntesis cuantitativa de bondad de ajuste frente al modelo teórico.}
+\label{tab:resumen_r2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccr@{}}
+\toprule
+\textbf{Experimento / Algoritmo} & \textbf{Rango Evaluado ($\ge 6$ escalas)} & \textbf{Modelo Teórico} & $\mathbf{R^2}$ & \textbf{Constante $c$ (s/op)} \\
+\midrule
+1A. DP Mochila 0/1 vs. $n$ & $n \in [100, 3500]$, $B=400$ & $\Theta(n \cdot B)$ & \textbf{0.9999} & $9.669 \times 10^{-8}$ \\
+1B. DP Mochila 0/1 vs. $B = 2^k$ & $k \in [7, 13]$ bits ($n=250$) & $\Theta(n \cdot 2^k)$ & \textbf{0.9966} & $9.896 \times 10^{-8}$ \\
+2B. Voraz Estándar (peor caso vs. $r$) & $r \in [40, 440]$, $n_{\text{aud}}=500$ & $\mathcal{O}(n_{\text{aud}} \cdot r^2)$ & \textbf{0.9943} & $1.243 \times 10^{-9}$ \\
+2B. Voraz Importancia (peor caso vs. $r$) & $r \in [40, 440]$, $n_{\text{aud}}=500$ & $\mathcal{O}(n_{\text{aud}} \cdot r^2)$ & \textbf{0.9777} & $4.249 \times 10^{-9}$ \\
+3. Ruta Crítica CPM en DAG & $n+m \in [1500, 45000]$ & $\Theta(n + m)$ & \textbf{0.9236} & $8.363 \times 10^{-7}$ \\
+4A. Aceleración Voraz en DAG & $n \in [20, 140]$, $m=3n$ & $\mathcal{O}(k \cdot n(n+m))$ & \textbf{0.9783} & $1.361 \times 10^{-7}$ \\
+4B. Optimización Conjunta Heurística & $n \in [50, 1800]$, $B_{\text{conj}}=360$ & $\mathcal{O}(n_{\text{aud}} r^2 + n B_{\text{conj}})$ & \textbf{0.9536} & $1.948 \times 10^{-7}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Análisis de Curvas Asintóticas y Verificación Empírica de $H_r$}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figuras/fig1_dp_mochila_complejidad.png}
+  \caption{Experimento 1: (Izq.) Crecimiento lineal exacto respecto a $n$ con $B=400$ fijo ($3.65\text{ ms}$ en $n=100$ a $135.40\text{ ms}$ en $n=3500$, $R^2=0.9999$). (Der.) Verificación empírica de la naturaleza pseudo-polinomial: al incrementar bit a bit $k \in \{7,\dots,13\}$ ($B = 64 \dots 4096$), el tiempo se duplica en cada incremento unitario de $k$ ($1.62\text{ ms} \to 99.35\text{ ms}$, $R^2 = 0.9966$ frente a $c\cdot n \cdot 2^k$).}
+  \label{fig:exp1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figuras/fig2_auditoria_voraz_complejidad.png}
+  \caption{Experimento 2: (Izq.) Crecimiento lineal respecto a $n_{\text{aud}} \in [100, 3500]$ con $r=50$ fijo. (Der.) Instancias sintéticas de peor caso cuadrático con $n_{\text{aud}} = 500$ estrictamente constante y $r \in \{40, 80, 140, 220, 320, 440\}$ ($r/2$ iteraciones efectivas): la parábola teórica $\mathcal{O}(n_{\text{aud}}\cdot r^2)$ reproduce fielmente los tiempos observados ($R^2 = 0.9943$ estándar; $R^2 = 0.9777$ importancia).}
+  \label{fig:exp2}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figuras/fig3_cpm_dag_complejidad.png}
+  \caption{Experimento 3: (Izq.) Ruta más larga en DAG mediante Kahn + DP para $n \in \{300, 600, 1200, 2500, 5000, 9000\}$ y $m = 4n$ ($n+m$ hasta $45\,000$, $33.21\text{ ms}$). (Der.) La razón empírica $T_{\text{obs}}/(n+m)$ permanece horizontalmente acotada alrededor de $c \approx 836.3\text{ ns/op}$, confirmando empíricamente el orden lineal $\Theta(n+m)$ del Teorema~\ref{teo:cpm_lineal}.}
+  \label{fig:exp3}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figuras/fig4_aceleracion_dag_y_conjunta.png}
+  \caption{Experimento 4: (Izq.) Aceleración voraz en DAG ($n \in [20, 140], m=3n$), siguiendo el esfuerzo $\mathcal{O}(k\cdot n(n+m))$ ($R^2=0.9783$). (Der.) Optimización conjunta heurística acoplada ($n \in [50, 1800], B_{\text{conj}}=360, r=30$), confirmando escalabilidad lineal en $n$ gracias a la reutilización de una sola tabla DP ($R^2=0.9536$).}
+  \label{fig:exp4}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figuras/fig5_verificacion_empirica_cota_Hr.png}
+  \caption{Experimento 5: Verificación empírica frente al óptimo exacto $OPT$ certificado por \emph{Branch \& Bound} sobre $159$ instancias ($r \in [4, 16]$). Se registran \textbf{0 violaciones} en los tres criterios. En instancias aleatorias la razón media ronda $1.03\text{--}1.17$, mientras que en la familia extrema canónica de Chvátal ($w_k = 1/(r-k+1)$ vs. $OPT = 1+\varepsilon$) la razón observada roza apretadamente la curva teórica $H_r$ ($2.0831 \le H_4=2.0833$ hasta $3.2513 \le H_{14}=3.2516$).}
+  \label{fig:exp5}
+\end{figure}
+
+% =============================================================================
+\section{Arquitectura del Repositorio y Trazabilidad de Resultados}
+% =============================================================================
+
+El sistema en Python 3.10+ aplica Separación Estricta de Responsabilidades (\emph{SoC}) en tres paquetes desacoplados:
+\begin{itemize}[nosep]
+  \item \texttt{src/models/}: Dataclasses con validación de invariantes en \texttt{\_\_post\_init\_\_} (\texttt{Etapa}, \texttt{Interaccion}, \texttt{CategoriaRiesgo}, \texttt{AristaFlujo}, \texttt{GrafoFlujo} con detección de ciclos por Kahn, \texttt{CasoPruebaEntrada}, y los modelos tipados de traza \texttt{PasoDecisionDP}, \texttt{PasoTrazaVoraz}, \texttt{PasoTrazaPonderada} y resultados).
+  \item \texttt{src/algorithms/}: Funciones algorítmicas puras sin efectos de E/S (\texttt{aceleracion\_dp}, \texttt{auditoria\_voraz}, \texttt{auditoria\_ponderada}, \texttt{auditoria\_importancia}, \texttt{auditoria\_exacta}, \texttt{orden\_topologico}, \texttt{ruta\_critica\_dag}, \texttt{aceleracion\_dag} y \texttt{optimizacion\_conjunta}).
+  \item \texttt{src/utils/}, \texttt{main.py}, \texttt{experimentos.py} y \texttt{tests/}: Carga/serialización JSON retrocompatible (\texttt{io\_handler.py}), generador sintético (\texttt{generador\_sintetico.py}), motor estadístico (\texttt{analisis\_experimental.py}), graficador headless (\texttt{graficador\_experimental.py}) y $17$ pruebas automatizadas (\texttt{unittest}).
+\end{itemize}
+
+Cada ejecución de \texttt{main.py} persiste en \texttt{data/resultados/[caso]\_resultado.json} ocho bloques verificables: (1) \texttt{tiempos\_ejecucion\_segundos}, (2) \texttt{aceleracion\_dp} (óptimo exacto en serie y traza de reconstrucción), (3) \texttt{auditoria\_voraz} (aproximación cardinal y traza de candidatos), (4) \texttt{auditoria\_ponderada} (costo heurístico obtenido por Chvátal y ratios por paso), (5) \texttt{ruta\_critica\_dag} (tiempos $ES/EF/LS/LF$, holguras y contadores exactos $n, m$), (6) \texttt{aceleracion\_dag} (con bandera explícita \texttt{es\_optimo\_certificado}), (7) \texttt{auditoria\_importancia} (costo heurístico y cotas $H_r$, $1+\ln(P/p_{\min})$ y $H_P$) y (8) \texttt{optimizacion\_conjunta} (solución acoplada y tabla comparativa de repartos). Adicionalmente, \texttt{data/resultados/experimentos\_entrega\_final.json} y \texttt{resumen\_experimentos.md} conservan todas las series cronometradas.
+
+% =============================================================================
+\section{Conclusiones}
+% =============================================================================
+
+\begin{enumerate}[nosep]
+  \item Se formalizó sin restricciones artificiales ($0 \le d_i \le t_i, c_i \ge 0, B \ge 0$) la aceleración en serie, cerrando la reducción polinomial $\Theta(m)$ desde Mochila 0/1 en todos los casos borde y corroborando teórica y experimentalmente ($R^2 = 0.9999$ vs. $n$ y $R^2 = 0.9966$ vs. $2^k$) la complejidad pseudo-polinomial $\Theta(n\cdot B) = \Theta(n\cdot 2^k)$.
+  \item Se incorporó la verificación global previa de factibilidad $\bigcup_j S_j = U$ en todos los algoritmos de auditoría, se demostró la adaptación $(1 + \ln(P/p_{\min}))\,OPT$ para categorías con importancia heterogénea (Variante 1) y se verificó empíricamente la ausencia total de violaciones ($0/159$) frente al óptimo exacto certificado.
+  \item Se modelaron flujos generales con etapas en paralelo sobre DAGs (Variante 3), verificando el orden lineal exacto $\Theta(n+m)$ del algoritmo de ruta más larga y demostrando en el caso paralelo ($n=10, m=13$) la necesidad de acelerar coordinadamente ramas críticas simultáneas ($76 \to 66$ certificado por B\&B frente a $67$ del voraz).
+  \item Mediante la propiedad de monotonía de $M^*(b)$, se demostró y validó la descomposición exacta del problema acoplado (Variante 2), logrando en el caso docente reducir la duración de $501$ a $443$ unidades dentro de $B_{\text{conj}} = 100$ ($24$ en auditoría exacta $+ 76$ en aceleración).
+\end{enumerate}
+
+% =============================================================================
+\begin{thebibliography}{99}
+\bibitem{chvatal1979}
+Chvátal, V. (1979). A greedy heuristic for the set-covering problem. \emph{Mathematics of Operations Research}, 4(3), 233--235.
+
+\bibitem{de1997}
+De, P., Dunne, E. J., Ghosh, J. B., \& Wells, C. E. (1997). Complexity of the discrete time-cost tradeoff problem for project networks. \emph{Operations Research}, 45(2), 302--306.
+
+\bibitem{feige1998}
+Feige, U. (1998). A threshold of $\ln n$ for approximating set cover. \emph{Journal of the ACM}, 45(4), 634--652.
+
+\bibitem{garey1979}
+Garey, M. R., \& Johnson, D. S. (1979). \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W. H. Freeman \& Co.
+
+\bibitem{johnson1974}
+Johnson, D. S. (1974). Approximation algorithms for combinatorial problems. \emph{Journal of Computer and System Sciences}, 9(3), 256--278.
+
+\bibitem{kahn1962}
+Kahn, A. B. (1962). Topological sorting of large networks. \emph{Communications of the ACM}, 5(11), 558--562.
+
+\bibitem{karp1972}
+Karp, R. M. (1972). Reducibility among combinatorial problems. En \emph{Complexity of Computer Computations} (pp. 85--103). Springer.
+
+\bibitem{kelley1959}
+Kelley, J. E., \& Walker, M. R. (1959). Critical-path planning and scheduling. \emph{Proceedings of the Eastern Joint Computer Conference}, 160--173.
+
+\bibitem{lovasz1975}
+Lovász, L. (1975). On the ratio of optimal integral and fractional covers. \emph{Discrete Mathematics}, 13(4), 383--390.
+\end{thebibliography}
+
+\end{document}

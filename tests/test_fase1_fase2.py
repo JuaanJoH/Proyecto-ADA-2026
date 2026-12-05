@@ -16,12 +16,14 @@ from pathlib import Path
 from typing import Dict, List, Set
 
 from src.models.etapa import Etapa
+from src.models.interaccion import Interaccion
 from src.models.arista_flujo import AristaFlujo
 from src.models.categoria_riesgo import CategoriaRiesgo
 from src.models.grafo_flujo import GrafoFlujo
-from src.algorithms.aceleracion_dp import calcular_aceleracion_optima_dp
+from src.algorithms.aceleracion_dp import construir_tabla_dp, calcular_aceleracion_optima_dp
 from src.algorithms.auditoria_voraz import seleccionar_cobertura_voraz
 from src.algorithms.auditoria_ponderada import seleccionar_cobertura_ponderada
+from src.algorithms.auditoria_importancia import seleccionar_cobertura_por_importancia
 from src.algorithms.ruta_critica_dag import calcular_ruta_critica
 from src.algorithms.aceleracion_dag import (
     acelerar_dag,
@@ -297,6 +299,49 @@ class TestFase1Fase2(unittest.TestCase):
         # Límite artificial de nodos: B&B no debe afirmar optimalidad certificada si se trunca
         truncado = acelerar_dag_exacto(caso_par.grafo, caso_par.presupuesto_aceleracion, limite_nodos=1)
         self.assertFalse(truncado.es_optimo_certificado)
+
+    def test_07_factibilidad_global_previa_y_casos_borde_dp(self) -> None:
+        # 1. Comprobación global de factibilidad ANTES del bucle en los 3 algoritmos voraces
+        universo_inf = ["R1", "R2", "R3"]
+        interacciones_inf = [
+            Interaccion(id="I1", descripcion="Cubre R1", riesgos_cubiertos={"R1"}, costo=10.0),
+            Interaccion(id="I2", descripcion="Cubre R2", riesgos_cubiertos={"R2"}, costo=20.0),
+        ]
+        res_v = seleccionar_cobertura_voraz(universo_inf, interacciones_inf)
+        res_p = seleccionar_cobertura_ponderada(universo_inf, interacciones_inf)
+        res_i = seleccionar_cobertura_por_importancia(
+            universo_inf, interacciones_inf, {"R1": 2.0, "R2": 3.0, "R3": 5.0}
+        )
+        for res in (res_v, res_p, res_i):
+            self.assertFalse(res.es_cobertura_completa)
+            self.assertEqual(res.cardinalidad_cobertura, 0)
+            self.assertEqual(res.costo_total, 0.0)
+            self.assertEqual(res.interacciones_seleccionadas, [])
+            self.assertEqual(res.traza_paso_a_paso, [])
+            self.assertEqual(res.riesgos_huerfanos_no_cubiertos, ["R3"])
+
+        # 2. Casos borde en DP: d_i = 0, d_i = t_i, c_i = 0 con B = 0 y rechazo de B < 0
+        etapas_borde = [
+            Etapa("E1", "SinReduccion", duracion_original=12, costo_aceleracion=4, reduccion_tiempo=0),
+            Etapa("E2", "ReduccionTotal", duracion_original=15, costo_aceleracion=6, reduccion_tiempo=15),
+            Etapa("E3", "Gratis", duracion_original=8, costo_aceleracion=0, reduccion_tiempo=5),
+            Etapa("E4", "DuracionCero", duracion_original=0, costo_aceleracion=0, reduccion_tiempo=0),
+        ]
+        dp_b0 = calcular_aceleracion_optima_dp(etapas_borde, presupuesto=0)
+        self.assertEqual(dp_b0.ahorro_optimo, 5)
+        self.assertEqual(dp_b0.duracion_final_total, 30)
+        self.assertEqual([e["id"] for e in dp_b0.etapas_aceleradas], ["E3"])
+
+        dp_b6 = calcular_aceleracion_optima_dp(etapas_borde, presupuesto=6)
+        self.assertEqual(dp_b6.ahorro_optimo, 20)
+        self.assertEqual(dp_b6.duracion_final_total, 15)
+        self.assertEqual([e["id"] for e in dp_b6.etapas_aceleradas], ["E2", "E3"])
+
+        for b_invalido in (-1, -10, True):
+            with self.assertRaises(ValueError):
+                calcular_aceleracion_optima_dp(etapas_borde, presupuesto=b_invalido)  # type: ignore[arg-type]
+            with self.assertRaises(ValueError):
+                construir_tabla_dp(etapas_borde, presupuesto=b_invalido)  # type: ignore[arg-type]
 
 
 if __name__ == "__main__":

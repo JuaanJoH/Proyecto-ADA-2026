@@ -97,11 +97,28 @@ def seleccionar_cobertura_por_importancia(
     traza: List[Dict[str, Any]] = []
     iteracion = 1
 
-    # Verificación global de factibilidad previa al bucle
+    # Verificación global de factibilidad previa al bucle: union_j S_j >= U
     alcanzables: Set[str] = set()
     for it in interacciones:
         alcanzables |= it.riesgos_cubiertos
     sin_cobertura_posible = sorted(pendientes - alcanzables)
+    if sin_cobertura_posible:
+        return ResultadoAuditoriaImportancia(
+            metodo="voraz_importancia",
+            cardinalidad_cobertura=0,
+            costo_total=0.0,
+            importancia_total_universo=round(total_universo, 6),
+            importancia_cubierta=0.0,
+            es_cobertura_completa=False,
+            interacciones_seleccionadas=[],
+            detalle_interacciones=[],
+            universo_objetivo=sorted(universo),
+            riesgos_huerfanos_no_cubiertos=sin_cobertura_posible,
+            cota_armonica_clasica_Hr=cotas["H_r"] or 0.0,
+            cota_armonica_importancia_continua=cotas["continua"] or 0.0,
+            cota_armonica_importancia_discreta=cotas["discreta"],
+            traza_paso_a_paso=[],
+        )
 
     while pendientes and disponibles:
         mejor: Optional[Interaccion] = None

@@ -1,4 +1,4 @@
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from typing import List, Union, Dict, Any
 
 
@@ -15,4 +15,14 @@ class PasoTrazaPonderada:
     candidatos_evaluados: List[Dict[str, Any]]
 
     def a_diccionario(self) -> Dict[str, Any]:
-        return asdict(self)
+        return {
+            "iteracion": self.iteracion,
+            "interaccion_elegida": self.interaccion_elegida,
+            "descripcion": self.descripcion,
+            "costo_interaccion": self.costo_interaccion,
+            "riesgos_nuevos_cubiertos": self.riesgos_nuevos_cubiertos,
+            "total_riesgos_nuevos": self.total_riesgos_nuevos,
+            "ratio_costo_efectividad": self.ratio_costo_efectividad,
+            "riesgos_restantes_por_cubrir": self.riesgos_restantes_por_cubrir,
+            "candidatos_evaluados": self.candidatos_evaluados,
+        }

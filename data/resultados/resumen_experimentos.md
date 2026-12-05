@@ -1,6 +1,6 @@
 # Resumen Cuantitativo de Validación Experimental — Entrega Final
 
-- **Fecha UTC:** `2026-12-04T16:25:53.227470+00:00`
+- **Fecha UTC:** `2026-12-05T22:51:01.354754+00:00`
 - **Semilla maestra (`seed`):** `2026`
 - **Repeticiones por punto:** `5`
 
@@ -8,13 +8,13 @@
 
 | Experimento / Algoritmo | Complejidad Teórica | $R^2$ del Ajuste | Constante $c$ (s/op) |
 | :--- | :--- | :---: | :---: |
-| DP Mochila 0/1 vs. $n$ ($B$ fijo) | $\Theta(n \cdot B)$ | **0.9989** | `3.179e-07` |
-| DP Mochila 0/1 vs. $B = 2^k$ ($n$ fijo) | $\Theta(n \cdot 2^k)$ | **0.9981** | `3.211e-07` |
-| Auditoría Voraz Estándar (peor caso vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9630** | `3.352e-10` |
-| Auditoría por Importancia (peor caso vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9361** | `4.170e-10` |
-| Ruta Crítica CPM en DAG vs. $(n + m)$ | $\Theta(n + m)$ | **0.9980** | `5.815e-07` |
-| Aceleración Voraz en DAG | $\mathcal{O}(k \cdot n(n+m))$ | **0.9873** | `7.121e-08` |
-| Optimización Conjunta Heurística | $\mathcal{O}(n_{aud} r^2 + n B_{conj})$ | **0.9393** | `4.877e-07` |
+| DP Mochila 0/1 vs. $n$ ($B$ fijo) | $\Theta(n \cdot B)$ | **0.9999** | `9.669e-08` |
+| DP Mochila 0/1 vs. $B = 2^k$ ($n$ fijo) | $\Theta(n \cdot 2^k)$ | **0.9966** | `9.896e-08` |
+| Auditoría Voraz Estándar (peor caso vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9943** | `1.243e-09` |
+| Auditoría por Importancia (peor caso vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9777** | `4.249e-09` |
+| Ruta Crítica CPM en DAG vs. $(n + m)$ | $\Theta(n + m)$ | **0.9236** | `8.363e-07` |
+| Aceleración Voraz en DAG | $\mathcal{O}(k \cdot n(n+m))$ | **0.9783** | `1.361e-07` |
+| Optimización Conjunta Heurística | $\mathcal{O}(n_{aud} r^2 + n B_{conj})$ | **0.9536** | `1.948e-07` |
 
 ## 2. Verificación Empírica de Cotas Armónicas frente al Óptimo Exacto ($OPT$)
 

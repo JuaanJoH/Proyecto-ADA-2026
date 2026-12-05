@@ -1,5 +1,6 @@
 from typing import List, Set, Dict, Any, Union
 from src.models.interaccion import Interaccion
+from src.models.paso_traza_voraz import PasoTrazaVoraz
 from src.models.resultado_auditoria import ResultadoAuditoria
 
 def seleccionar_cobertura_voraz(
@@ -19,6 +20,26 @@ def seleccionar_cobertura_voraz(
         - r: número de categorías de riesgo (|U|).
     """
     universo_set = set(str(r) for r in universo_riesgos)
+
+    # Comprobación global de factibilidad ANTES del bucle principal: union_j S_j == U
+    alcanzables: Set[str] = set()
+    for it in interacciones:
+        alcanzables.update(it.riesgos_cubiertos)
+    huerfanos_globales = sorted(universo_set - alcanzables)
+    if huerfanos_globales:
+        return ResultadoAuditoria(
+            metodo="voraz_estandar",
+            cardinalidad_cobertura=0,
+            costo_total=0.0,
+            interacciones_seleccionadas=[],
+            detalle_interacciones=[],
+            universo_objetivo=sorted(list(universo_set)),
+            riesgos_cubiertos_totales=[],
+            es_cobertura_completa=False,
+            riesgos_huerfanos_no_cubiertos=huerfanos_globales,
+            traza_paso_a_paso=[],
+        )
+
     riesgos_pendientes = set(universo_set)
     riesgos_cubiertos_acumulados: Set[str] = set()
 
@@ -66,18 +87,20 @@ def seleccionar_cobertura_voraz(
         riesgos_pendientes.difference_update(mejores_riesgos_nuevos)
         riesgos_cubiertos_acumulados.update(mejores_riesgos_nuevos)
 
-        traza_pasos.append({
-            "iteracion": iteracion,
-            "interaccion_elegida": mejor_interaccion.id,
-            "descripcion": mejor_interaccion.descripcion,
-            "riesgos_nuevos_cubiertos": sorted(list(mejores_riesgos_nuevos)),
-            "total_riesgos_nuevos": len(mejores_riesgos_nuevos),
-            "riesgos_restantes_por_cubrir": sorted(list(riesgos_pendientes)),
-            "candidatos_evaluados": sorted(
-                evaluacion_candidatos,
-                key=lambda x: (-x["cantidad_nuevos"], str(x["id"]))
-            ),
-        })
+        traza_pasos.append(
+            PasoTrazaVoraz(
+                iteracion=iteracion,
+                interaccion_elegida=mejor_interaccion.id,
+                descripcion=mejor_interaccion.descripcion,
+                riesgos_nuevos_cubiertos=sorted(list(mejores_riesgos_nuevos)),
+                total_riesgos_nuevos=len(mejores_riesgos_nuevos),
+                riesgos_restantes_por_cubrir=sorted(list(riesgos_pendientes)),
+                candidatos_evaluados=sorted(
+                    evaluacion_candidatos,
+                    key=lambda x: (-x["cantidad_nuevos"], str(x["id"])),
+                ),
+            ).a_diccionario()
+        )
 
         iteracion += 1
 

@@ -233,7 +233,7 @@ def experimento_auditoria_voraz(
     tamanos_n_interacciones: Sequence[int] = (100, 250, 500, 1000, 2000, 3500),
     r_fijo: int = 50,
     tamanos_r: Sequence[int] = (40, 80, 140, 220, 320, 440),
-    n_interacciones_fijo: int = 240,
+    n_interacciones_fijo: int = 500,
     repeticiones: int = 5,
     seed: int = 202602,
 ) -> Dict[str, Any]:
@@ -578,7 +578,7 @@ def experimento_verificacion_cota_Hr(
             }
         )
 
-    # Serie extrema cardinal pura (r = 2^(k+1) - 2 para k = 1, 2, 3)
+    # Serie extrema cardinal pura (r = 2^(k+1) para k = 1, 2, 3)
     extremos_cardinales: List[Dict[str, Any]] = []
     for k_pot in (1, 2, 3):
         u_c, inters_c = generar_instancia_extrema_cardinal(k_pot)
@@ -657,7 +657,7 @@ def ejecutar_bateria_completa(
         )
     else:
         exp1 = experimento_dp_mochila(repeticiones=reps, seed=seed + 10)
-        exp2 = experimento_auditoria_voraz(repeticiones=reps, seed=seed + 20)
+        exp2 = experimento_auditoria_voraz(repeticiones=max(reps, 7), seed=seed + 20)
         exp3 = experimento_cpm_dag(repeticiones=max(reps, 7), seed=seed + 30)
         exp4 = experimento_dag_aceleracion_y_conjunta(repeticiones=reps, seed=seed + 40)
         exp5 = experimento_verificacion_cota_Hr(seed=seed + 50)

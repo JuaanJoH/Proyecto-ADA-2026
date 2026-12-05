@@ -1,0 +1,5 @@
+# Dependencias del Proyecto Semestral ADAG - Grupo 3 (Ruta)
+# Nota: Los algoritmos centrales, la CLI principal (main.py) y las pruebas (unittest)
+# utilizan únicamente la biblioteca estándar de Python 3.10+.
+# matplotlib es requerido únicamente para generar las gráficas experimentales (experimentos.py).
+matplotlib>=3.8.0

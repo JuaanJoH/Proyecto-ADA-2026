@@ -1,6 +1,15 @@
 from typing import List, Dict, Any, Tuple
 from src.models.etapa import Etapa
+from src.models.paso_decision_dp import PasoDecisionDP
 from src.models.resultado_aceleracion import ResultadoAceleracion
+
+
+def _validar_presupuesto(presupuesto: int) -> None:
+    if isinstance(presupuesto, bool) or not isinstance(presupuesto, int):
+        raise ValueError("El presupuesto B debe ser un número entero (int).")
+    if presupuesto < 0:
+        raise ValueError(f"El presupuesto B no puede ser negativo: {presupuesto}.")
+
 
 def construir_tabla_dp(etapas: List[Etapa], presupuesto: int) -> List[List[int]]:
     """
@@ -16,6 +25,7 @@ def construir_tabla_dp(etapas: List[Etapa], presupuesto: int) -> List[List[int]]
     Complejidad Temporal: O(n * B)
     Complejidad Espacial: O(n * B)
     """
+    _validar_presupuesto(presupuesto)
     n = len(etapas)
     tabla = [[0] * (presupuesto + 1) for _ in range(n + 1)]
 
@@ -45,6 +55,7 @@ def reconstruir_solucion_optima(
 
     # Reconstruye el vector binario de decisiones X y la traza de decisiones
     # retrocediendo a través de la matriz de programación dinámica desde (n, B).
+    _validar_presupuesto(presupuesto)
     n = len(etapas)
     vector_decision = [0] * n
     presupuesto_actual = presupuesto
@@ -87,17 +98,19 @@ def reconstruir_solucion_optima(
             presupuesto_actual -= costo
             presupuesto_usado += costo
 
-        pasos_reconstruccion.append({
-            "etapa_id": etapa.id,
-            "nombre_etapa": etapa.nombre,
-            "duracion_original": etapa.duracion_original,
-            "costo": costo,
-            "reduccion": reduccion,
-            "acelerada": fue_acelerada,
-            "presupuesto_disponible_previo": presupuesto_previo,
-            "presupuesto_restante": presupuesto_actual,
-            "motivo_decision": motivo,
-        })
+        pasos_reconstruccion.append(
+            PasoDecisionDP(
+                etapa_id=etapa.id,
+                nombre_etapa=etapa.nombre,
+                duracion_original=etapa.duracion_original,
+                costo=costo,
+                reduccion=reduccion,
+                acelerada=fue_acelerada,
+                presupuesto_disponible_previo=presupuesto_previo,
+                presupuesto_restante=presupuesto_actual,
+                motivo_decision=motivo,
+            ).a_diccionario()
+        )
 
     # Invertir para presentar la traza en orden secuencial de la cadena (etapa 1 a n)
     traza_decisiones = list(reversed(pasos_reconstruccion))
@@ -109,6 +122,7 @@ def calcular_aceleracion_optima_dp(
 ) -> ResultadoAceleracion:
     
     # Calcula la asignación óptima de presupuesto para acelerar etapas de una cadena en serie.
+    _validar_presupuesto(presupuesto)
     if not etapas:
         return ResultadoAceleracion(
             ahorro_optimo=0,

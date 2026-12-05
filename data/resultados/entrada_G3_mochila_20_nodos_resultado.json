@@ -1,15 +1,15 @@
 {
   "id_caso": "entrada_G3_mochila_20_nodos",
-  "timestamp_utc": "2026-12-04T15:53:28.930929+00:00",
+  "timestamp_utc": "2026-12-05T22:52:13.729161+00:00",
   "tiempos_ejecucion_segundos": {
-    "aceleracion_dp_segundos": 0.0004352,
-    "auditoria_voraz_segundos": 0.0003306,
-    "auditoria_ponderada_segundos": 0.0009404,
-    "ruta_critica_dag_segundos": 0.0002118,
-    "aceleracion_dag_segundos": 0.0034582,
-    "auditoria_importancia_segundos": 0.0013949,
-    "optimizacion_conjunta_segundos": 0.0143341,
-    "total_ejecucion_segundos": 0.0211052
+    "aceleracion_dp_segundos": 0.000162,
+    "auditoria_voraz_segundos": 0.0001382,
+    "auditoria_ponderada_segundos": 0.0002742,
+    "ruta_critica_dag_segundos": 0.0001241,
+    "aceleracion_dag_segundos": 0.0005875,
+    "auditoria_importancia_segundos": 0.000492,
+    "optimizacion_conjunta_segundos": 0.0048069,
+    "total_ejecucion_segundos": 0.0065849
   },
   "aceleracion_dp": {
     "ahorro_optimo": 55,

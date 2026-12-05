@@ -3,6 +3,7 @@ Generador de gráficas comparativas T_observado vs. T_teórico y verificación
 empírica de la cota armónica H_r (empleando matplotlib en modo headless 'Agg').
 """
 
+import math
 from pathlib import Path
 from typing import Any, Dict, List, Union
 
@@ -160,6 +161,7 @@ def generar_todas_las_graficas(
     ax1.legend()
 
     xs_r = [p["r"] for p in pts_r]
+    n_fijo_r = pts_r[0]["n_interacciones"]
     ax2.plot(
         xs_r,
         [p["voraz_estandar_mediana_ms"] for p in pts_r],
@@ -189,7 +191,9 @@ def generar_todas_las_graficas(
         linewidth=2.0,
         label=f"Modelo Importancia $\\mathcal{{O}}(n_{{aud}} r^2)$ ($R^2={aj_ri['r2']:.4f}$)",
     )
-    ax2.set_title("Peor Caso de Auditoría Voraz vs. $r$: Régimen $\\mathcal{O}(n_{aud} \\cdot r^2)$")
+    ax2.set_title(
+        f"Peor Caso Voraz vs. $r$ ($n_{{aud}}={n_fijo_r}$ fijo): $\\mathcal{{O}}(n_{{aud}} \\cdot r^2)$"
+    )
     ax2.set_xlabel("Categorías de riesgo en el universo $r = |U|$")
     ax2.set_ylabel("Tiempo de ejecución (ms)")
     ax2.legend()
@@ -338,10 +342,21 @@ def generar_todas_las_graficas(
 
     rs = [fila["r"] for fila in res_r]
     hrs = [fila["cota_Hr"] for fila in res_r]
-    ln_rs = [fila["cota_ln_r_mas_1"] for fila in res_r]
+    max_r_card = max(rs + ([e["r"] for e in ext_card] if ext_card else []))
+    rs_card_curva = sorted(
+        set(range(min(rs), max_r_card + 1, 2))
+        | set(rs)
+        | ({e["r"] for e in ext_card} if ext_card else set())
+    )
+    hrs_card = [sum(1.0 / i for i in range(1, r_v + 1)) for r_v in rs_card_curva]
+    ln_rs_card = [math.log(r_v) + 1.0 for r_v in rs_card_curva]
 
-    ax1.plot(rs, ln_rs, ":", color="#64748b", linewidth=1.8, label="Cota analítica $\\ln(r) + 1$")
-    ax1.plot(rs, hrs, "--", color="#dc2626", linewidth=2.2, label="Cota armónica exacta $H_r$")
+    ax1.plot(
+        rs_card_curva, ln_rs_card, ":", color="#64748b", linewidth=1.8, label="Cota analítica $\\ln(r) + 1$"
+    )
+    ax1.plot(
+        rs_card_curva, hrs_card, "--", color="#dc2626", linewidth=2.2, label="Cota armónica exacta $H_r$"
+    )
     ax1.plot(
         rs,
         [fila["ratio_card_max_aleatorio"] for fila in res_r],

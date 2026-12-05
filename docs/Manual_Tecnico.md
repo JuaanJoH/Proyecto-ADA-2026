@@ -1,240 +1,185 @@
-# Manual Técnico: Sistema de Optimización de Flujo y Auditoría
-## Proyecto Semestral ADAG — Grupo 3 (Ruta) | Primera Entrega
+# Manual Técnico: Sistema de Optimización de Flujo en Serie/DAG y Auditoría
+## Proyecto Semestral ADAG — Grupo 3 (Ruta) | Entrega Final
 **Integrantes:** Juan José Hernández Velásquez, Víctor Manuel Valencia Álvarez  
-**Repositorio:** `Proyecto-ADA`
+**Repositorio:** `Proyecto-ADA-2026`
 
 ---
 
 ## 1. Resumen Ejecutivo y Alcance
 
-Este sistema implementa la solución completa, formal y reproducible para la Primera Entrega del proyecto semestral de **Análisis y Diseño de Algoritmos (ADAG)**. Su objetivo es modelar, resolver y auditar flujos de trabajo secuenciales en los que se debe:
-1. **Maximizar la aceleración temporal** de una cadena de $n$ etapas dispuestas en serie bajo una restricción de presupuesto financiero $B$, empleando **Programación Dinámica (Mochila 0/1)** con tiempo de ejecución pseudo-polinomial exacto $\Theta(n \cdot B)$.
-2. **Minimizar la cardinalidad** de las interacciones necesarias para auditar la totalidad de riesgos normativos del sistema mediante un **Algoritmo Voraz Estándar (Set Cover)** con cota armónica de aproximación $H_r \le \ln(r) + 1$.
-3. **Minimizar el costo monetario global** de auditoría considerando costos heterogéneos y variaciones de auditoría (parcial vs. completa) mediante la **Variante 1 Ponderada por Costo (Chvátal 1979)**.
-4. **Verificar el Presupuesto Conjunto** entre la inversión en aceleración y el costo de auditoría frente al techo financiero global ($B_{conjunto} \le 100$).
+Este sistema implementa la solución integral, reproducible y validada experimentalmente para la **Entrega Final** del proyecto semestral de **Análisis y Diseño de Algoritmos (ADAG)**. Su alcance cubre el problema base y las tres variantes obligatorias:
+
+1. **Parte 1 — Aceleración Óptima de Cadena en Serie:** Maximiza la reducción temporal bajo presupuesto entero $B$ mediante **Programación Dinámica (Mochila 0/1)** en tiempo exacto pseudo-polinomial $\Theta(n \cdot B)$.
+2. **Parte 2 — Cobertura de Auditoría (Set Cover):** Aproxima la cobertura mínima del universo de $r$ categorías de riesgo mediante **Voraz Estándar** y **Voraz Ponderado por Costo (Chvátal, 1979)** en $\mathcal{O}(n_{\text{aud}} \cdot r^2)$ con garantía armónica $H_r \le \ln r + 1$, complementados con un solucionador **exacto Branch & Bound** para certificar $OPT$.
+3. **Variante 1 — Importancia Heterogénea de Categorías de Riesgo:** Pondera cada categoría $R_k \in U$ por su importancia $p_k > 0$ (por defecto $1.0$), eligiendo interacciones por mínimo ratio costo / importancia marginal en $\mathcal{O}(n_{\text{aud}} \cdot r^2)$ y adaptando la cota armónica a $1 + \ln(P / p_{\min})$.
+4. **Variante 2 — Optimización Conjunta Bajo Presupuesto Global:** Decide simultáneamente $(X, Y)$ —qué etapas acelerar y qué interacciones auditar— sujeto a $\sum c_i x_i + \sum w_j y_j \le B_{\text{conj}}$ y cobertura total $\bigcup_{j \in Y} S_j = U$, tanto en cadena en serie como en DAG general (modo exacto certificado y modo heurístico).
+5. **Variante 3 — Flujo General en DAG y Ruta Crítica:** Modela dependencias de precedencia como un DAG $G = (V, E)$, valida aciclicidad y calcula la ruta más larga (CPM) por ordenamiento topológico (Kahn) + programación dinámica en $\Theta(n + m)$, seguido de aceleración en DAG (delegación exacta a DP en cadenas, heurística voraz con conteo de rutas críticas en $\mathcal{O}(n^2(n+m))$ y Branch & Bound exacto).
+6. **Validación Experimental:** Generador sintético reproducible (`seed`), cronometraje con múltiples repeticiones sobre $\ge 5$ tamaños crecientes, ajuste teórico por mínimos cuadrados ($R^2$), 5 gráficas PNG y verificación empírica de $H_r$ frente al óptimo exacto.
 
 ---
 
 ## 2. Arquitectura de Software y Principios de Diseño
 
-La estructura del repositorio `Proyecto-ADA` refleja una separación limpia de responsabilidades (SoC), tipado estático estricto y cero acoplamiento entre la lógica algorítmica y los mecanismos de persistencia:
+El repositorio mantiene una separación estricta de responsabilidades (SoC), tipado estático explícito (`typing`), validación de invariantes en `__post_init__` y funciones algorítmicas puras sin efectos colaterales de consola o disco:
 
-```
-Proyecto-ADA/
-├── main.py                        # Punto de entrada CLI: orquesta, mide y exporta
-├── requirements.txt               # Dependencias de entorno
+```text
+Proyecto-ADA-2026/
+├── main.py                                    # CLI principal: ejecuta casos, cronometra y exporta JSON
+├── experimentos.py                            # CLI de validación experimental, benchmarks y gráficas
+├── requirements.txt                           # Dependencias (matplotlib para figuras; núcleo en stdlib)
 ├── data/
-│   ├── casos/                     # Casos de prueba en formato JSON (incluye entrada_G3_mochila_20_nodos.json)
-│   └── resultados/                # JSONs exportados con métricas, tiempos y trazas detalladas
+│   ├── casos/
+│   │   ├── entrada_G3_mochila_20_nodos.json   # Caso oficial de la profesora (cadena 20 etapas)
+│   │   ├── entrada_G3_dag_paralelo.json       # Caso DAG paralelo de 10 etapas con ramas simultáneas
+│   │   └── invalidos/                         # Casos negativos de control (ciclo, nodo inexistente, p <= 0)
+│   ├── casos_sinteticos/                      # Lote reproducible de 5 instancias DAG sintéticas crecientes
+│   └── resultados/                            # Salidas JSON estructuradas y resumen_experimentos.md
 ├── src/
 │   ├── models/
-│   │   ├── Etapa.py               # Dataclass de etapa (duración, costo aceleración, reducción)
-│   │   ├── Interaccion.py         # Dataclass de interacción de auditoría (costo, riesgos)
-│   │   ├── caso_prueba_entrada.py # Estructura agregada de entrada
-│   │   ├── paso_decision_dp.py    # Modelo de trazabilidad para reconstrucción DP
-│   │   ├── paso_traza_voraz.py    # Modelo de trazabilidad para Voraz estándar
-│   │   ├── paso_traza_ponderada.py# Modelo de trazabilidad para Voraz con ratios Chvátal
-│   │   ├── resultado_aceleracion.py
-│   │   ├── resultado_auditoria.py
-│   │   └── resultado_ejecucion_caso.py
+│   │   ├── etapa.py                           # Etapa (0 <= d_i <= t_i, c_i >= 0, t_i >= 0)
+│   │   ├── interaccion.py                     # Interacción de auditoría (w_j > 0, riesgos S_j)
+│   │   ├── categoria_riesgo.py                # Categoría de riesgo con importancia p_k > 0
+│   │   ├── arista_flujo.py                    # Arista dirigida origen -> destino (sin bucles)
+│   │   ├── grafo_flujo.py                     # DAG G = (V, E) con validación Kahn en __post_init__
+│   │   ├── caso_prueba_entrada.py             # Caso de prueba unificado (retrocompatible con Entrega 1)
+│   │   ├── paso_decision_dp.py                # Traza de reconstrucción DP
+│   │   ├── paso_traza_voraz.py                # Traza de Voraz estándar
+│   │   ├── paso_traza_ponderada.py            # Traza de Voraz ponderado Chvátal
+│   │   ├── resultado_aceleracion.py           # Resultado DP Mochila 0/1
+│   │   ├── resultado_auditoria.py             # Resultado auditoría voraz (cardinal y costo)
+│   │   ├── resultado_auditoria_importancia.py # Resultado Variante 1 con cotas H_r y adaptada
+│   │   ├── resultado_auditoria_exacta.py      # Resultado Set Cover exacto Branch & Bound
+│   │   ├── resultado_ruta_critica.py          # Resultado CPM (tiempos ES/EF/LS/LF, holgura, traza)
+│   │   ├── resultado_aceleracion_dag.py       # Resultado aceleración en DAG y traza de iteraciones
+│   │   ├── resultado_optimizacion_conjunta.py # Resultado Variante 2 y tabla de repartos
+│   │   └── resultado_ejecucion_caso.py        # Contenedor integral serializable a JSON
 │   ├── algorithms/
-│   │   ├── aceleracion_dp.py      # Solución exacta DP Mochila 0/1 y Backtracking
-│   │   ├── auditoria_voraz.py     # Heurística voraz cardinal estándar
-│   │   └── auditoria_ponderada.py # Heurística voraz ponderada por costo (Variante 1)
+│   │   ├── aceleracion_dp.py                  # Mochila 0/1 DP exacta Theta(n * B) + backtracking
+│   │   ├── auditoria_voraz.py                 # Set Cover voraz cardinal O(n_aud * r^2)
+│   │   ├── auditoria_ponderada.py             # Set Cover voraz por costo Chvátal O(n_aud * r^2)
+│   │   ├── auditoria_importancia.py           # Variante 1: voraz por importancia + poda redundante
+│   │   ├── auditoria_exacta.py                # Set Cover exacto Branch & Bound (costo y cardinalidad)
+│   │   ├── orden_topologico.py                # Algoritmo de Kahn Theta(n + m) y extractor de ciclos
+│   │   ├── ruta_critica_dag.py                # Variante 3a: CPM en DAG por orden topológico Theta(n + m)
+│   │   ├── aceleracion_dag.py                 # Variante 3b: DP cadena, voraz DAG y B&B exacto
+│   │   └── optimizacion_conjunta.py           # Variante 2: optimizador simultáneo exacto y heurístico
 │   └── utils/
-│       ├── io_handler.py          # Serialización/deserialización dual de entradas y salidas JSON
-│       └── timer.py               # Medición con time.perf_counter() de alta resolución
+│       ├── io_handler.py                      # Carga dual retrocompatible (serie/DAG, importancia)
+│       ├── timer.py                           # Cronometraje de alta resolución (time.perf_counter)
+│       ├── generador_sintetico.py             # Generador reproducible (seed) + instancias extremas H_r
+│       ├── analisis_experimental.py           # Benchmarks con repeticiones y ajuste por mínimos cuadrados
+│       └── graficador_experimental.py         # Exportación headless de 5 figuras PNG (matplotlib)
+├── tests/
+│   ├── test_fase1_fase2.py                    # Regresión Entrega 1, factibilidad global, I/O DAG, CPM, B&B
+│   ├── test_fase3.py                          # Importancia, exacto vs 2^n_aud, conjunto vs 2^n x 2^n_aud
+│   └── test_fase4.py                          # Reproducibilidad, extremas H_r, regresión y pipeline rápido
 └── docs/
-    ├── Informe_Tecnico.pdf        # Documento PDF compilado final (17 páginas)
-    └── Manual_Tecnico.md          # Este manual técnico
+    ├── Manual_Tecnico.md                      # Este documento
+    ├── Informe_Tecnico.tex                    # Fuente LaTeX reproducible del Informe Técnico Final
+    ├── Informe_Tecnico.pdf                    # Informe técnico formal compilado (Entrega Final)
+    ├── Insumos_Informe_Final.md               # Síntesis de formulaciones, demostraciones y tablas
+    ├── Pendientes_Entrega_Final.md            # Registro de cierre de brechas de auditoría
+    └── figuras/                               # Figuras fig1..fig5 en PNG (200 DPI)
 ```
-
-### 2.1. Separación Estricta de Responsabilidades (SoC)
-* **Capa de Entrada/Salida (`src/utils/io_handler.py`):** Encargada exclusiva de deserializar archivos JSON, validar formatos duales (soporta tanto el formato nativo simplificado como el esquema enriquecido oficial de la profesora con `variaciones_auditoria`), y serializar los resultados con indentación y tipado seguro.
-* **Capa de Dominio (`src/models/`):** Modelos de datos desacoplados definidos con `@dataclass`, asegurando validación e invariantes en cada entidad.
-* **Capa Algorítmica Pura (`src/algorithms/`):** Funciones sin efectos colaterales de terminal o disco (`pure functions`), que operan sobre listas o conjuntos y retornan objetos de resultado enriquecidos con su traza.
-* **Capa de Orquestación (`main.py`):** CLI construida con `argparse` que administra parámetros de entrada, cronometra mediante context managers y genera resúmenes en consola.
-
-### 2.2. Clean Code y Tipado Estático
-* **Tipado Explícito:** Cobertura de anotaciones con `typing` (`List`, `Dict`, `Set`, `Union`, `Optional`, `Any`).
-* **Cero Hardcoding:** Toda la ejecución depende de las especificaciones del archivo JSON provisto.
-* **Nombres Autodocumentados:** Métodos expresivos como `construir_tabla_dp`, `reconstruir_solucion_optima`, `seleccionar_cobertura_voraz`, `seleccionar_cobertura_ponderada`.
 
 ---
 
 ## 3. Especificación Técnica de los Algoritmos
 
-### 3.1. Aceleración Óptima de la Cadena (`aceleracion_dp.py`)
-* **Problema Equivalente:** Mochila 0/1 entera clásica.
-* **Entradas:** Lista de $n$ etapas $(t_i, c_i, d_i)$ y presupuesto entero $B \ge 0$.
-* **Ecuación de Recurrencia (Bellman):**
-  $$\text{DP}[i][b] = \begin{cases} 
-  0 & \text{si } i=0 \lor b=0 \\
-  \text{DP}[i-1][b] & \text{si } c_i > b \\
-  \max\big(\text{DP}[i-1][b], \; \text{DP}[i-1][b - c_i] + d_i\big) & \text{si } c_i \le b
-  \end{cases}$$
-* **Fase 1 (Llenado):** Construye una matriz de dimensiones $(n+1) \times (B+1)$ evaluando todas las combinaciones posibles en $\Theta(n \cdot B)$ operaciones elementales.
-* **Fase 2 (Backtracking):** Desciende desde $(n, B)$ hasta la fila $0$ determinando si cada etapa $i$ fue elegida ($x_i = 1$) o descartada ($x_i = 0$), documentando el motivo exacto de la decisión.
-* **Complejidad:**
-  * **Temporal:** $\Theta(n \cdot B)$ operaciones.
-  * **Espacial:** $\Theta(n \cdot B)$ celdas enteras para permitir el backtracking determinista.
+### 3.1. Aceleración Óptima de Cadena en Serie (`aceleracion_dp.py`)
+* **Recurrencia:** $\text{DP}[i][b] = \max(\text{DP}[i-1][b],\; \text{DP}[i-1][b-c_i] + d_i)$ si $c_i \le b$, y $\text{DP}[i-1][b]$ en otro caso.
+* **Invariantes admitidas:** $t_i \ge 0$, $c_i \ge 0$, $0 \le d_i \le t_i$ (enteros).
+* **Complejidad:** Temporal $\Theta(n \cdot B)$ (pseudo-polinomial; exponencial $\Theta(n \cdot 2^k)$ en el número de bits $k = \lfloor \log_2 B \rfloor + 1$ de $B$) y espacial $\Theta(n \cdot B)$.
 
-### 3.2. Cobertura Mínima de Auditoría - Voraz Estándar (`auditoria_voraz.py`)
-* **Problema Equivalente:** Cobertura de Conjuntos (Set Cover cardinal).
-* **Objetivo:** Minimizar la cantidad total de interacciones seleccionadas ($\min |Y|$) sujetas a $\bigcup_{S_j \in Y} S_j = U$.
-* **Criterio de Selección:** En cada iteración $k$, elige la interacción $S^*$ que cubra el mayor número de riesgos que aún permanecen descubiertos:
-  $$S^* = \arg\max_{S_j} |S_j \cap U_{restante}|$$
-* **Desempate:** Mayor cantidad de riesgos nuevos; ante empate, menor ID lexicográfico.
-* **Complejidad Temporal:** $\mathcal{O}(n \cdot r^2)$ en el peor caso ($r = |U|$).
+### 3.2. Cobertura de Auditoría: Voraz Estándar, Chvátal, Importancia y Exacto
+* **Voraz Estándar (`auditoria_voraz.py`) y Chvátal (`auditoria_ponderada.py`):** Verifican primero la condición global de factibilidad $\bigcup_{j=1}^{n_{\text{aud}}} S_j = U$ en $\mathcal{O}(n_{\text{aud}} \cdot r)$ antes de iterar, y luego ejecutan a lo sumo $r$ iteraciones sobre $n_{\text{aud}}$ candidatas en $\mathcal{O}(n_{\text{aud}} \cdot r^2)$ con garantía armónica $H_r = \sum_{k=1}^r \frac{1}{k} \le \ln r + 1$ respecto al óptimo exacto (sin afirmar optimalidad del voraz).
+* **Variante 1 — Por Importancia (`auditoria_importancia.py`):** Con importancias $p_k > 0$ por riesgo, elige en cada paso $j^* = \arg\min_{\Delta P_t(S_j) > 0} \frac{w_j}{\sum_{R_k \in S_j \cap U_t} p_k}$ en $\mathcal{O}(n_{\text{aud}} \cdot r^2)$. Cuando $p_k$ es uniforme coincide con Chvátal. Su cota de aproximación adaptada es:
+  $$\text{Costo}(\text{Voraz}_{\text{imp}}) \le \left(1 + \ln\frac{P}{p_{\min}}\right) OPT, \quad P = \sum_{k=1}^r p_k$$
+  (y además $\le H_P \cdot OPT$ cuando las importancias son enteras positivas). Incluye poda opcional de interacciones redundantes en $\mathcal{O}(k \cdot r)$.
+* **Set Cover Exacto (`auditoria_exacta.py`):** Branch & Bound por máscaras de bits con eliminación por dominancia, ramificación sobre el riesgo más restringido y cota inferior admisible por empaquetamiento de riesgos disjuntos. Soporta objetivos `"costo"` y `"cardinalidad"` y un `tope_costo` opcional; solo marca `es_optimo_certificado = True` si finaliza sin agotar `limite_nodos`.
 
-### 3.3. Cobertura Ponderada por Costo - Variante 1 (`auditoria_ponderada.py`)
-* **Problema Equivalente:** Weighted Set Cover (Chvátal 1979).
-* **Objetivo:** Minimizar el costo económico total de la auditoría ($\min \sum_{j} w_j y_j$).
-* **Criterio de Selección:** En cada iteración $k$, selecciona la interacción que minimice el ratio de costo por cada nuevo riesgo mitigado:
-  $$S^* = \arg\min_{\substack{S_j \\ |S_j \cap U_{restante}| > 0}} \frac{w_j}{|S_j \cap U_{restante}|}$$
-* **Garantía Teórica de Aproximación:** Cota armónica $H_r \cdot OPT$, donde $H_r = \sum_{k=1}^r \frac{1}{k} \le \ln(r) + 1$.
-* **Complejidad Temporal:** $\mathcal{O}(n \cdot r^2)$.
+### 3.3. Variante 3 — Ruta Crítica en DAG y Aceleración bajo Presupuesto
+* **Ordenamiento Topológico y CPM (`orden_topologico.py`, `ruta_critica_dag.py`):**
+  * Kahn con cola FIFO en $\Theta(n + m)$ detecta cualquier ciclo dirigido (rechazándolo en `GrafoFlujo.__post_init__`).
+  * Pasada hacia adelante en orden topológico: $ES(v) = \max_{(u,v)\in E} EF(u)$, $EF(v) = ES(v) + \tau_v$, $M = \max_v EF(v)$.
+  * Pasada hacia atrás en orden inverso: $LF(v) = \min_{(v,w)\in E} LS(w)$ ($M$ en sumideros), $LS(v) = LF(v) - \tau_v$, holgura $H(v) = LS(v) - ES(v)$.
+  * **Complejidad exacta:** $T(n, m) = \Theta(n + m)$ (verificado con contadores internos de vértices y aristas).
+* **Aceleración en DAG (`aceleracion_dag.py`):**
+  * **Cadena en serie (`es_cadena_en_serie`):** Delega directamente en `aceleracion_dp.py` ($\Theta(n \cdot B)$ exacto).
+  * **Voraz de ruta crítica (`acelerar_dag_voraz`):** En cada paso evalúa la ganancia inmediata $g_v = M(X) - M(X \cup \{v\})$ de las etapas críticas; si existen múltiples rutas críticas paralelas ($g_v = 0\;\forall v$), cuenta en $\Theta(n + m)$ el número $N(v) = \text{rutas\_hasta}(v)\cdot\text{rutas\_desde}(v)$ de rutas críticas que pasan por $v$ y prioriza $N(v) / c_v$. Finaliza con una poda reversa que revierte aceleraciones innecesarias. Complejidad fuertemente polinomial: $\mathcal{O}(k \cdot n(n+m)) \subseteq \mathcal{O}(n^2(n+m))$.
+  * **Branch & Bound exacto (`acelerar_dag_exacto`):** Aplica reducción exacta de dominio (descartando etapas cuya ruta máxima sin acelerar satisface $M_{\text{normal}} - H_{\text{normal}}(v) \le M_{\text{todo}}$) y doble cota inferior admisible (paralela + mochila fraccionaria en aritmética entera exacta sobre el camino crítico actual). Peor caso $\mathcal{O}(2^{n'}(n+m))$.
+
+### 3.4. Variante 2 — Optimización Conjunta (`optimizacion_conjunta.py`)
+* **Propiedad de Monotonía:** Como la duración crítica mínima $M^*(b)$ es monótona no creciente en el presupuesto disponible para acelerar $b = \lfloor B_{\text{conj}} - C_{\text{aud}}(Y) \rfloor$, bajo cobertura obligatoria ($\bigcup_{j\in Y} S_j = U$) la cobertura de menor costo monetario $Y^*$ maximiza el remanente $b^*$ y produce el óptimo global conjunto $(X^*, Y^*)$.
+* **Modo Exacto (`metodo="exacto"`):** Halla $Y^*$ con `seleccionar_cobertura_exacta(..., tope_costo=B_conj)` y resuelve $X^*$ con $b^* = \lfloor B_{\text{conj}} - C_{\text{aud}}^* \rfloor$ (DP en cadena o B&B en DAG). Certifica optimalidad global o infactibilidad presupuestal.
+* **Modo Heurístico (`metodo="heuristico"`):** Evalúa las coberturas de los tres algoritmos voraces con poda de redundancia y construye una sola tabla DP hasta el mayor remanente (o ejecuta `acelerar_dag_voraz` en DAG). Complejidad $\mathcal{O}(n_{\text{aud}} r^2 + n \cdot B_{\text{conj}})$ en cadena y $\mathcal{O}(n_{\text{aud}} r^2 + n^2(n+m))$ en DAG.
+* Soporta `--tope-aceleracion` opcional para acotar adicionalmente $\sum c_i x_i \le B$.
 
 ---
 
 ## 4. Esquemas JSON de Entrada y Salida
 
-### 4.1. Formato Oficial de la Profesora (`data/casos/*.json`)
-El deserializador en `io_handler.py` interpreta automáticamente el formato extendido:
-```json
-{
-  "parametros": {
-    "numero_etapas": 20,
-    "presupuesto_aceleracion_B": 72,
-    "presupuesto_conjunto_aceleracion_y_auditoria": 100,
-    "numero_categorias_riesgo": 12
-  },
-  "flujo": [
-    { "origen": "E01", "destino": "E02" }
-  ],
-  "categorias_riesgo": [
-    { "id": "R01", "categoria": "sesgo", "importancia": 4 }
-  ],
-  "etapas": [
-    {
-      "id": "E01",
-      "duracion_normal": 18,
-      "costo_aceleracion": 7,
-      "reduccion_tiempo_si_acelera": 5,
-      "variaciones_auditoria": [
-        {
-          "id": "parcial",
-          "costo": 3,
-          "riesgos_cubiertos": ["R01", "R02"]
-        },
-        {
-          "id": "completa",
-          "costo": 6,
-          "riesgos_cubiertos": ["R01", "R02", "R03", "R10"]
-        }
-      ]
-    }
-  ]
-}
-```
+### 4.1. Entrada Retrocompatible (`io_handler.py`)
+* Si `"flujo"` se omite, `CasoPruebaEntrada` infiere automáticamente la cadena secuencial (`flujo_inferido = True`), preservando 100% de retrocompatibilidad con la Primera Entrega.
+* Si `"flujo": [...]` está presente, se construye y valida el DAG (aristas `{"origen", "destino"}`); `"flujo": []` representa etapas completamente en paralelo.
+* En `"categorias_riesgo"`, el campo `"importancia"` es opcional y toma `1.0` por defecto; se exige valor finito $> 0$.
 
-### 4.2. Formato de Salida Exportado (`data/resultados/*_resultado.json`)
-Cada ejecución genera un archivo de salida enriquecido con métricas y trazas cronológicas:
-```json
-{
-  "id_caso": "entrada_G3_mochila_20_nodos",
-  "timestamp_utc": "2026-11-05T20:30:12.123456+00:00",
-  "tiempos_ejecucion_segundos": {
-    "aceleracion_dp_segundos": 0.0002242,
-    "auditoria_voraz_segundos": 0.0001741,
-    "auditoria_ponderada_segundos": 0.0002854,
-    "total_ejecucion_segundos": 0.0006837
-  },
-  "aceleracion_dp": {
-    "ahorro_optimo": 55,
-    "duracion_original_total": 501,
-    "duracion_final_total": 446,
-    "presupuesto_total": 72,
-    "presupuesto_usado": 72,
-    "presupuesto_remanente": 0,
-    "etapas_aceleradas": [
-      { "id": "E02", "costo": 12, "reduccion": 9 },
-      { "id": "E03", "costo": 5, "reduccion": 4 },
-      { "id": "E04", "costo": 16, "reduccion": 12 },
-      { "id": "E06", "costo": 13, "reduccion": 10 },
-      { "id": "E08", "costo": 17, "reduccion": 13 },
-      { "id": "E12", "costo": 9, "reduccion": 7 }
-    ],
-    "vector_decision_binario": [0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-    "traza_decisiones": [ ... ]
-  },
-  "auditoria_voraz": {
-    "metodo": "voraz_estandar",
-    "cardinalidad_cobertura": 4,
-    "costo_total": 29.0,
-    "interacciones_seleccionadas": ["E01_completa", "E16_completa", "E06_completa", "E03_completa"],
-    "es_cobertura_completa": true,
-    "traza_paso_a_paso": [ ... ]
-  },
-  "auditoria_ponderada": {
-    "metodo": "voraz_ponderado",
-    "cardinalidad_cobertura": 4,
-    "costo_total": 26.0,
-    "interacciones_seleccionadas": ["E01_completa", "E16_completa", "E06_completa", "E03_parcial"],
-    "es_cobertura_completa": true,
-    "traza_paso_a_paso": [ ... ]
-  }
-}
-```
+### 4.2. Salida Enriquecida (`data/resultados/*_resultado.json`)
+Conserva todas las claves de la Primera Entrega (`aceleracion_dp`, `auditoria_voraz`, `auditoria_ponderada`, `tiempos_ejecucion_segundos`) y agrega:
+* `ruta_critica_dag`: `duracion_critica`, `camino_critico`, `etapas_criticas`, `orden_topologico`, `tiempos_por_etapa`, `traza_dp`, `metricas`.
+* `aceleracion_dag`: `metodo`, `duracion_critica_original`, `duracion_critica_final`, `etapas_aceleradas`, `es_optimo_certificado`, `traza_iteraciones`.
+* `auditoria_importancia`: `costo_total`, `importancia_cubierta`, `cota_armonica_clasica_Hr`, `cota_armonica_importancia_continua`, `cota_armonica_importancia_discreta`, `traza_paso_a_paso`.
+* `optimizacion_conjunta`: `es_factible`, `es_optimo_certificado`, `costo_auditoria`, `costo_aceleracion`, `duracion_final`, `etapas_aceleradas`, `interacciones_auditadas`, `comparativa_repartos`.
 
 ---
 
-## 5. Instrucciones de Uso y Comandos CLI
+## 5. Instrucciones de Uso (CLI)
 
-Para ejecutar la solución, abre una terminal en la raíz de `Proyecto-ADA`:
-
-
-### 5.1. Ejecutar Caso Oficial
 ```powershell
+# Procesar un caso específico o el directorio completo data/casos/
 python main.py --input data/casos/entrada_G3_mochila_20_nodos.json
-```
+python main.py --input data/casos --metodo-dag todos --metodo-conjunto auto
 
-### 5.2. Ejecutar con Traza Detallada en Pantalla (`--verbose`)
-Muestra el motivo exacto de decisión de cada etapa evaluada en DP y el cálculo de ratios paso a paso en Set Cover:
-```powershell
-python main.py --input data/casos/entrada_G3_mochila_20_nodos.json --verbose
-```
+# Imponer tope individual de aceleración en optimización conjunta
+python main.py --input data/casos/entrada_G3_mochila_20_nodos.json --tope-aceleracion 72
 
-### 5.3. Procesar un Directorio Completo por Lotes
-```powershell
-python main.py --input data/casos --output-dir data/resultados
-```
+# Ejecutar batería experimental completa (genera JSON, tabla MD y 5 PNGs en docs/figuras/)
+python experimentos.py
+python experimentos.py --rapido
 
-### 5.4. Ver Ayuda de Argumentos
-```powershell
-python main.py --help
+# Ejecutar las 17 pruebas automatizadas (Fases 1 a 4)
+python -m unittest discover -s tests -v
 ```
 
 ---
 
-## 6. Resultados y Verificación del Caso Oficial
+## 6. Resultados Verificados
 
-Al ejecutar el pipeline sobre `entrada_G3_mochila_20_nodos.json`, se obtienen los siguientes resultados certificados:
+### 6.1. Casos Oficial y Paralelo
 
-| Algoritmo | Métrica Principal | Costo Incurrido | Tiempo |
-| :--- | :--- | :---: | :---: |
-| **Aceleración DP** | Ahorro: **55 u** (Duración: 501 $\to$ 446) | **72 / 72** | ~0.22 ms |
-| **Auditoría Estándar** | 4 interacciones (12/12 riesgos cubiertos) | **$29.00** | ~0.17 ms |
-| **Auditoría Ponderada** | 4 interacciones (12/12 riesgos cubiertos) | **$26.00** (-$3) | ~0.29 ms |
+| Caso | Ruta Crítica Inicial | Aceleración Individual | Auditoría (Estándar / Chvátal / Importancia / Exacta) | Optimización Conjunta Exacta |
+| :--- | :---: | :---: | :---: | :---: |
+| `entrada_G3_mochila_20_nodos` ($n=20, B=72, B_{\text{conj}}=100$) | $501$ u | $446$ u (DP, costo $72$) | $29.0$ / $26.0$ / $28.0$ / **$24.0$** | **$443$ u** ($24 + 76 = 100$) |
+| `entrada_G3_dag_paralelo` ($n=10, m=13, B=19, B_{\text{conj}}=35$) | $76$ u (serie: $170$) | $66$ u (B&B, costo $19$; voraz: $67$) | $14.0$ / $16.0$ / $15.0$ / **$14.0$** | **$66$ u** ($14 + 19 = 33 \le 35$) |
 
-### Impacto en el Presupuesto Conjunto ($B_{conjunto} \le 100$):
-* **Con Auditoría Estándar:** $72 + 29 = \mathbf{101.00}$ $\implies$ **EXCEDE** (Infactible).
-* **Con Auditoría Ponderada:** $72 + 26 = \mathbf{98.00}$ $\implies$ **CUMPLE** (Margen libre: 2.00).
+### 6.2. Resumen de Validación Experimental (`seed = 2026`, 5 repeticiones)
+
+| Experimento | Modelo Teórico | $R^2$ | Figura |
+| :--- | :--- | :---: | :--- |
+| DP Mochila 0/1 vs. $n$ ($B=400$) | $\Theta(n \cdot B)$ | **0.9999** | `docs/figuras/fig1_dp_mochila_complejidad.png` |
+| DP Mochila 0/1 vs. $B = 2^k$ ($k=7\dots 13$) | $\Theta(n \cdot 2^k)$ | **0.9966** | `docs/figuras/fig1_dp_mochila_complejidad.png` |
+| Auditoría Voraz Estándar (peor caso vs. $r$, $n_{\text{aud}}=500$) | $\mathcal{O}(n_{\text{aud}} \cdot r^2)$ | **0.9943** | `docs/figuras/fig2_auditoria_voraz_complejidad.png` |
+| Auditoría por Importancia (peor caso vs. $r$, $n_{\text{aud}}=500$) | $\mathcal{O}(n_{\text{aud}} \cdot r^2)$ | **0.9777** | `docs/figuras/fig2_auditoria_voraz_complejidad.png` |
+| Ruta Crítica CPM en DAG | $\Theta(n + m)$ | **0.9236** | `docs/figuras/fig3_cpm_dag_complejidad.png` |
+| Aceleración Voraz en DAG | $\mathcal{O}(k \cdot n(n+m))$ | **0.9783** | `docs/figuras/fig4_aceleracion_dag_y_conjunta.png` |
+| Optimización Conjunta Heurística | $\mathcal{O}(n_{\text{aud}} r^2 + n B_{\text{conj}})$ | **0.9536** | `docs/figuras/fig4_aceleracion_dag_y_conjunta.png` |
+
+* **Verificación de cotas $H_r$ frente a $OPT$:** 159 instancias contrastadas con `auditoria_exacta.py` $\implies$ **0 violaciones** (cardinal, Chvátal e importancia); en instancias extremas canónicas de Chvátal la razón empírica roza la cota ($3.2513$ vs. $H_{14} = 3.2516$, ver `docs/figuras/fig5_verificacion_empirica_cota_Hr.png`).
 
 ---
 
-## 7. Limitaciones del Sistema y Escalabilidad
+## 7. Supuestos de Modelado y Limitaciones Declaradas
 
-1. **Naturaleza Pseudo-Polinomial de DP:** La tabla de memoria utiliza $(n+1) \times (B+1)$ celdas. Para valores de $B$ moderados (como $B=72$), toma fracciones de milisegundo. Si el presupuesto se expresara en centavos o magnitudes astronómicas ($B \ge 10^7$), la memoria física se saturaría; en tales casos se requerirían esquemas de aproximación FPTAS o discretización de escala.
-2. **Heurística Voraz:** Aunque Set Cover es NP-difícil y el algoritmo voraz no siempre alcanza el óptimo mínimo global, la cota armónica $H_r \le \ln(r) + 1$ garantiza formalmente la mejor cota teóricamente posible en tiempo polinomial (Feige, 1998).
-3. **Flujos en Serie:** El modelo actual optimiza cadenas secuenciales lineales donde todas las etapas forman parte del camino crítico. En flujos con ramificaciones paralelas o grafos DAG generales, se requerirá extender el modelo con ordenamiento topológico y cálculo de rutas críticas dinámicas.
+1. **Optimalidad certificada vs. soluciones heurísticas:** Solo se reporta `es_optimo_certificado = True` cuando el algoritmo exacto (DP en cadena o Branch & Bound sin agotar `limite_nodos`) concluye completamente. Los resultados voraces se etiquetan explícitamente como aproximaciones heurísticas.
+2. **Escalabilidad de los solucionadores exactos en DAG y Set Cover:** Al tratarse de problemas NP-difíciles (y fuertemente NP-difícil en DAG general según De, Dunne, Ghosh & Wells, 1997), los módulos Branch & Bound están orientados a instancias pequeñas/medianas ($n' \le 25$, $r \le 18$) y certificación experimental; para escalas mayores el modo `"auto"` conmuta a las estrategias polinomiales.
+3. **Naturaleza pseudo-polinomial de la DP:** Verificada empíricamente en `fig1` ($R^2 = 0.9966$ frente a $2^k$); si $B$ crece exponencialmente en bits ($B \ge 10^7$), la tabla $(n+1)\times(B+1)$ excede memoria física y deben aplicarse técnicas de escalamiento o FPTAS.
