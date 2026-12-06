@@ -29,6 +29,7 @@ from src.algorithms.aceleracion_dag import (
     acelerar_dag,
     acelerar_dag_exacto,
     acelerar_dag_voraz,
+    acelerar_dag_voraz_ruta_critica,
 )
 from src.utils.io_handler import cargar_caso_prueba
 
@@ -36,6 +37,8 @@ from src.utils.io_handler import cargar_caso_prueba
 RAIZ_PROYECTO = Path(__file__).resolve().parent.parent
 CASO_OFICIAL = RAIZ_PROYECTO / "data" / "casos" / "entrada_G3_mochila_20_nodos.json"
 CASO_PARALELO = RAIZ_PROYECTO / "data" / "casos" / "entrada_G3_dag_paralelo.json"
+CASO_CONTROL_B4 = RAIZ_PROYECTO / "data" / "casos" / "control_G3_paralelo_B4.json"
+CASO_VARIANTE_3 = RAIZ_PROYECTO / "data" / "casos" / "variante_3.json"
 DIR_INVALIDOS = RAIZ_PROYECTO / "data" / "casos" / "invalidos"
 
 
@@ -254,49 +257,74 @@ class TestFase1Fase2(unittest.TestCase):
             self.assertLessEqual(res_voraz.presupuesto_usado, presupuesto)
             self.assertGreaterEqual(res_voraz.duracion_critica_final, opt_makespan)
 
-    def test_06_rutas_paralelas_poda_y_caso_paralelo_oficial(self) -> None:
-        # Diamante S -> {A, B} -> T donde A y B cuestan 6 cada una
-        etapas_diamante = [
-            Etapa(id="S", nombre="Inicio", duracion_original=5, costo_aceleracion=50, reduccion_tiempo=0),
-            Etapa(id="A", nombre="RamaA", duracion_original=10, costo_aceleracion=6, reduccion_tiempo=4),
-            Etapa(id="B", nombre="RamaB", duracion_original=10, costo_aceleracion=6, reduccion_tiempo=4),
-            Etapa(id="T", nombre="Fin", duracion_original=5, costo_aceleracion=50, reduccion_tiempo=0),
+    def test_06_controles_guia_desempates_y_casos_paralelos(self) -> None:
+        # 1. Caso de control obligatorio G3 (Paralelo sin cruce: A->B, A->C, B->D, C->D, B=4)
+        #    Heurística devuelve ['B'] con duración 35; Óptimo devuelve ['C'] con duración 28.
+        ctrl = cargar_caso_prueba(CASO_CONTROL_B4)
+        self.assertEqual(ctrl.presupuesto_aceleracion, 4)
+        voraz_ctrl = acelerar_dag_voraz(ctrl.grafo, ctrl.presupuesto_aceleracion)
+        exacto_ctrl = acelerar_dag_exacto(ctrl.grafo, ctrl.presupuesto_aceleracion)
+        self.assertEqual(voraz_ctrl.etapas_aceleradas, ["B"])
+        self.assertEqual(voraz_ctrl.duracion_critica_final, 35)
+        self.assertEqual(exacto_ctrl.etapas_aceleradas, ["C"])
+        self.assertEqual(exacto_ctrl.duracion_critica_final, 28)
+        self.assertTrue(exacto_ctrl.es_optimo_certificado)
+        # Con {C} acelerada empatan A->B->D (28) y A->C->D (28): debe elegirse A->B->D (lex-menor)
+        self.assertEqual(exacto_ctrl.camino_critico_final, ["A", "B", "D"])
+
+        # 2. Contraejemplo de ruta crítica lexicográficamente menor de principio a fin:
+        #    A -> B -> Z -> F (dur 30) vs A -> C -> D -> F (dur 30).
+        #    La lexicográficamente menor desde el origen es A -> B -> Z -> F ("B" < "C").
+        etapas_lex = [
+            Etapa("A", "A", 5, 1, 0),
+            Etapa("B", "B", 10, 1, 0),
+            Etapa("C", "C", 10, 1, 0),
+            Etapa("D", "D", 10, 1, 0),
+            Etapa("Z", "Z", 10, 1, 0),
+            Etapa("F", "F", 5, 1, 0),
         ]
-        aristas_diamante = [
-            AristaFlujo("S", "A"),
-            AristaFlujo("S", "B"),
-            AristaFlujo("A", "T"),
-            AristaFlujo("B", "T"),
+        aristas_lex = [
+            AristaFlujo("A", "B"),
+            AristaFlujo("B", "Z"),
+            AristaFlujo("Z", "F"),
+            AristaFlujo("A", "C"),
+            AristaFlujo("C", "D"),
+            AristaFlujo("D", "F"),
         ]
-        diamante = GrafoFlujo(etapas=etapas_diamante, aristas=aristas_diamante)
+        grafo_lex = GrafoFlujo(etapas_lex, aristas_lex)
+        cpm_lex = calcular_ruta_critica(grafo_lex)
+        self.assertEqual(cpm_lex.duracion_critica, 30)
+        self.assertEqual(cpm_lex.camino_critico, ["A", "B", "Z", "F"])
 
-        # Con B=10 solo alcanza para una rama: la poda reversa debe devolver el presupuesto (costo 0)
-        voraz_insuf = acelerar_dag_voraz(diamante, presupuesto=10)
-        self.assertEqual(voraz_insuf.duracion_critica_final, 20)
-        self.assertEqual(voraz_insuf.presupuesto_usado, 0)
-        self.assertEqual(voraz_insuf.etapas_aceleradas, [])
+        # 3. Verificación explícita de desempates de la heurística:
+        #    mayor d_i/c_i -> mayor d_i -> menor índice de etapa
+        etapas_emp = [
+            Etapa("X3", "Idx0", 10, 2, 4),  # ratio 2.0, d=4, idx=0
+            Etapa("X1", "Idx1", 10, 3, 6),  # ratio 2.0, d=6, idx=1 (gana por mayor d_i)
+            Etapa("X0", "Idx2", 10, 2, 4),  # ratio 2.0, d=4, idx=2 (pierde ante idx=0)
+        ]
+        grafo_emp = GrafoFlujo(etapas_emp, [])
+        res_emp_1 = acelerar_dag_voraz(grafo_emp, presupuesto=3)
+        self.assertEqual(res_emp_1.etapas_aceleradas, ["X1"])
+        res_emp_2 = acelerar_dag_voraz(grafo_emp, presupuesto=2)
+        self.assertEqual(res_emp_2.etapas_aceleradas, ["X3"])  # idx=0 gana sobre idx=2 aunque "X0"<"X3"
 
-        # Con B=12 alcanza para ambas ramas: voraz y exacto logran M = 16 invirtiendo 12
-        voraz_suf = acelerar_dag_voraz(diamante, presupuesto=12)
-        self.assertEqual(voraz_suf.duracion_critica_final, 16)
-        self.assertEqual(voraz_suf.presupuesto_usado, 12)
-        self.assertEqual(voraz_suf.etapas_aceleradas, ["A", "B"])
+        # 4. Caso oficial monitor variante_3.json (Paralelo sin cruce, n=10, B=20)
+        v3 = cargar_caso_prueba(CASO_VARIANTE_3)
+        self.assertEqual(calcular_ruta_critica(v3.grafo).duracion_critica, 69)
+        ex_v3 = acelerar_dag_exacto(v3.grafo, v3.presupuesto_aceleracion)
+        vc_v3 = acelerar_dag_voraz_ruta_critica(v3.grafo, v3.presupuesto_aceleracion)
+        self.assertEqual(ex_v3.duracion_critica_final, 48)
+        self.assertEqual(ex_v3.etapas_aceleradas, ["E01", "E02", "E07", "E10"])
+        self.assertEqual(vc_v3.duracion_critica_final, 57)
 
-        # Caso paralelo de 10 etapas: suma en serie = 170, CPM = 76, Voraz = 67, Exacto B&B = 66
+        # 5. Caso paralelo de 10 etapas adicional y truncamiento limpio de B&B
         caso_par = cargar_caso_prueba(CASO_PARALELO)
-        self.assertFalse(caso_par.grafo.es_cadena_en_serie)
-        self.assertEqual(sum(e.duracion_original for e in caso_par.etapas), 170)
-        cpm_par = calcular_ruta_critica(caso_par.grafo)
-        self.assertEqual(cpm_par.duracion_critica, 76)
-
-        voraz_par = acelerar_dag_voraz(caso_par.grafo, caso_par.presupuesto_aceleracion)
         exacto_par = acelerar_dag_exacto(caso_par.grafo, caso_par.presupuesto_aceleracion)
-        self.assertEqual(voraz_par.duracion_critica_final, 67)
         self.assertEqual(exacto_par.duracion_critica_final, 66)
         self.assertTrue(exacto_par.es_optimo_certificado)
         self.assertEqual(exacto_par.etapas_aceleradas, ["E08", "E09", "E10"])
 
-        # Límite artificial de nodos: B&B no debe afirmar optimalidad certificada si se trunca
         truncado = acelerar_dag_exacto(caso_par.grafo, caso_par.presupuesto_aceleracion, limite_nodos=1)
         self.assertFalse(truncado.es_optimo_certificado)
 

@@ -13,6 +13,9 @@ class ResultadoAuditoria:
     es_cobertura_completa: bool
     riesgos_huerfanos_no_cubiertos: List[str]
     traza_paso_a_paso: List[Dict[str, Any]]
+    tamano_max_conjunto_d: int = 0
+    cota_armonica_Hd: float = 0.0
+    cota_armonica_Hr: float = 0.0
 
     def a_diccionario(self) -> Dict[str, Any]:
         return asdict(self)

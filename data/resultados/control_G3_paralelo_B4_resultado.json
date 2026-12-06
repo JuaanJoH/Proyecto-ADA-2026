@@ -1,0 +1,1120 @@
+{
+  "id_caso": "control_G3_paralelo_B4",
+  "timestamp_utc": "2026-12-06T19:44:52.031403+00:00",
+  "tiempos_ejecucion_segundos": {
+    "aceleracion_dp_segundos": 3.36e-05,
+    "auditoria_voraz_segundos": 4.26e-05,
+    "auditoria_ponderada_segundos": 3.02e-05,
+    "ruta_critica_dag_segundos": 4.65e-05,
+    "aceleracion_dag_segundos": 0.0004745,
+    "auditoria_importancia_segundos": 5.07e-05,
+    "auditoria_exacta_segundos": 4.51e-05,
+    "optimizacion_conjunta_segundos": 0.0,
+    "total_ejecucion_segundos": 0.0007232
+  },
+  "aceleracion_dp": {
+    "ahorro_optimo": 8,
+    "duracion_original_total": 48,
+    "duracion_final_total": 40,
+    "presupuesto_total": 4,
+    "presupuesto_usado": 4,
+    "presupuesto_remanente": 0,
+    "etapas_aceleradas": [
+      {
+        "id": "B",
+        "nombre": "Etapa_B",
+        "duracion_original": 13,
+        "costo": 4,
+        "reduccion": 8,
+        "duracion_final": 5
+      }
+    ],
+    "etapas_no_aceleradas": [
+      {
+        "id": "A",
+        "nombre": "Etapa_A",
+        "duracion_original": 5,
+        "costo": 4,
+        "reduccion": 4,
+        "duracion_final": 5
+      },
+      {
+        "id": "C",
+        "nombre": "Etapa_C",
+        "duracion_original": 20,
+        "costo": 4,
+        "reduccion": 7,
+        "duracion_final": 20
+      },
+      {
+        "id": "D",
+        "nombre": "Etapa_D",
+        "duracion_original": 10,
+        "costo": 4,
+        "reduccion": 4,
+        "duracion_final": 10
+      }
+    ],
+    "vector_decision_binario": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "dimensiones_tabla_dp": {
+      "filas": 5,
+      "columnas": 5
+    },
+    "traza_decisiones": [
+      {
+        "etapa_id": "A",
+        "nombre_etapa": "Etapa_A",
+        "duracion_original": 5,
+        "costo": 4,
+        "reduccion": 4,
+        "acelerada": false,
+        "presupuesto_disponible_previo": 0,
+        "presupuesto_restante": 0,
+        "motivo_decision": "Presupuesto insuficiente (0 disponible < 4 costo requerido)."
+      },
+      {
+        "etapa_id": "B",
+        "nombre_etapa": "Etapa_B",
+        "duracion_original": 13,
+        "costo": 4,
+        "reduccion": 8,
+        "acelerada": true,
+        "presupuesto_disponible_previo": 4,
+        "presupuesto_restante": 0,
+        "motivo_decision": "Acelerar aporta una reducción total de 8 frente a 4 sin acelerar."
+      },
+      {
+        "etapa_id": "C",
+        "nombre_etapa": "Etapa_C",
+        "duracion_original": 20,
+        "costo": 4,
+        "reduccion": 7,
+        "acelerada": false,
+        "presupuesto_disponible_previo": 4,
+        "presupuesto_restante": 4,
+        "motivo_decision": "No acelerar es preferible u óptimo igual: valor sin acelerar (8) >= valor acelerando (7)."
+      },
+      {
+        "etapa_id": "D",
+        "nombre_etapa": "Etapa_D",
+        "duracion_original": 10,
+        "costo": 4,
+        "reduccion": 4,
+        "acelerada": false,
+        "presupuesto_disponible_previo": 4,
+        "presupuesto_restante": 4,
+        "motivo_decision": "No acelerar es preferible u óptimo igual: valor sin acelerar (8) >= valor acelerando (4)."
+      }
+    ]
+  },
+  "auditoria_voraz": {
+    "metodo": "voraz_estandar",
+    "cardinalidad_cobertura": 1,
+    "costo_total": 1.0,
+    "interacciones_seleccionadas": [
+      "A_completa"
+    ],
+    "detalle_interacciones": [
+      {
+        "id": "A_completa",
+        "descripcion": "Auditoría completa en etapa A",
+        "riesgos_cubiertos": [
+          "R1"
+        ],
+        "costo": 1.0
+      }
+    ],
+    "universo_objetivo": [
+      "R1"
+    ],
+    "riesgos_cubiertos_totales": [
+      "R1"
+    ],
+    "es_cobertura_completa": true,
+    "riesgos_huerfanos_no_cubiertos": [],
+    "traza_paso_a_paso": [
+      {
+        "iteracion": 1,
+        "interaccion_elegida": "A_completa",
+        "descripcion": "Auditoría completa en etapa A",
+        "riesgos_nuevos_cubiertos": [
+          "R1"
+        ],
+        "total_riesgos_nuevos": 1,
+        "riesgos_restantes_por_cubrir": [],
+        "candidatos_evaluados": [
+          {
+            "id": "A_completa",
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "cantidad_nuevos": 1
+          },
+          {
+            "id": "B_completa",
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "cantidad_nuevos": 1
+          },
+          {
+            "id": "C_completa",
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "cantidad_nuevos": 1
+          },
+          {
+            "id": "D_completa",
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "cantidad_nuevos": 1
+          }
+        ]
+      }
+    ],
+    "tamano_max_conjunto_d": 1,
+    "cota_armonica_Hd": 1.0,
+    "cota_armonica_Hr": 1.0
+  },
+  "auditoria_ponderada": {
+    "metodo": "voraz_ponderado",
+    "cardinalidad_cobertura": 1,
+    "costo_total": 1.0,
+    "interacciones_seleccionadas": [
+      "A_completa"
+    ],
+    "detalle_interacciones": [
+      {
+        "id": "A_completa",
+        "descripcion": "Auditoría completa en etapa A",
+        "riesgos_cubiertos": [
+          "R1"
+        ],
+        "costo": 1.0
+      }
+    ],
+    "universo_objetivo": [
+      "R1"
+    ],
+    "riesgos_cubiertos_totales": [
+      "R1"
+    ],
+    "es_cobertura_completa": true,
+    "riesgos_huerfanos_no_cubiertos": [],
+    "traza_paso_a_paso": [
+      {
+        "iteracion": 1,
+        "interaccion_elegida": "A_completa",
+        "descripcion": "Auditoría completa en etapa A",
+        "costo_interaccion": 1.0,
+        "riesgos_nuevos_cubiertos": [
+          "R1"
+        ],
+        "total_riesgos_nuevos": 1,
+        "ratio_costo_efectividad": 1.0,
+        "riesgos_restantes_por_cubrir": [],
+        "candidatos_evaluados": [
+          {
+            "id": "A_completa",
+            "costo": 1.0,
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "cantidad_nuevos": 1,
+            "ratio_costo_efectividad": 1.0
+          },
+          {
+            "id": "B_completa",
+            "costo": 1.0,
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "cantidad_nuevos": 1,
+            "ratio_costo_efectividad": 1.0
+          },
+          {
+            "id": "C_completa",
+            "costo": 1.0,
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "cantidad_nuevos": 1,
+            "ratio_costo_efectividad": 1.0
+          },
+          {
+            "id": "D_completa",
+            "costo": 1.0,
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "cantidad_nuevos": 1,
+            "ratio_costo_efectividad": 1.0
+          }
+        ]
+      }
+    ],
+    "tamano_max_conjunto_d": 1,
+    "cota_armonica_Hd": 1.0,
+    "cota_armonica_Hr": 1.0
+  },
+  "ruta_critica_dag": {
+    "duracion_critica": 35,
+    "camino_critico": [
+      "A",
+      "C",
+      "D"
+    ],
+    "etapas_criticas": [
+      "A",
+      "C",
+      "D"
+    ],
+    "orden_topologico": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "tiempos_por_etapa": [
+      {
+        "etapa_id": "A",
+        "nombre_etapa": "Etapa_A",
+        "duracion_original": 5,
+        "duracion_efectiva": 5,
+        "acelerada": false,
+        "inicio_temprano": 0,
+        "fin_temprano": 5,
+        "inicio_tardio": 0,
+        "fin_tardio": 5,
+        "holgura": 0,
+        "es_critica": true,
+        "predecesor_critico": null
+      },
+      {
+        "etapa_id": "B",
+        "nombre_etapa": "Etapa_B",
+        "duracion_original": 13,
+        "duracion_efectiva": 13,
+        "acelerada": false,
+        "inicio_temprano": 5,
+        "fin_temprano": 18,
+        "inicio_tardio": 12,
+        "fin_tardio": 25,
+        "holgura": 7,
+        "es_critica": false,
+        "predecesor_critico": "A"
+      },
+      {
+        "etapa_id": "C",
+        "nombre_etapa": "Etapa_C",
+        "duracion_original": 20,
+        "duracion_efectiva": 20,
+        "acelerada": false,
+        "inicio_temprano": 5,
+        "fin_temprano": 25,
+        "inicio_tardio": 5,
+        "fin_tardio": 25,
+        "holgura": 0,
+        "es_critica": true,
+        "predecesor_critico": "A"
+      },
+      {
+        "etapa_id": "D",
+        "nombre_etapa": "Etapa_D",
+        "duracion_original": 10,
+        "duracion_efectiva": 10,
+        "acelerada": false,
+        "inicio_temprano": 25,
+        "fin_temprano": 35,
+        "inicio_tardio": 25,
+        "fin_tardio": 35,
+        "holgura": 0,
+        "es_critica": true,
+        "predecesor_critico": "C"
+      }
+    ],
+    "traza_dp": [
+      {
+        "paso": 1,
+        "etapa_id": "A",
+        "duracion_efectiva": 5,
+        "predecesores_evaluados": [],
+        "predecesor_elegido": null,
+        "inicio_temprano": 0,
+        "fin_temprano": 5
+      },
+      {
+        "paso": 2,
+        "etapa_id": "B",
+        "duracion_efectiva": 13,
+        "predecesores_evaluados": [
+          {
+            "id": "A",
+            "fin_temprano": 5
+          }
+        ],
+        "predecesor_elegido": "A",
+        "inicio_temprano": 5,
+        "fin_temprano": 18
+      },
+      {
+        "paso": 3,
+        "etapa_id": "C",
+        "duracion_efectiva": 20,
+        "predecesores_evaluados": [
+          {
+            "id": "A",
+            "fin_temprano": 5
+          }
+        ],
+        "predecesor_elegido": "A",
+        "inicio_temprano": 5,
+        "fin_temprano": 25
+      },
+      {
+        "paso": 4,
+        "etapa_id": "D",
+        "duracion_efectiva": 10,
+        "predecesores_evaluados": [
+          {
+            "id": "B",
+            "fin_temprano": 18
+          },
+          {
+            "id": "C",
+            "fin_temprano": 25
+          }
+        ],
+        "predecesor_elegido": "C",
+        "inicio_temprano": 25,
+        "fin_temprano": 35
+      }
+    ],
+    "metricas": {
+      "n_etapas": 4,
+      "m_aristas": 4,
+      "vertices_procesados": 4,
+      "aristas_evaluadas_adelante": 4,
+      "aristas_evaluadas_atras": 4
+    }
+  },
+  "aceleracion_dag": {
+    "metodo": "branch_and_bound",
+    "duracion_critica_original": 35,
+    "duracion_critica_final": 28,
+    "ahorro_logrado": 7,
+    "presupuesto_total": 4,
+    "presupuesto_usado": 4,
+    "presupuesto_remanente": 0,
+    "etapas_aceleradas": [
+      "C"
+    ],
+    "detalle_etapas_aceleradas": [
+      {
+        "id": "C",
+        "nombre": "Etapa_C",
+        "duracion_original": 20,
+        "costo": 4,
+        "reduccion": 7,
+        "duracion_final": 13
+      }
+    ],
+    "vector_decision_binario": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "camino_critico_inicial": [
+      "A",
+      "C",
+      "D"
+    ],
+    "camino_critico_final": [
+      "A",
+      "B",
+      "D"
+    ],
+    "tiempos_por_etapa_final": [
+      {
+        "etapa_id": "A",
+        "nombre_etapa": "Etapa_A",
+        "duracion_original": 5,
+        "duracion_efectiva": 5,
+        "acelerada": false,
+        "inicio_temprano": 0,
+        "fin_temprano": 5,
+        "inicio_tardio": 0,
+        "fin_tardio": 5,
+        "holgura": 0,
+        "es_critica": true,
+        "predecesor_critico": null
+      },
+      {
+        "etapa_id": "B",
+        "nombre_etapa": "Etapa_B",
+        "duracion_original": 13,
+        "duracion_efectiva": 13,
+        "acelerada": false,
+        "inicio_temprano": 5,
+        "fin_temprano": 18,
+        "inicio_tardio": 5,
+        "fin_tardio": 18,
+        "holgura": 0,
+        "es_critica": true,
+        "predecesor_critico": "A"
+      },
+      {
+        "etapa_id": "C",
+        "nombre_etapa": "Etapa_C",
+        "duracion_original": 20,
+        "duracion_efectiva": 13,
+        "acelerada": true,
+        "inicio_temprano": 5,
+        "fin_temprano": 18,
+        "inicio_tardio": 5,
+        "fin_tardio": 18,
+        "holgura": 0,
+        "es_critica": true,
+        "predecesor_critico": "A"
+      },
+      {
+        "etapa_id": "D",
+        "nombre_etapa": "Etapa_D",
+        "duracion_original": 10,
+        "duracion_efectiva": 10,
+        "acelerada": false,
+        "inicio_temprano": 18,
+        "fin_temprano": 28,
+        "inicio_tardio": 18,
+        "fin_tardio": 28,
+        "holgura": 0,
+        "es_critica": true,
+        "predecesor_critico": "B"
+      }
+    ],
+    "traza_iteraciones": [
+      {
+        "iteracion": 1,
+        "criterio": "branch_and_bound",
+        "duracion_critica_antes": 35,
+        "camino_critico_antes": [
+          "A",
+          "C",
+          "D"
+        ],
+        "etapas_criticas": [
+          "A",
+          "C",
+          "D"
+        ],
+        "candidatos_evaluados": [
+          {
+            "etapas_totales": 4,
+            "etapas_relevantes_tras_reduccion": 4,
+            "cota_inicial_voraz": 35,
+            "cota_inferior_global_m_todo": 20,
+            "nodos_explorados": 5
+          }
+        ],
+        "etapa_elegida": "C",
+        "duracion_critica_despues": 28,
+        "presupuesto_restante": 0,
+        "motivo": "Búsqueda Branch & Bound certificó optimalidad global explorando 5 nodo(s) sobre 4 etapa(s) relevante(s)."
+      }
+    ],
+    "es_optimo_certificado": true,
+    "nodos_explorados": 5,
+    "metricas": {
+      "n_etapas": 4,
+      "m_aristas": 4,
+      "es_cadena_en_serie": false,
+      "etapas_relevantes": 4,
+      "cota_inicial_voraz": 35,
+      "m_todo_asequible": 20,
+      "limite_nodos": 2000000
+    },
+    "comparativa_metodos": {
+      "voraz": {
+        "metodo": "voraz_razon_dc",
+        "duracion_critica_original": 35,
+        "duracion_critica_final": 35,
+        "ahorro_logrado": 0,
+        "presupuesto_total": 4,
+        "presupuesto_usado": 4,
+        "presupuesto_remanente": 0,
+        "etapas_aceleradas": [
+          "B"
+        ],
+        "detalle_etapas_aceleradas": [
+          {
+            "id": "B",
+            "nombre": "Etapa_B",
+            "duracion_original": 13,
+            "costo": 4,
+            "reduccion": 8,
+            "duracion_final": 5
+          }
+        ],
+        "vector_decision_binario": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "camino_critico_inicial": [
+          "A",
+          "C",
+          "D"
+        ],
+        "camino_critico_final": [
+          "A",
+          "C",
+          "D"
+        ],
+        "tiempos_por_etapa_final": [
+          {
+            "etapa_id": "A",
+            "nombre_etapa": "Etapa_A",
+            "duracion_original": 5,
+            "duracion_efectiva": 5,
+            "acelerada": false,
+            "inicio_temprano": 0,
+            "fin_temprano": 5,
+            "inicio_tardio": 0,
+            "fin_tardio": 5,
+            "holgura": 0,
+            "es_critica": true,
+            "predecesor_critico": null
+          },
+          {
+            "etapa_id": "B",
+            "nombre_etapa": "Etapa_B",
+            "duracion_original": 13,
+            "duracion_efectiva": 5,
+            "acelerada": true,
+            "inicio_temprano": 5,
+            "fin_temprano": 10,
+            "inicio_tardio": 20,
+            "fin_tardio": 25,
+            "holgura": 15,
+            "es_critica": false,
+            "predecesor_critico": "A"
+          },
+          {
+            "etapa_id": "C",
+            "nombre_etapa": "Etapa_C",
+            "duracion_original": 20,
+            "duracion_efectiva": 20,
+            "acelerada": false,
+            "inicio_temprano": 5,
+            "fin_temprano": 25,
+            "inicio_tardio": 5,
+            "fin_tardio": 25,
+            "holgura": 0,
+            "es_critica": true,
+            "predecesor_critico": "A"
+          },
+          {
+            "etapa_id": "D",
+            "nombre_etapa": "Etapa_D",
+            "duracion_original": 10,
+            "duracion_efectiva": 10,
+            "acelerada": false,
+            "inicio_temprano": 25,
+            "fin_temprano": 35,
+            "inicio_tardio": 25,
+            "fin_tardio": 35,
+            "holgura": 0,
+            "es_critica": true,
+            "predecesor_critico": "C"
+          }
+        ],
+        "traza_iteraciones": [
+          {
+            "iteracion": 1,
+            "criterio": "razon_d_sobre_c",
+            "duracion_critica_antes": 35,
+            "camino_critico_antes": [
+              "A",
+              "C",
+              "D"
+            ],
+            "etapas_criticas": [
+              "A",
+              "C",
+              "D"
+            ],
+            "candidatos_evaluados": [
+              {
+                "indice": 1,
+                "id": "B",
+                "costo": 4,
+                "reduccion": 8,
+                "razon_d_sobre_c": 2.0
+              },
+              {
+                "indice": 2,
+                "id": "C",
+                "costo": 4,
+                "reduccion": 7,
+                "razon_d_sobre_c": 1.75
+              },
+              {
+                "indice": 0,
+                "id": "A",
+                "costo": 4,
+                "reduccion": 4,
+                "razon_d_sobre_c": 1.0
+              },
+              {
+                "indice": 3,
+                "id": "D",
+                "costo": 4,
+                "reduccion": 4,
+                "razon_d_sobre_c": 1.0
+              }
+            ],
+            "etapa_elegida": "B",
+            "duracion_critica_despues": 35,
+            "presupuesto_restante": 0,
+            "motivo": "Elegida 'B' (índice 1) con d_i/c_i = 8/4 = 2.0000, d_i = 8, costo = 4 <= presupuesto disponible."
+          }
+        ],
+        "es_optimo_certificado": false,
+        "nodos_explorados": 4,
+        "metricas": {
+          "n_etapas": 4,
+          "m_aristas": 4,
+          "es_cadena_en_serie": false,
+          "iteraciones_voraces": 1,
+          "evaluaciones_cpm": 4
+        }
+      },
+      "voraz_ruta_critica": {
+        "metodo": "voraz_ruta_critica",
+        "duracion_critica_original": 35,
+        "duracion_critica_final": 28,
+        "ahorro_logrado": 7,
+        "presupuesto_total": 4,
+        "presupuesto_usado": 4,
+        "presupuesto_remanente": 0,
+        "etapas_aceleradas": [
+          "C"
+        ],
+        "detalle_etapas_aceleradas": [
+          {
+            "id": "C",
+            "nombre": "Etapa_C",
+            "duracion_original": 20,
+            "costo": 4,
+            "reduccion": 7,
+            "duracion_final": 13
+          }
+        ],
+        "vector_decision_binario": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "camino_critico_inicial": [
+          "A",
+          "C",
+          "D"
+        ],
+        "camino_critico_final": [
+          "A",
+          "B",
+          "D"
+        ],
+        "tiempos_por_etapa_final": [
+          {
+            "etapa_id": "A",
+            "nombre_etapa": "Etapa_A",
+            "duracion_original": 5,
+            "duracion_efectiva": 5,
+            "acelerada": false,
+            "inicio_temprano": 0,
+            "fin_temprano": 5,
+            "inicio_tardio": 0,
+            "fin_tardio": 5,
+            "holgura": 0,
+            "es_critica": true,
+            "predecesor_critico": null
+          },
+          {
+            "etapa_id": "B",
+            "nombre_etapa": "Etapa_B",
+            "duracion_original": 13,
+            "duracion_efectiva": 13,
+            "acelerada": false,
+            "inicio_temprano": 5,
+            "fin_temprano": 18,
+            "inicio_tardio": 5,
+            "fin_tardio": 18,
+            "holgura": 0,
+            "es_critica": true,
+            "predecesor_critico": "A"
+          },
+          {
+            "etapa_id": "C",
+            "nombre_etapa": "Etapa_C",
+            "duracion_original": 20,
+            "duracion_efectiva": 13,
+            "acelerada": true,
+            "inicio_temprano": 5,
+            "fin_temprano": 18,
+            "inicio_tardio": 5,
+            "fin_tardio": 18,
+            "holgura": 0,
+            "es_critica": true,
+            "predecesor_critico": "A"
+          },
+          {
+            "etapa_id": "D",
+            "nombre_etapa": "Etapa_D",
+            "duracion_original": 10,
+            "duracion_efectiva": 10,
+            "acelerada": false,
+            "inicio_temprano": 18,
+            "fin_temprano": 28,
+            "inicio_tardio": 18,
+            "fin_tardio": 28,
+            "holgura": 0,
+            "es_critica": true,
+            "predecesor_critico": "B"
+          }
+        ],
+        "traza_iteraciones": [
+          {
+            "iteracion": 1,
+            "criterio": "ruta_critica_razon_dc",
+            "duracion_critica_antes": 35,
+            "camino_critico_antes": [
+              "A",
+              "C",
+              "D"
+            ],
+            "etapas_criticas": [
+              "A",
+              "C",
+              "D"
+            ],
+            "candidatos_evaluados": [
+              {
+                "indice": 2,
+                "id": "C",
+                "costo": 4,
+                "reduccion": 7,
+                "razon_d_sobre_c": 1.75
+              },
+              {
+                "indice": 0,
+                "id": "A",
+                "costo": 4,
+                "reduccion": 4,
+                "razon_d_sobre_c": 1.0
+              },
+              {
+                "indice": 3,
+                "id": "D",
+                "costo": 4,
+                "reduccion": 4,
+                "razon_d_sobre_c": 1.0
+              }
+            ],
+            "etapa_elegida": "C",
+            "duracion_critica_despues": 28,
+            "presupuesto_restante": 0,
+            "motivo": "Ruta crítica lex-menor A -> C -> D: elegida 'C' (índice 2, d_i/c_i = 1.7500, d_i = 7)."
+          }
+        ],
+        "es_optimo_certificado": false,
+        "nodos_explorados": 5,
+        "metricas": {
+          "n_etapas": 4,
+          "m_aristas": 4,
+          "es_cadena_en_serie": false,
+          "iteraciones_voraces": 1,
+          "evaluaciones_cpm": 5
+        }
+      },
+      "exacto": {
+        "metodo": "branch_and_bound",
+        "duracion_critica_original": 35,
+        "duracion_critica_final": 28,
+        "ahorro_logrado": 7,
+        "presupuesto_total": 4,
+        "presupuesto_usado": 4,
+        "presupuesto_remanente": 0,
+        "etapas_aceleradas": [
+          "C"
+        ],
+        "detalle_etapas_aceleradas": [
+          {
+            "id": "C",
+            "nombre": "Etapa_C",
+            "duracion_original": 20,
+            "costo": 4,
+            "reduccion": 7,
+            "duracion_final": 13
+          }
+        ],
+        "vector_decision_binario": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "camino_critico_inicial": [
+          "A",
+          "C",
+          "D"
+        ],
+        "camino_critico_final": [
+          "A",
+          "B",
+          "D"
+        ],
+        "tiempos_por_etapa_final": [
+          {
+            "etapa_id": "A",
+            "nombre_etapa": "Etapa_A",
+            "duracion_original": 5,
+            "duracion_efectiva": 5,
+            "acelerada": false,
+            "inicio_temprano": 0,
+            "fin_temprano": 5,
+            "inicio_tardio": 0,
+            "fin_tardio": 5,
+            "holgura": 0,
+            "es_critica": true,
+            "predecesor_critico": null
+          },
+          {
+            "etapa_id": "B",
+            "nombre_etapa": "Etapa_B",
+            "duracion_original": 13,
+            "duracion_efectiva": 13,
+            "acelerada": false,
+            "inicio_temprano": 5,
+            "fin_temprano": 18,
+            "inicio_tardio": 5,
+            "fin_tardio": 18,
+            "holgura": 0,
+            "es_critica": true,
+            "predecesor_critico": "A"
+          },
+          {
+            "etapa_id": "C",
+            "nombre_etapa": "Etapa_C",
+            "duracion_original": 20,
+            "duracion_efectiva": 13,
+            "acelerada": true,
+            "inicio_temprano": 5,
+            "fin_temprano": 18,
+            "inicio_tardio": 5,
+            "fin_tardio": 18,
+            "holgura": 0,
+            "es_critica": true,
+            "predecesor_critico": "A"
+          },
+          {
+            "etapa_id": "D",
+            "nombre_etapa": "Etapa_D",
+            "duracion_original": 10,
+            "duracion_efectiva": 10,
+            "acelerada": false,
+            "inicio_temprano": 18,
+            "fin_temprano": 28,
+            "inicio_tardio": 18,
+            "fin_tardio": 28,
+            "holgura": 0,
+            "es_critica": true,
+            "predecesor_critico": "B"
+          }
+        ],
+        "traza_iteraciones": [
+          {
+            "iteracion": 1,
+            "criterio": "branch_and_bound",
+            "duracion_critica_antes": 35,
+            "camino_critico_antes": [
+              "A",
+              "C",
+              "D"
+            ],
+            "etapas_criticas": [
+              "A",
+              "C",
+              "D"
+            ],
+            "candidatos_evaluados": [
+              {
+                "etapas_totales": 4,
+                "etapas_relevantes_tras_reduccion": 4,
+                "cota_inicial_voraz": 35,
+                "cota_inferior_global_m_todo": 20,
+                "nodos_explorados": 5
+              }
+            ],
+            "etapa_elegida": "C",
+            "duracion_critica_despues": 28,
+            "presupuesto_restante": 0,
+            "motivo": "Búsqueda Branch & Bound certificó optimalidad global explorando 5 nodo(s) sobre 4 etapa(s) relevante(s)."
+          }
+        ],
+        "es_optimo_certificado": true,
+        "nodos_explorados": 5,
+        "metricas": {
+          "n_etapas": 4,
+          "m_aristas": 4,
+          "es_cadena_en_serie": false,
+          "etapas_relevantes": 4,
+          "cota_inicial_voraz": 35,
+          "m_todo_asequible": 20,
+          "limite_nodos": 2000000
+        }
+      },
+      "tiempo_voraz_segundos": 0.0001272,
+      "tiempo_voraz_ruta_critica_segundos": 0.0001143,
+      "tiempo_exacto_segundos": 0.000233
+    }
+  },
+  "auditoria_importancia": {
+    "metodo": "voraz_importancia",
+    "cardinalidad_cobertura": 1,
+    "costo_total": 1.0,
+    "importancia_total_universo": 1.0,
+    "importancia_cubierta": 1.0,
+    "es_cobertura_completa": true,
+    "interacciones_seleccionadas": [
+      "A_completa"
+    ],
+    "detalle_interacciones": [
+      {
+        "id": "A_completa",
+        "descripcion": "Auditoría completa en etapa A",
+        "riesgos_cubiertos": [
+          "R1"
+        ],
+        "costo": 1.0,
+        "etapa_id": "A"
+      }
+    ],
+    "universo_objetivo": [
+      "R1"
+    ],
+    "riesgos_huerfanos_no_cubiertos": [],
+    "cota_armonica_clasica_Hr": 1.0,
+    "cota_armonica_importancia_continua": 1.0,
+    "cota_armonica_importancia_discreta": 1.0,
+    "traza_paso_a_paso": [
+      {
+        "iteracion": 1,
+        "interaccion_elegida": "A_completa",
+        "descripcion": "Auditoría completa en etapa A",
+        "costo_interaccion": 1.0,
+        "riesgos_nuevos_cubiertos": [
+          "R1"
+        ],
+        "importancia_marginal": 1.0,
+        "ratio_costo_importancia": 1.0,
+        "importancia_pendiente_antes": 1.0,
+        "riesgos_restantes_por_cubrir": [],
+        "candidatos_evaluados": [
+          {
+            "id": "A_completa",
+            "costo": 1.0,
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "importancia_marginal": 1.0,
+            "ratio_costo_importancia": 1.0
+          },
+          {
+            "id": "B_completa",
+            "costo": 1.0,
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "importancia_marginal": 1.0,
+            "ratio_costo_importancia": 1.0
+          },
+          {
+            "id": "C_completa",
+            "costo": 1.0,
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "importancia_marginal": 1.0,
+            "ratio_costo_importancia": 1.0
+          },
+          {
+            "id": "D_completa",
+            "costo": 1.0,
+            "nuevos_riesgos_posibles": [
+              "R1"
+            ],
+            "importancia_marginal": 1.0,
+            "ratio_costo_importancia": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "auditoria_exacta": {
+    "metodo": "exacto_costo",
+    "objetivo": "costo",
+    "es_factible": true,
+    "es_optimo_certificado": true,
+    "nodos_explorados": 2,
+    "interacciones_descartadas_por_dominancia": 3,
+    "cardinalidad_cobertura": 1,
+    "costo_total": 1.0,
+    "interacciones_seleccionadas": [
+      "A_completa"
+    ],
+    "detalle_interacciones": [
+      {
+        "id": "A_completa",
+        "descripcion": "Auditoría completa en etapa A",
+        "riesgos_cubiertos": [
+          "R1"
+        ],
+        "costo": 1.0,
+        "etapa_id": "A"
+      }
+    ],
+    "universo_objetivo": [
+      "R1"
+    ],
+    "riesgos_cubiertos_totales": [
+      "R1"
+    ],
+    "es_cobertura_completa": true,
+    "riesgos_huerfanos_no_cubiertos": [],
+    "motivo": "Óptimo global certificado por Branch & Bound.",
+    "comparativa_cotas": {
+      "opt_costo": 1.0,
+      "ratio_ponderada_vs_opt": 1.0,
+      "exceso_ponderada": 0.0,
+      "tamano_max_conjunto_d": 1,
+      "cota_Hd": 1.0,
+      "cumple_cota_Hd": true,
+      "cota_Hr": 1.0,
+      "cumple_cota_Hr": true,
+      "ratio_importancia_vs_opt": 1.0,
+      "cota_importancia_continua": 1.0,
+      "cumple_cota_importancia": true
+    }
+  }
+}

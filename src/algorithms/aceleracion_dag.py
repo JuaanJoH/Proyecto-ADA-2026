@@ -17,13 +17,17 @@ Dificultad computacional:
     simultáneas pueden requerir aceleración coordinada.
 
 Estrategias implementadas:
-    1. Delegación exacta a Programación Dinámica Theta(n * B) cuando G es cadena en serie.
-    2. Heurística voraz iterativa con recálculo de ruta crítica y desempate por conteo
-       DP de rutas críticas cubiertas + poda reversa: T(n, m) = O(k * n * (n + m))
-       <= O(n^2 * (n + m)), fuertemente polinomial.
-    3. Algoritmo exacto Branch & Bound con reducción de dominio exacta y doble cota
-       inferior admisible (paralela + mochila fraccionaria entera sobre el camino
-       crítico actual): T(n, m) = O(2^{n'} * (n + m)) en el peor caso.
+    1. Delegación exacta a Programación Dinámica Theta(n * B) cuando G es cadena en serie
+       (coincidiendo exactamente con la Mochila 0/1 de la Primera Entrega).
+    2. Heurística voraz con regla de desempate oficial (acelerar_dag_voraz):
+       mayor razón d_i / c_i; si empatan, mayor d_i y luego menor índice; y al evaluar la
+       ruta más larga en O(n + m), si hay varias rutas críticas se toma la lexicográficamente
+       menor. Complejidad T(n, m) = O(n log n + n + m).
+    3. Variante voraz iterativa sobre ruta crítica (acelerar_dag_voraz_ruta_critica):
+       restringe en cada paso los candidatos al camino crítico lexicográficamente menor en
+       T(n, m) = O(k * (n + m)) <= O(n * (n + m)).
+    4. Algoritmo exacto Branch & Bound con reducción de dominio exacta y doble cota
+       inferior admisible: T(n, m) = O(2^{n'} * (n + m)) en el peor caso.
 """
 
 from functools import cmp_to_key
@@ -209,40 +213,169 @@ def _acelerar_cadena_por_dp(
     )
 
 
+def _comparar_candidato_heuristica(
+    a: Tuple[int, int, int, str],
+    b: Tuple[int, int, int, str],
+) -> int:
+    """
+    Regla oficial de ordenamiento y desempate de la heurística para tuplas (idx, d_i, c_i, id):
+        1. Mayor razón d_i / c_i exacta (aritmética entera d_a * c_b vs d_b * c_a; c_i == 0 con d_i > 0 va primero).
+        2. Mayor reducción d_i.
+        3. Menor índice de etapa (posición 0..n-1 en la entrada).
+    """
+    if a[2] == 0 and b[2] == 0:
+        pass
+    elif a[2] == 0:
+        return -1
+    elif b[2] == 0:
+        return 1
+    else:
+        izq = a[1] * b[2]
+        der = b[1] * a[2]
+        if izq != der:
+            return -1 if izq > der else 1
+
+    if a[1] != b[1]:
+        return -1 if a[1] > b[1] else 1
+
+    return a[0] - b[0]
+
+
 def acelerar_dag_voraz(
     grafo: GrafoFlujo,
     presupuesto: int,
+    incluir_traza: bool = True,
 ) -> ResultadoAceleracionDAG:
     """
-    Heurística voraz iterativa para minimizar la ruta crítica bajo presupuesto B en un DAG.
+    Heurística voraz para aceleración en DAG bajo presupuesto B con la regla exacta de la guía:
+        - Ordena las etapas con d_i > 0 por mayor razón d_i / c_i; si empatan, mayor d_i
+          y luego menor índice.
+        - Selecciona vorazmente cada etapa cuyo costo c_i quepa en el presupuesto restante.
+        - Calcula la duración final como la ruta más larga en Theta(n + m), tomando la
+          ruta crítica lexicográficamente menor si hay empate.
 
-    Funcionamiento por iteración:
-        1. Calcula el CPM actual en Theta(n + m) identificando el conjunto de etapas críticas C
-           aún no aceleradas con d_v > 0 y c_v <= presupuesto_restante.
-        2. Para cada candidata v in C evalúa la ganancia inmediata sobre el makespan:
-           g_v = M(X) - M(X U {v}) mediante calcular_duracion_critica en Theta(n + m).
-        3. Si max_{v in C} g_v > 0 (existe al menos una etapa que reduce el cuello de botella
-           de inmediato), elige v* = argmax g_v / c_v (empates: mayor g_v, menor id).
-        4. Si max_{v in C} g_v == 0 (existen múltiples rutas críticas paralelas simultáneas),
-           cuenta mediante DP en Theta(n + m) el número N(v) de rutas críticas maximales que
-           pasan por cada v in C y elige v* = argmax N(v) / c_v (empates: mayor d_v, menor id)
-           para avanzar hacia el corte simultáneo de cuellos de botella paralelos.
-        5. Poda reversa final: recorre las etapas elegidas en orden inverso y revierte toda
-           etapa v con c_v > 0 cuya exclusión no incremente M(X), recuperando presupuesto
-           invertido en ramas paralelas que no alcanzaron a reducirse por completo.
-
-    Deducción de complejidad temporal T(n, m):
-        En cada iteración se evalúan a lo sumo |C| <= n candidatos mediante llamadas de
-        costo Theta(n + m), dando O(n * (n + m)) por iteración. Como cada paso incorpora
-        una etapa distinta sin repetición, hay k <= n iteraciones (y <= n pruebas en la
-        poda reversa, O(n * (n + m))).
-        Por tanto: T(n, m) = O(k * n * (n + m)) <= O(n^2 * (n + m)).
+    Complejidad temporal (con incluir_traza=False):
+        1. CPM inicial: Theta(n + m).
+        2. Ordenamiento de <= n etapas por razón exacta: O(n log n).
+        3. Barrido voraz lineal: O(n).
+        4. CPM final con ruta crítica lexicográficamente menor: Theta(n + m).
+        Total: T(n, m) = O(n log n + n + m).
     """
     if presupuesto < 0:
         raise ValueError(f"El presupuesto no puede ser negativo: {presupuesto}.")
 
     cpm_inicial = calcular_ruta_critica(grafo, incluir_traza=False)
-    if grafo.n == 0 or presupuesto == 0 and all(e.costo_aceleracion > 0 for e in grafo.etapas):
+    if grafo.n == 0 or (presupuesto == 0 and all(e.costo_aceleracion > 0 for e in grafo.etapas)):
+        return _construir_resultado_final(
+            grafo=grafo,
+            presupuesto=presupuesto,
+            metodo="voraz_razon_dc",
+            conjunto_aceleradas=set(),
+            cpm_inicial_duracion=cpm_inicial.duracion_critica,
+            cpm_inicial_camino=cpm_inicial.camino_critico,
+            traza=[],
+            es_optimo_certificado=False,
+            nodos_explorados=1,
+            metricas_extra={"iteraciones_voraces": 0, "evaluaciones_cpm": 2},
+        )
+
+    candidatas_tuplas: List[Tuple[int, int, int, str]] = []
+    for idx, eid in enumerate(grafo.ids_etapas):
+        et = grafo.indice[eid]
+        if et.reduccion_tiempo > 0:
+            candidatas_tuplas.append((idx, et.reduccion_tiempo, et.costo_aceleracion, eid))
+
+    candidatas_tuplas.sort(key=cmp_to_key(_comparar_candidato_heuristica))
+
+    elegidas_set: Set[str] = set()
+    presupuesto_restante = presupuesto
+    traza: List[PasoAceleracionDAG] = []
+    evaluaciones_cpm = 1
+    iteracion = 0
+
+    candidatos_ordenados_info = [
+        {
+            "indice": idx,
+            "id": eid,
+            "costo": c_v,
+            "reduccion": d_v,
+            "razon_d_sobre_c": round(d_v / c_v, 6) if c_v > 0 else "inf",
+        }
+        for idx, d_v, c_v, eid in candidatas_tuplas
+    ]
+
+    for idx, d_v, c_v, vid in candidatas_tuplas:
+        if c_v > presupuesto_restante:
+            continue
+
+        if incluir_traza:
+            cpm_antes = calcular_ruta_critica(grafo, etapas_aceleradas=elegidas_set, incluir_traza=False)
+            evaluaciones_cpm += 1
+
+        elegidas_set.add(vid)
+        presupuesto_restante -= c_v
+        iteracion += 1
+
+        if incluir_traza:
+            cpm_despues = calcular_ruta_critica(grafo, etapas_aceleradas=elegidas_set, incluir_traza=False)
+            evaluaciones_cpm += 1
+            razon_txt = f"{d_v / c_v:.4f}" if c_v > 0 else "inf"
+            traza.append(
+                PasoAceleracionDAG(
+                    iteracion=iteracion,
+                    criterio="razon_d_sobre_c",
+                    duracion_critica_antes=cpm_antes.duracion_critica,
+                    camino_critico_antes=cpm_antes.camino_critico,
+                    etapas_criticas=cpm_antes.etapas_criticas,
+                    candidatos_evaluados=candidatos_ordenados_info if iteracion == 1 else [],
+                    etapa_elegida=vid,
+                    duracion_critica_despues=cpm_despues.duracion_critica,
+                    presupuesto_restante=presupuesto_restante,
+                    motivo=(
+                        f"Elegida '{vid}' (índice {idx}) con d_i/c_i = {d_v}/{c_v} = {razon_txt}, "
+                        f"d_i = {d_v}, costo = {c_v} <= presupuesto disponible."
+                    ),
+                )
+            )
+
+    evaluaciones_cpm += 1  # CPM final en _construir_resultado_final
+    return _construir_resultado_final(
+        grafo=grafo,
+        presupuesto=presupuesto,
+        metodo="voraz_razon_dc",
+        conjunto_aceleradas=elegidas_set,
+        cpm_inicial_duracion=cpm_inicial.duracion_critica,
+        cpm_inicial_camino=cpm_inicial.camino_critico,
+        traza=traza,
+        es_optimo_certificado=False,
+        nodos_explorados=evaluaciones_cpm,
+        metricas_extra={
+            "iteraciones_voraces": iteracion,
+            "evaluaciones_cpm": evaluaciones_cpm,
+        },
+    )
+
+
+def acelerar_dag_voraz_ruta_critica(
+    grafo: GrafoFlujo,
+    presupuesto: int,
+    incluir_traza: bool = True,
+) -> ResultadoAceleracionDAG:
+    """
+    Variante voraz iterativa restringida en cada paso a la ruta crítica actual:
+        1. Calcula el camino crítico en Theta(n + m); si hay varias rutas críticas,
+           toma la lexicográficamente menor.
+        2. Entre las etapas no aceleradas de dicho camino con d_i > 0 y c_i <= B_rest,
+           elige la de mayor d_i / c_i (empates: mayor d_i, luego menor índice).
+        3. Repite hasta agotar candidatos pagables en la ruta crítica actual.
+
+    Complejidad temporal: k <= n iteraciones de costo Theta(n + m) -> O(k(n + m)) <= O(n(n + m)).
+    """
+    if presupuesto < 0:
+        raise ValueError(f"El presupuesto no puede ser negativo: {presupuesto}.")
+
+    cpm_inicial = calcular_ruta_critica(grafo, incluir_traza=False)
+    if grafo.n == 0 or (presupuesto == 0 and all(e.costo_aceleracion > 0 for e in grafo.etapas)):
         return _construir_resultado_final(
             grafo=grafo,
             presupuesto=presupuesto,
@@ -253,13 +386,10 @@ def acelerar_dag_voraz(
             traza=[],
             es_optimo_certificado=False,
             nodos_explorados=1,
-            metricas_extra={"iteraciones_voraces": 0, "evaluaciones_cpm": 1},
+            metricas_extra={"iteraciones_voraces": 0, "evaluaciones_cpm": 2},
         )
 
-    duraciones_actuales: Dict[str, int] = {
-        eid: grafo.indice[eid].duracion_original for eid in grafo.ids_etapas
-    }
-    elegidas_orden: List[str] = []
+    pos_etapa = {eid: idx for idx, eid in enumerate(grafo.ids_etapas)}
     elegidas_set: Set[str] = set()
     presupuesto_restante = presupuesto
     traza: List[PasoAceleracionDAG] = []
@@ -276,8 +406,13 @@ def acelerar_dag_voraz(
         m_actual = cpm_actual.duracion_critica
 
         candidatas = [
-            vid
-            for vid in cpm_actual.etapas_criticas
+            (
+                pos_etapa[vid],
+                grafo.indice[vid].reduccion_tiempo,
+                grafo.indice[vid].costo_aceleracion,
+                vid,
+            )
+            for vid in cpm_actual.camino_critico
             if vid not in elegidas_set
             and grafo.indice[vid].reduccion_tiempo > 0
             and grafo.indice[vid].costo_aceleracion <= presupuesto_restante
@@ -285,143 +420,48 @@ def acelerar_dag_voraz(
         if not candidatas:
             break
 
-        es_map = {t.etapa_id: t.inicio_temprano for t in cpm_actual.tiempos_por_etapa}
-        ef_map = {t.etapa_id: t.fin_temprano for t in cpm_actual.tiempos_por_etapa}
-        ls_map = {t.etapa_id: t.inicio_tardio for t in cpm_actual.tiempos_por_etapa}
-        rutas_por_etapa = _contar_rutas_criticas_por_etapa(
-            grafo, duraciones_actuales, m_actual, es_map, ef_map, ls_map
-        )
-
-        registros_cand: List[Dict[str, Any]] = []
-        max_ganancia = 0
-
-        for vid in candidatas:
-            etapa = grafo.indice[vid]
-            dur_original_v = duraciones_actuales[vid]
-            duraciones_actuales[vid] = etapa.duracion_original - etapa.reduccion_tiempo
-            m_nuevo = calcular_duracion_critica(grafo, duraciones_actuales)
-            duraciones_actuales[vid] = dur_original_v
-            evaluaciones_cpm += 1
-
-            ganancia = m_actual - m_nuevo
-            if ganancia > max_ganancia:
-                max_ganancia = ganancia
-
-            ratio_ganancia = (
-                float("inf")
-                if (etapa.costo_aceleracion == 0 and ganancia > 0)
-                else (ganancia / etapa.costo_aceleracion if etapa.costo_aceleracion > 0 else 0.0)
-            )
-            ratio_rutas = (
-                float("inf")
-                if etapa.costo_aceleracion == 0
-                else rutas_por_etapa[vid] / etapa.costo_aceleracion
-            )
-
-            registros_cand.append(
-                {
-                    "id": vid,
-                    "costo": etapa.costo_aceleracion,
-                    "reduccion": etapa.reduccion_tiempo,
-                    "duracion_critica_si_acelera": m_nuevo,
-                    "ganancia_inmediata": ganancia,
-                    "rutas_criticas_cubiertas": rutas_por_etapa[vid],
-                    "ratio_ganancia_costo": (
-                        round(ratio_ganancia, 6) if ratio_ganancia != float("inf") else "inf"
-                    ),
-                    "ratio_rutas_costo": (
-                        round(ratio_rutas, 6) if ratio_rutas != float("inf") else "inf"
-                    ),
-                    "_ratio_ganancia_num": ratio_ganancia,
-                    "_ratio_rutas_num": ratio_rutas,
-                }
-            )
-
-        if max_ganancia > 0:
-            criterio = "ganancia_inmediata"
-            registros_cand.sort(
-                key=lambda x: (-x["_ratio_ganancia_num"], -x["ganancia_inmediata"], str(x["id"]))
-            )
-            mejor = registros_cand[0]
-            motivo = (
-                f"Reduce inmediatamente la ruta crítica en {mejor['ganancia_inmediata']} u "
-                f"(ratio ganancia/costo = {mejor['ratio_ganancia_costo']})."
-            )
-        else:
-            criterio = "cobertura_rutas_criticas"
-            registros_cand.sort(
-                key=lambda x: (-x["_ratio_rutas_num"], -x["reduccion"], str(x["id"]))
-            )
-            mejor = registros_cand[0]
-            motivo = (
-                f"Ramas críticas paralelas impiden reducción individual inmediata; "
-                f"se elige por cubrir {mejor['rutas_criticas_cubiertas']} ruta(s) crítica(s) "
-                f"con ratio rutas/costo = {mejor['ratio_rutas_costo']}."
-            )
-
-        vid_elegida = str(mejor["id"])
-        etapa_el = grafo.indice[vid_elegida]
-        elegidas_orden.append(vid_elegida)
+        candidatas.sort(key=cmp_to_key(_comparar_candidato_heuristica))
+        idx_el, d_el, c_el, vid_elegida = candidatas[0]
         elegidas_set.add(vid_elegida)
-        duraciones_actuales[vid_elegida] = etapa_el.duracion_original - etapa_el.reduccion_tiempo
-        presupuesto_restante -= etapa_el.costo_aceleracion
-        m_despues = int(mejor["duracion_critica_si_acelera"])
+        presupuesto_restante -= c_el
         iteracion += 1
 
-        candidatos_limpios = [
-            {k: v for k, v in reg.items() if not k.startswith("_")} for reg in registros_cand
-        ]
-        traza.append(
-            PasoAceleracionDAG(
-                iteracion=iteracion,
-                criterio=criterio,
-                duracion_critica_antes=m_actual,
-                camino_critico_antes=cpm_actual.camino_critico,
-                etapas_criticas=cpm_actual.etapas_criticas,
-                candidatos_evaluados=candidatos_limpios,
-                etapa_elegida=vid_elegida,
-                duracion_critica_despues=m_despues,
-                presupuesto_restante=presupuesto_restante,
-                motivo=motivo,
+        if incluir_traza:
+            cpm_despues = calcular_ruta_critica(
+                grafo=grafo,
+                etapas_aceleradas=elegidas_set,
+                incluir_traza=False,
             )
-        )
-
-    # Fase de poda reversa: revertir aceleraciones redundantes que no alteran el makespan logrado
-    m_logrado = calcular_duracion_critica(grafo, duraciones_actuales)
-    evaluaciones_cpm += 1
-
-    for vid in reversed(list(elegidas_orden)):
-        etapa = grafo.indice[vid]
-        dur_acel = duraciones_actuales[vid]
-        duraciones_actuales[vid] = etapa.duracion_original
-        m_sin_vid = calcular_duracion_critica(grafo, duraciones_actuales)
-        evaluaciones_cpm += 1
-
-        if m_sin_vid <= m_logrado:
-            elegidas_set.remove(vid)
-            presupuesto_restante += etapa.costo_aceleracion
-            m_logrado = m_sin_vid
-            iteracion += 1
+            evaluaciones_cpm += 1
+            razon_txt = f"{d_el / c_el:.4f}" if c_el > 0 else "inf"
             traza.append(
                 PasoAceleracionDAG(
                     iteracion=iteracion,
-                    criterio="reversion_por_poda",
-                    duracion_critica_antes=m_logrado,
-                    camino_critico_antes=[],
-                    etapas_criticas=[],
-                    candidatos_evaluados=[],
-                    etapa_elegida=vid,
-                    duracion_critica_despues=m_sin_vid,
+                    criterio="ruta_critica_razon_dc",
+                    duracion_critica_antes=m_actual,
+                    camino_critico_antes=cpm_actual.camino_critico,
+                    etapas_criticas=cpm_actual.etapas_criticas,
+                    candidatos_evaluados=[
+                        {
+                            "indice": ix,
+                            "id": v,
+                            "costo": cv,
+                            "reduccion": dv,
+                            "razon_d_sobre_c": round(dv / cv, 6) if cv > 0 else "inf",
+                        }
+                        for ix, dv, cv, v in candidatas
+                    ],
+                    etapa_elegida=vid_elegida,
+                    duracion_critica_despues=cpm_despues.duracion_critica,
                     presupuesto_restante=presupuesto_restante,
                     motivo=(
-                        f"Poda reversa: revertir '{vid}' mantiene la duración crítica en "
-                        f"{m_sin_vid} y recupera {etapa.costo_aceleracion} unidades de presupuesto."
+                        f"Ruta crítica lex-menor {' -> '.join(cpm_actual.camino_critico)}: "
+                        f"elegida '{vid_elegida}' (índice {idx_el}, d_i/c_i = {razon_txt}, d_i = {d_el})."
                     ),
                 )
             )
-        else:
-            duraciones_actuales[vid] = dur_acel
 
+    evaluaciones_cpm += 1
     return _construir_resultado_final(
         grafo=grafo,
         presupuesto=presupuesto,
@@ -788,14 +828,17 @@ def acelerar_dag(
         - 'bb': fuerza acelerar_dag_exacto incluso sobre cadenas (útil para validación cruzada).
     """
     modo = metodo.strip().lower()
-    if modo not in {"auto", "voraz", "exacto", "bb"}:
+    if modo not in {"auto", "voraz", "voraz_critico", "exacto", "bb"}:
         raise ValueError(
             f"Método de aceleración en DAG no reconocido: '{metodo}'. "
-            "Use 'auto', 'voraz', 'exacto' o 'bb'."
+            "Use 'auto', 'voraz', 'voraz_critico', 'exacto' o 'bb'."
         )
 
     if modo == "voraz":
         return acelerar_dag_voraz(grafo, presupuesto)
+
+    if modo == "voraz_critico":
+        return acelerar_dag_voraz_ruta_critica(grafo, presupuesto)
 
     if modo == "bb":
         return acelerar_dag_exacto(grafo, presupuesto, limite_nodos=limite_nodos_bb)

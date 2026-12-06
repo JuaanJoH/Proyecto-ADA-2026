@@ -1,6 +1,6 @@
 # Resumen Cuantitativo de Validación Experimental — Entrega Final
 
-- **Fecha UTC:** `2026-12-06T05:21:51.168959+00:00`
+- **Fecha UTC:** `2026-12-06T19:45:45.672181+00:00`
 - **Semilla maestra (`seed`):** `2026`
 - **Repeticiones por punto:** `5`
 
@@ -8,18 +8,21 @@
 
 | Experimento / Algoritmo | Complejidad Teórica | $R^2$ del Ajuste | Constante $c$ (s/op) |
 | :--- | :--- | :---: | :---: |
-| DP Mochila 0/1 vs. $n$ ($B$ fijo) | $\Theta(n \cdot B)$ | **0.9997** | `8.919e-08` |
-| DP Mochila 0/1 vs. $B = 2^k$ ($n$ fijo) | $\Theta(n \cdot 2^k)$ | **0.9995** | `8.727e-08` |
-| Auditoría Voraz Estándar (peor caso vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9979** | `8.099e-10` |
-| Auditoría por Importancia (peor caso vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9937** | `1.482e-09` |
-| Ruta Crítica CPM en DAG vs. $(n + m)$ | $\Theta(n + m)$ | **0.9999** | `5.517e-07` |
-| Aceleración Voraz en DAG | $\mathcal{O}(k \cdot n(n+m))$ | **0.9916** | `6.917e-08` |
-| Optimización Conjunta Heurística | $\mathcal{O}(n_{aud} r^2 + n B_{conj})$ | **0.9520** | `1.475e-07` |
+| DP Mochila 0/1 vs. $n$ ($B$ fijo) | $\Theta(n \cdot B)$ | **0.9997** | `9.573e-08` |
+| DP Mochila 0/1 vs. $B = 2^k$ ($n$ fijo) | $\Theta(n \cdot 2^k)$ | **1.0000** | `9.314e-08` |
+| Auditoría Voraz Estándar (peor caso vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9586** | `1.040e-10` |
+| Pieza 1 — Auditoría Ponderada Chvátal (vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9746** | `1.142e-06` |
+| Auditoría por Importancia (vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9530** | `7.728e-10` |
+| Pieza 3a — Ruta Crítica CPM en DAG vs. $(n + m)$ | $\Theta(n + m)$ | **0.9966** | `7.453e-07` |
+| Pieza 3b — Heurística Voraz en DAG | $\mathcal{O}(n \log n + n + m)$ | **0.9398** | `1.084e-06` |
+| Pieza 2 — Presupuesto Único (Cobertura Mín. + DP) | $\mathcal{O}(T_{aud} + n B)$ | **0.9956** | `2.432e-07` |
+| Optimización Conjunta Heurística | $\mathcal{O}(n_{aud} r^2 + n B_{conj})$ | **0.9851** | `1.734e-07` |
 
 ## 2. Verificación Empírica de Cotas Armónicas frente al Óptimo Exacto ($OPT$)
 
 - **Total de instancias verificadas contra Branch & Bound exacto:** `159`
 - **Violaciones a $|Voraz| \le H_r \cdot OPT_{card}$:** `0`
+- **Violaciones a $Costo(Chvátal) \le H(d) \cdot OPT_{costo}$:** `0`
 - **Violaciones a $Costo(Chvátal) \le H_r \cdot OPT_{costo}$:** `0`
 - **Violaciones a $Costo(Voraz_{imp}) \le (1 + \ln(P/p_{\min})) \cdot OPT_{costo}$:** `0`
 

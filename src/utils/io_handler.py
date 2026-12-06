@@ -121,9 +121,12 @@ def cargar_caso_prueba(ruta_archivo: Union[str, Path]) -> CasoPruebaEntrada:
     es_formato_profesora = "parametros" in datos or "categorias_riesgo" in datos
 
     if es_formato_profesora:
-        id_caso = str(datos.get("id_caso", path.stem))
+        id_caso = str(datos.get("id_caso", datos.get("caso", path.stem)))
         params = datos.get("parametros", {})
-        descripcion = str(datos.get("descripcion", f"Instancia oficial profesora: {id_caso}"))
+        sufijo_var = f" ({params['variante']})" if "variante" in params else ""
+        descripcion = str(
+            datos.get("descripcion", f"Instancia oficial: {id_caso}{sufijo_var}")
+        )
         presupuesto = int(
             params.get("presupuesto_aceleracion_B", datos.get("presupuesto_aceleracion", 0))
         )
@@ -249,6 +252,7 @@ def cargar_caso_prueba(ruta_archivo: Union[str, Path]) -> CasoPruebaEntrada:
             descripcion=str(it.get("descripcion", f"Interacción {idx + 1}")),
             riesgos_cubiertos=set(str(r) for r in it["riesgos_cubiertos"]),
             costo=float(it.get("costo", 1.0)),
+            etapa_id=str(it["etapa_id"]) if it.get("etapa_id") is not None else None,
         )
         lista_interacciones_std.append(interaccion)
 

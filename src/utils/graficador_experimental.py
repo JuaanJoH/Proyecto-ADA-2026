@@ -129,6 +129,7 @@ def generar_todas_las_graficas(
     pts_na = exp2["serie_vs_n_interacciones"]["puntos"]
     pts_r = exp2["serie_peor_caso_vs_r"]["puntos"]
     aj_rv = exp2["serie_peor_caso_vs_r"]["ajuste_voraz_estandar"]
+    aj_rp = exp2["serie_peor_caso_vs_r"]["ajuste_voraz_ponderado"]
     aj_ri = exp2["serie_peor_caso_vs_r"]["ajuste_voraz_importancia"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.8))
@@ -178,10 +179,25 @@ def generar_todas_las_graficas(
     )
     ax2.plot(
         xs_r,
+        [p["voraz_ponderado_mediana_ms"] for p in pts_r],
+        "^",
+        color="#16a34a",
+        label="Voraz Ponderado (Chvátal) obs.",
+    )
+    ax2.plot(
+        xs_r,
+        [s * 1000.0 for s in aj_rp["tiempos_predichos_segundos"]],
+        "-.",
+        color="#15803d",
+        linewidth=1.9,
+        label=f"Modelo Ponderado $\\mathcal{{O}}(n_{{aud}} r^2)$ ($R^2={aj_rp['r2']:.4f}$)",
+    )
+    ax2.plot(
+        xs_r,
         [p["voraz_importancia_mediana_ms"] for p in pts_r],
         "s",
         color="#d97706",
-        label="Voraz Importancia observado",
+        label="Voraz Importancia obs.",
     )
     ax2.plot(
         xs_r,
@@ -274,8 +290,8 @@ def generar_todas_las_graficas(
     exp4 = datos_experimentos["experimento_4_dag_y_conjunta"]
     pts_dag = exp4["aceleracion_dag_voraz"]["puntos"]
     aj_dag = exp4["aceleracion_dag_voraz"]["ajuste_teorico"]
-    pts_conj = exp4["optimizacion_conjunta_heuristica"]["puntos"]
-    aj_conj = exp4["optimizacion_conjunta_heuristica"]["ajuste_teorico"]
+    pts_conj = exp4["optimizacion_conjunta_exacta"]["puntos"]
+    aj_conj = exp4["optimizacion_conjunta_exacta"]["ajuste_teorico"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.8))
 
@@ -287,7 +303,7 @@ def generar_todas_las_graficas(
         fmt="o",
         color="#4338ca",
         capsize=4,
-        label="$T_{obs}$ Aceleración Voraz en DAG ($m=3n$)",
+        label="$T_{obs}$ Heurística Voraz en DAG ($m=3n$)",
     )
     ax1.plot(
         xs_dn,
@@ -295,9 +311,9 @@ def generar_todas_las_graficas(
         "--",
         color="#dc2626",
         linewidth=2.0,
-        label=f"Modelo $c \\cdot \\#\\mathrm{{CPM}} \\cdot (n+m)$ ($R^2 = {aj_dag['r2']:.4f}$)",
+        label=f"Modelo $c \\cdot (n \\log_2 n + n + m)$ ($R^2 = {aj_dag['r2']:.4f}$)",
     )
-    ax1.set_title("Aceleración en DAG: $\\mathcal{O}(k \\cdot n(n+m)) \\subseteq \\mathcal{O}(n^2(n+m))$")
+    ax1.set_title("Pieza 3 — Heurística en DAG: $\\mathcal{O}(n \\log n + n + m)$")
     ax1.set_xlabel("Número de etapas del DAG $n$")
     ax1.set_ylabel("Tiempo de ejecución (ms)")
     ax1.legend()
@@ -310,7 +326,7 @@ def generar_todas_las_graficas(
         fmt="s",
         color="#be123c",
         capsize=4,
-        label="$T_{obs}$ Optimización Conjunta Heurística",
+        label="$T_{obs}$ Cobertura Mínima + Mochila DP",
     )
     ax2.plot(
         xs_cn,
@@ -318,10 +334,10 @@ def generar_todas_las_graficas(
         "--",
         color="#1e293b",
         linewidth=2.0,
-        label=f"Ajuste $c \\cdot (n_{{aud}} r^2 + n B_{{conj}})$ ($R^2 = {aj_conj['r2']:.4f}$)",
+        label=f"Ajuste $T_{{aud}} + c \\cdot (n \\cdot B)$ ($R^2 = {aj_conj['r2']:.4f}$)",
     )
-    ax2.set_title("Optimización Conjunta Bajo Presupuesto Global (Variante 2)")
-    ax2.set_xlabel("Número de etapas $n$ ($B_{conj}=360, r=30$)")
+    ax2.set_title("Pieza 2 — Presupuesto Único (Cobertura Mínima + DP)")
+    ax2.set_xlabel("Número de etapas $n$ ($B=360, r=10$)")
     ax2.set_ylabel("Tiempo de ejecución (ms)")
     ax2.legend()
 

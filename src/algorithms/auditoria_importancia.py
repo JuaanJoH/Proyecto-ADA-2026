@@ -157,17 +157,17 @@ def seleccionar_cobertura_por_importancia(
             )
             if dp <= 0:
                 continue
-            if ratio < mejor_ratio:
-                mejor, mejor_ratio, mejor_dp, mejor_costo_marginal, mejores_nuevos = (
-                    cand, ratio, dp, costo_marginal, nuevos
-                )
-            elif abs(ratio - mejor_ratio) < EPS:
+            if abs(ratio - mejor_ratio) <= EPS:
                 if dp > mejor_dp + EPS or (
                     abs(dp - mejor_dp) <= EPS and mejor is not None and str(cand.id) < str(mejor.id)
                 ):
                     mejor, mejor_ratio, mejor_dp, mejor_costo_marginal, mejores_nuevos = (
                         cand, ratio, dp, costo_marginal, nuevos
                     )
+            elif ratio < mejor_ratio:
+                mejor, mejor_ratio, mejor_dp, mejor_costo_marginal, mejores_nuevos = (
+                    cand, ratio, dp, costo_marginal, nuevos
+                )
 
         if mejor is None:
             break

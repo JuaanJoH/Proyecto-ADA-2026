@@ -326,6 +326,11 @@ def experimento_auditoria_voraz(
         [p["esfuerzo_n_r2"] for p in puntos_r],
         [p["voraz_estandar_mediana_s"] for p in puntos_r],
     )
+    ajuste_r_pond = ajustar_polinomio_dos_terminos(
+        [float(p["n_interacciones"] * p["r"]) for p in puntos_r],
+        [p["esfuerzo_n_r2"] for p in puntos_r],
+        [p["voraz_ponderado_mediana_s"] for p in puntos_r],
+    )
     ajuste_r_imp = ajustar_polinomio_dos_terminos(
         [float(p["n_interacciones"] * p["r"]) for p in puntos_r],
         [p["esfuerzo_n_r2"] for p in puntos_r],
@@ -341,6 +346,7 @@ def experimento_auditoria_voraz(
         "serie_peor_caso_vs_r": {
             "puntos": puntos_r,
             "ajuste_voraz_estandar": ajuste_r_voraz,
+            "ajuste_voraz_ponderado": ajuste_r_pond,
             "ajuste_voraz_importancia": ajuste_r_imp,
             "cota_monomio_nr2": cota_pura_r2,
         },
@@ -394,15 +400,17 @@ def experimento_cpm_dag(
 
 
 def experimento_dag_aceleracion_y_conjunta(
-    tamanos_dag_n: Sequence[int] = (20, 40, 60, 85, 110, 140),
+    tamanos_dag_n: Sequence[int] = (250, 500, 1000, 2000, 4000, 7000),
     tamanos_conjunta_serie_n: Sequence[int] = (50, 100, 250, 500, 1000, 1800),
     repeticiones: int = 5,
     seed: int = 202604,
 ) -> Dict[str, Any]:
     """
     Experimento 4:
-        4A. Escalabilidad de acelerar_dag_voraz frente a su cota O(k * n * (n + m)) <= O(n^2(n+m)).
-        4B. Escalabilidad de optimizar_flujo_y_auditoria_conjunta (modo heurístico polinomial/pseudo-polinomial).
+        4A. Escalabilidad de acelerar_dag_voraz (incluir_traza=False) frente a su cota
+            T(n, m) = O(n log n + n + m).
+        4B. Escalabilidad de optimizar_flujo_y_auditoria_conjunta (cobertura de costo mínimo +
+            mochila DP y modo heurístico) variando n en >= 5 tamaños.
     """
     puntos_dag: List[Dict[str, Any]] = []
     for idx, n_val in enumerate(tamanos_dag_n):
@@ -417,12 +425,11 @@ def experimento_dag_aceleracion_y_conjunta(
             acelerar_dag_voraz,
             grafo,
             presupuesto,
+            False,
             repeticiones=repeticiones,
         )
         k_iter = max(1, int(res.metricas.get("iteraciones_voraces", 1)))
-        evals_cpm = int(res.metricas.get("evaluaciones_cpm", 1))
-        esfuerzo_real = float(evals_cpm * (grafo.n + grafo.m))
-        esfuerzo_cota_cubica = float((grafo.n**2) * (grafo.n + grafo.m))
+        esfuerzo_nlogn_nm = float(n_val * math.log2(max(2, n_val)) + grafo.n + grafo.m)
 
         puntos_dag.append(
             {
@@ -430,20 +437,25 @@ def experimento_dag_aceleracion_y_conjunta(
                 "m": grafo.m,
                 "presupuesto": presupuesto,
                 "iteraciones_k": k_iter,
-                "evaluaciones_cpm": evals_cpm,
-                "esfuerzo_evals_por_nm": esfuerzo_real,
-                "cota_peor_caso_n2_nm": esfuerzo_cota_cubica,
+                "esfuerzo_nlogn_mas_nm": esfuerzo_nlogn_nm,
                 "ahorro_logrado": res.ahorro_logrado,
                 **stats,
             }
         )
 
     ajuste_dag = ajustar_constante_proporcionalidad(
-        [p["esfuerzo_evals_por_nm"] for p in puntos_dag],
+        [p["esfuerzo_nlogn_mas_nm"] for p in puntos_dag],
         [p["mediana_segundos"] for p in puntos_dag],
     )
 
     puntos_conj: List[Dict[str, Any]] = []
+    puntos_conj_exacta: List[Dict[str, Any]] = []
+    # Auditoría fija para serie exacta de Pieza 2 (r=10, n_aud=24 constante al escalar n de la mochila)
+    rng_aud_fija = random.Random(seed + 777)
+    univ_fija, cats_fijas, inters_fijas = generar_auditoria_sintetica(
+        r=10, n_interacciones=24, rng=rng_aud_fija, importancias_heterogeneas=False
+    )
+
     for idx, n_val in enumerate(tamanos_conjunta_serie_n):
         caso = generar_caso_sintetico(
             id_caso=f"bench_conj_{n_val}",
@@ -474,14 +486,55 @@ def experimento_dag_aceleracion_y_conjunta(
             }
         )
 
+        # Serie Pieza 2 Exacta (cobertura de costo mínimo + mochila DP con última fila)
+        caso_ex = generar_caso_sintetico(
+            id_caso=f"bench_conj_ex_{n_val}",
+            n_etapas=n_val,
+            presupuesto_B=300,
+            r_riesgos=10,
+            n_interacciones=24,
+            es_dag=False,
+            seed=seed + 600 + idx,
+        )
+        caso_ex.universo_riesgos = list(univ_fija)
+        caso_ex.categorias_riesgo = list(cats_fijas)
+        caso_ex.interacciones = list(inters_fijas)
+        caso_ex.presupuesto_conjunto = 360
+        res_ex, stats_ex = medir_funcion_repetida(
+            optimizar_flujo_y_auditoria_conjunta,
+            caso_ex,
+            360,
+            "exacto",
+            repeticiones=repeticiones,
+        )
+        puntos_conj_exacta.append(
+            {
+                "n": n_val,
+                "presupuesto_conjunto": 360,
+                "b_opt_mochila": res_ex.comparativa_repartos[0].presupuesto_aceleracion_disponible,
+                "perdida_voraz_ponderado": res_ex.perdida_reduccion_voraz_ponderado,
+                "esfuerzo_dp_nB": float(n_val * 360),
+                **stats_ex,
+            }
+        )
+
     ajuste_conj = ajustar_constante_proporcionalidad(
         [p["esfuerzo_teorico"] for p in puntos_conj],
         [p["mediana_segundos"] for p in puntos_conj],
+    )
+    ajuste_conj_ex = ajustar_polinomio_dos_terminos(
+        [1.0 for _ in puntos_conj_exacta],
+        [p["esfuerzo_dp_nB"] for p in puntos_conj_exacta],
+        [p["mediana_segundos"] for p in puntos_conj_exacta],
     )
 
     return {
         "aceleracion_dag_voraz": {"puntos": puntos_dag, "ajuste_teorico": ajuste_dag},
         "optimizacion_conjunta_heuristica": {"puntos": puntos_conj, "ajuste_teorico": ajuste_conj},
+        "optimizacion_conjunta_exacta": {
+            "puntos": puntos_conj_exacta,
+            "ajuste_teorico": ajuste_conj_ex,
+        },
     }
 
 
@@ -504,6 +557,7 @@ def experimento_verificacion_cota_Hr(
     resumen_por_r: List[Dict[str, Any]] = []
     violaciones_card = 0
     violaciones_chvatal = 0
+    violaciones_chvatal_Hd = 0
     violaciones_importancia = 0
     total_evaluadas = 0
 
@@ -541,6 +595,8 @@ def experimento_verificacion_cota_Hr(
                 violaciones_card += 1
             if r_chv > hr + 1e-9:
                 violaciones_chvatal += 1
+            if r_chv > chv_res.cota_armonica_Hd + 1e-9:
+                violaciones_chvatal_Hd += 1
             if r_imp > imp_res.cota_armonica_importancia_continua + 1e-9:
                 violaciones_importancia += 1
 
@@ -559,6 +615,8 @@ def experimento_verificacion_cota_Hr(
         ratio_extremo_chvatal = chv_ext.costo_total / opt_ext.costo_total
         if ratio_extremo_chvatal > hr + 1e-9:
             violaciones_chvatal += 1
+        if ratio_extremo_chvatal > chv_ext.cota_armonica_Hd + 1e-9:
+            violaciones_chvatal_Hd += 1
         total_evaluadas += 1
 
         resumen_por_r.append(
@@ -604,6 +662,7 @@ def experimento_verificacion_cota_Hr(
         "total_instancias_verificadas": total_evaluadas + len(extremos_cardinales),
         "violaciones_cota_cardinal": violaciones_card,
         "violaciones_cota_chvatal": violaciones_chvatal,
+        "violaciones_cota_Hd": violaciones_chvatal_Hd,
         "violaciones_cota_importancia": violaciones_importancia,
         "resumen_por_r": resumen_por_r,
         "instancias_extremas_cardinales": extremos_cardinales,
@@ -645,7 +704,7 @@ def ejecutar_bateria_completa(
             seed=seed + 30,
         )
         exp4 = experimento_dag_aceleracion_y_conjunta(
-            tamanos_dag_n=(15, 25, 40, 55, 70),
+            tamanos_dag_n=(80, 160, 320, 640, 1280),
             tamanos_conjunta_serie_n=(40, 80, 160, 320, 640),
             repeticiones=reps,
             seed=seed + 40,

@@ -216,13 +216,34 @@ def calcular_ruta_critica(
         lf[v] = lf_v
         ls[v] = lf_v - tau[v]
 
-    # 4. Reconstrucción determinista de un camino crítico maximal
+    # 4. Reconstrucción en Theta(n + m) de la ruta crítica lexicográficamente menor
+    #    Si hay varias rutas críticas (de duración igual a makespan), en cada vértice
+    #    crítico u se elige el sucesor crítico tenso w (EF(u) == LS(w)) con menor ID,
+    #    iniciando desde la fuente crítica (indeg(s) == 0 y LS(s) == 0) con menor ID.
+    criticas_set = {v for v in orden_topo if (ls[v] - es[v]) == 0}
+    sig_critico: Dict[str, Optional[str]] = {v: None for v in criticas_set}
+    for u in reversed(orden_topo):
+        if u not in criticas_set:
+            continue
+        hijos_tensos = [
+            w for w in grafo.sucesores[u] if w in criticas_set and ef[u] == ls[w]
+        ]
+        if hijos_tensos:
+            sig_critico[u] = min(hijos_tensos, key=str)
+
+    fuentes_criticas = [
+        v for v in criticas_set if not grafo.predecesores[v] and ls[v] == 0
+    ]
     camino_critico: List[str] = []
-    cursor = fin_camino
-    while cursor is not None:
-        camino_critico.append(cursor)
-        cursor = pred_critico[cursor]
-    camino_critico.reverse()
+    if fuentes_criticas:
+        cursor: Optional[str] = min(fuentes_criticas, key=str)
+        while cursor is not None:
+            camino_critico.append(cursor)
+            cursor = sig_critico[cursor]
+    for k in range(1, len(camino_critico)):
+        pred_critico[camino_critico[k]] = camino_critico[k - 1]
+    if camino_critico:
+        pred_critico[camino_critico[0]] = None
 
     # 5. Consolidar tiempos por etapa respetando el orden de declaración de grafo.etapas
     tiempos_por_etapa: List[TiemposEtapaCPM] = []

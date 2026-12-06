@@ -27,6 +27,8 @@ from src.utils.io_handler import cargar_caso_prueba
 RAIZ = Path(__file__).resolve().parent.parent
 CASO_OFICIAL = RAIZ / "data" / "casos" / "entrada_G3_mochila_20_nodos.json"
 CASO_PARALELO = RAIZ / "data" / "casos" / "entrada_G3_dag_paralelo.json"
+CASO_VARIANTE_1 = RAIZ / "data" / "casos" / "variante_1.json"
+CASO_VARIANTE_2 = RAIZ / "data" / "casos" / "variante_2.json"
 
 
 def _instancia_cobertura(rng: random.Random, r: int, n: int):
@@ -111,6 +113,7 @@ class TestFase3(unittest.TestCase):
             vor = seleccionar_cobertura_voraz(u, inters)
             self.assertLessEqual(vor.cardinalidad_cobertura, hr * opt_k + 1e-9)
             chv = seleccionar_cobertura_ponderada(u, inters)
+            self.assertLessEqual(chv.costo_total, chv.cota_armonica_Hd * opt_c + 1e-9)
             self.assertLessEqual(chv.costo_total, hr * opt_c + 1e-9)
 
             imps = {x: rng.choice([1, 2, 3, 5, 8]) / 2 for x in u}
@@ -183,6 +186,34 @@ class TestFase3(unittest.TestCase):
         self.assertLessEqual(r.duracion_final, 446)  # B_conj=100 libera más presupuesto que B=72
         self.assertAlmostEqual(r.costo_auditoria, 24.0)
         self.assertEqual(r.duracion_final, 443)
+        self.assertEqual(r.perdida_reduccion_voraz_ponderado, 2)
+        self.assertEqual(r.perdida_reduccion_voraz_estandar, 4)
+        self.assertIsNotNone(r.ultima_fila_dp)
+        self.assertEqual(r.ultima_fila_dp[76], 58)
+        self.assertEqual(r.ultima_fila_dp[74], 56)
+        self.assertEqual(r.ultima_fila_dp[71], 54)
+
+        # Casos oficiales del monitor: variante_1 (Pieza 1) y variante_2 (Pieza 2)
+        v1 = cargar_caso_prueba(CASO_VARIANTE_1)
+        chv_v1 = seleccionar_cobertura_ponderada(v1.universo_riesgos, v1.interacciones)
+        ex_v1 = seleccionar_cobertura_exacta(v1.universo_riesgos, v1.interacciones, objetivo="costo")
+        self.assertEqual(chv_v1.tamano_max_conjunto_d, 3)
+        self.assertAlmostEqual(chv_v1.cota_armonica_Hd, 11.0 / 6.0, places=5)
+        self.assertAlmostEqual(chv_v1.costo_total, 16.0)
+        self.assertAlmostEqual(ex_v1.costo_total, 13.0)
+        self.assertLessEqual(chv_v1.costo_total, chv_v1.cota_armonica_Hd * ex_v1.costo_total + 1e-9)
+
+        v2 = cargar_caso_prueba(CASO_VARIANTE_2)
+        r_v2 = optimizar_flujo_y_auditoria_conjunta(v2, metodo="exacto")
+        self.assertTrue(r_v2.es_factible and r_v2.es_optimo_certificado)
+        self.assertAlmostEqual(r_v2.costo_auditoria, 7.0)
+        self.assertEqual(r_v2.ahorro_tiempo, 31)
+        self.assertEqual(r_v2.duracion_final, 89)
+        self.assertEqual(r_v2.perdida_reduccion_voraz_ponderado, 4)
+        self.assertEqual(r_v2.perdida_reduccion_voraz_estandar, 7)
+        self.assertIsNotNone(r_v2.ultima_fila_dp)
+        self.assertEqual(r_v2.ultima_fila_dp[23] - r_v2.ultima_fila_dp[20], 4)
+        self.assertEqual(r_v2.ultima_fila_dp[23] - r_v2.ultima_fila_dp[18], 7)
         h = optimizar_flujo_y_auditoria_conjunta(oficial, metodo="heuristico")
         self.assertTrue(h.es_factible)
         self.assertGreaterEqual(h.duracion_final, r.duracion_final)

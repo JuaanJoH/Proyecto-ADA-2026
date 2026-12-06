@@ -3,23 +3,34 @@ from src.models.interaccion import Interaccion
 from src.models.paso_traza_ponderada import PasoTrazaPonderada
 from src.models.resultado_auditoria import ResultadoAuditoria
 
+def _armonico(k: int) -> float:
+    return sum(1.0 / i for i in range(1, k + 1))
+
+
 def seleccionar_cobertura_ponderada(
     universo_riesgos: Union[Set[str], List[str]],
     interacciones: List[Interaccion],
 ) -> ResultadoAuditoria:
     """
     Selecciona vorazmente un subconjunto de interacciones buscando aproximar
-    el costo monetario mínimo necesario para cubrir todos los riesgos de auditoría
-    (garantía armónica H_r respecto al óptimo exacto).
+    el costo monetario mínimo necesario para cubrir todos los riesgos de auditoría.
 
-    Criterio voraz (Chvátal 1979):
+    Garantía teórica (Chvátal, 1979):
+        Costo(Voraz) <= H(d) * OPT <= H_r * OPT,
+        donde d = max_j |S_j ∩ U| es el máximo número de riesgos cubiertos por una
+        interacción candidata y H(d) = sum_{k=1}^{d} 1/k.
+
+    Criterio voraz:
         En cada paso, selecciona la interacción j que minimiza el ratio:
         ratio = costo_j / |S_j ∩ U_restante|
         para todos los candidatos con |S_j ∩ U_restante| > 0.
 
-    Complejidad Temporal: O(n * r^2) en el peor caso.
+    Complejidad Temporal: O(n_aud * r^2) en el peor caso.
     """
     universo_set = set(str(r) for r in universo_riesgos)
+    d_max = max((len(it.riesgos_cubiertos & universo_set) for it in interacciones), default=0)
+    cota_hd = round(_armonico(d_max), 6)
+    cota_hr = round(_armonico(len(universo_set)), 6)
 
     # Comprobación global de factibilidad ANTES del bucle principal: union_j S_j == U
     alcanzables: Set[str] = set()
@@ -38,6 +49,9 @@ def seleccionar_cobertura_ponderada(
             es_cobertura_completa=False,
             riesgos_huerfanos_no_cubiertos=huerfanos_globales,
             traza_paso_a_paso=[],
+            tamano_max_conjunto_d=d_max,
+            cota_armonica_Hd=cota_hd,
+            cota_armonica_Hr=cota_hr,
         )
 
     riesgos_pendientes = set(universo_set)
@@ -88,15 +102,9 @@ def seleccionar_cobertura_ponderada(
                 "ratio_costo_efectividad": round(ratio, 4) if ratio != float("inf") else None,
             })
 
-            # Criterio: minimizar ratio; desempate por mayor cantidad de nuevos, luego ID
+            # Criterio: minimizar ratio; desempate simétrico por mayor cantidad de nuevos, luego ID
             if cantidad_nuevos > 0:
-                if ratio < mejor_ratio:
-                    mejor_ratio = ratio
-                    mejor_cantidad_nuevos = cantidad_nuevos
-                    mejor_costo_marginal = costo_marginal
-                    mejor_interaccion = candidata
-                    mejores_riesgos_nuevos = nuevos
-                elif abs(ratio - mejor_ratio) < 1e-9:
+                if abs(ratio - mejor_ratio) <= 1e-9:
                     if cantidad_nuevos > mejor_cantidad_nuevos:
                         mejor_ratio = ratio
                         mejor_cantidad_nuevos = cantidad_nuevos
@@ -110,6 +118,12 @@ def seleccionar_cobertura_ponderada(
                             mejor_costo_marginal = costo_marginal
                             mejor_interaccion = candidata
                             mejores_riesgos_nuevos = nuevos
+                elif ratio < mejor_ratio:
+                    mejor_ratio = ratio
+                    mejor_cantidad_nuevos = cantidad_nuevos
+                    mejor_costo_marginal = costo_marginal
+                    mejor_interaccion = candidata
+                    mejores_riesgos_nuevos = nuevos
 
         # Si no hay interacción que aporte nuevos riesgos, finalizar
         if mejor_interaccion is None or mejor_cantidad_nuevos <= 0:
@@ -177,4 +191,7 @@ def seleccionar_cobertura_ponderada(
         es_cobertura_completa = es_completa,
         riesgos_huerfanos_no_cubiertos = sorted(list(riesgos_pendientes)),
         traza_paso_a_paso = traza_pasos,
+        tamano_max_conjunto_d = d_max,
+        cota_armonica_Hd = cota_hd,
+        cota_armonica_Hr = cota_hr,
     )

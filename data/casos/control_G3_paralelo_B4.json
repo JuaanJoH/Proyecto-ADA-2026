@@ -1,0 +1,61 @@
+{
+  "id_caso": "control_G3_paralelo_B4",
+  "descripcion": "Caso de control Guia Segunda Entrega G3 (Paralelo sin cruce A->B, A->C, B->D, C->D con B=4: heuristica {B} duracion 35 vs optimo {C} duracion 28)",
+  "parametros": {
+    "variante": "paralelo_sin_cruce",
+    "numero_etapas": 4,
+    "presupuesto_aceleracion_B": 4,
+    "numero_categorias_riesgo": 1
+  },
+  "flujo": [
+    { "origen": "A", "destino": "B" },
+    { "origen": "A", "destino": "C" },
+    { "origen": "B", "destino": "D" },
+    { "origen": "C", "destino": "D" }
+  ],
+  "categorias_riesgo": [
+    { "id": "R1", "categoria": "r1", "importancia": 1 }
+  ],
+  "etapas": [
+    {
+      "id": "A",
+      "nombre": "Etapa_A",
+      "duracion_normal": 5,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 4,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "B",
+      "nombre": "Etapa_B",
+      "duracion_normal": 13,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 8,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "C",
+      "nombre": "Etapa_C",
+      "duracion_normal": 20,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 7,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "D",
+      "nombre": "Etapa_D",
+      "duracion_normal": 10,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 4,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    }
+  ]
+}

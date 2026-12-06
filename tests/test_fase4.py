@@ -90,6 +90,7 @@ class TestFase4(unittest.TestCase):
 
         exp5 = datos["experimento_5_verificacion_Hr"]
         self.assertEqual(exp5["violaciones_cota_cardinal"], 0)
+        self.assertEqual(exp5["violaciones_cota_Hd"], 0)
         self.assertEqual(exp5["violaciones_cota_chvatal"], 0)
         self.assertEqual(exp5["violaciones_cota_importancia"], 0)
 

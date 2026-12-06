@@ -20,6 +20,9 @@ def seleccionar_cobertura_voraz(
         - r: número de categorías de riesgo (|U|).
     """
     universo_set = set(str(r) for r in universo_riesgos)
+    d_max = max((len(it.riesgos_cubiertos & universo_set) for it in interacciones), default=0)
+    cota_hd = round(sum(1.0 / i for i in range(1, d_max + 1)), 6)
+    cota_hr = round(sum(1.0 / i for i in range(1, len(universo_set) + 1)), 6)
 
     # Comprobación global de factibilidad ANTES del bucle principal: union_j S_j == U
     alcanzables: Set[str] = set()
@@ -38,6 +41,9 @@ def seleccionar_cobertura_voraz(
             es_cobertura_completa=False,
             riesgos_huerfanos_no_cubiertos=huerfanos_globales,
             traza_paso_a_paso=[],
+            tamano_max_conjunto_d=d_max,
+            cota_armonica_Hd=cota_hd,
+            cota_armonica_Hr=cota_hr,
         )
 
     riesgos_pendientes = set(universo_set)
@@ -145,4 +151,7 @@ def seleccionar_cobertura_voraz(
         es_cobertura_completa = es_completa,
         riesgos_huerfanos_no_cubiertos = sorted(list(riesgos_pendientes)),
         traza_paso_a_paso = traza_pasos,
+        tamano_max_conjunto_d = d_max,
+        cota_armonica_Hd = cota_hd,
+        cota_armonica_Hr = cota_hr,
     )

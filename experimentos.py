@@ -44,16 +44,19 @@ def _formatear_resumen_markdown(datos: Dict[str, Any], rutas_figuras: list[Path]
         "| :--- | :--- | :---: | :---: |",
         f"| DP Mochila 0/1 vs. $n$ ($B$ fijo) | $\\Theta(n \\cdot B)$ | **{exp1['serie_vs_n']['ajuste_teorico']['r2']:.4f}** | `{exp1['serie_vs_n']['ajuste_teorico']['constante_c']:.3e}` |",
         f"| DP Mochila 0/1 vs. $B = 2^k$ ($n$ fijo) | $\\Theta(n \\cdot 2^k)$ | **{exp1['serie_pseudo_polinomial_B']['ajuste_teorico']['r2']:.4f}** | `{exp1['serie_pseudo_polinomial_B']['ajuste_teorico']['constante_c']:.3e}` |",
-        f"| Auditoría Voraz Estándar (peor caso vs. $r$) | $\\mathcal{{O}}(n_{{aud}} \\cdot r^2)$ | **{exp2['serie_peor_caso_vs_r']['ajuste_voraz_estandar']['r2']:.4f}** | `{exp2['serie_peor_caso_vs_r']['ajuste_voraz_estandar']['coef_nr2']:.3e}` |",
-        f"| Auditoría por Importancia (peor caso vs. $r$) | $\\mathcal{{O}}(n_{{aud}} \\cdot r^2)$ | **{exp2['serie_peor_caso_vs_r']['ajuste_voraz_importancia']['r2']:.4f}** | `{exp2['serie_peor_caso_vs_r']['ajuste_voraz_importancia']['coef_nr2']:.3e}` |",
-        f"| Ruta Crítica CPM en DAG vs. $(n + m)$ | $\\Theta(n + m)$ | **{exp3['ajuste_teorico']['r2']:.4f}** | `{exp3['ajuste_teorico']['constante_c']:.3e}` |",
-        f"| Aceleración Voraz en DAG | $\\mathcal{{O}}(k \\cdot n(n+m))$ | **{exp4['aceleracion_dag_voraz']['ajuste_teorico']['r2']:.4f}** | `{exp4['aceleracion_dag_voraz']['ajuste_teorico']['constante_c']:.3e}` |",
+        f"| Auditoría Voraz Estándar (peor caso vs. $r$) | $\\mathcal{{O}}(n_{{aud}} \\cdot r^2)$ | **{exp2['serie_peor_caso_vs_r']['ajuste_voraz_estandar']['r2']:.4f}** | `{(exp2['serie_peor_caso_vs_r']['ajuste_voraz_estandar']['coef_nr2'] or exp2['serie_peor_caso_vs_r']['ajuste_voraz_estandar']['coef_nr']):.3e}` |",
+        f"| Pieza 1 — Auditoría Ponderada Chvátal (vs. $r$) | $\\mathcal{{O}}(n_{{aud}} \\cdot r^2)$ | **{exp2['serie_peor_caso_vs_r']['ajuste_voraz_ponderado']['r2']:.4f}** | `{(exp2['serie_peor_caso_vs_r']['ajuste_voraz_ponderado']['coef_nr2'] or exp2['serie_peor_caso_vs_r']['ajuste_voraz_ponderado']['coef_nr']):.3e}` |",
+        f"| Auditoría por Importancia (vs. $r$) | $\\mathcal{{O}}(n_{{aud}} \\cdot r^2)$ | **{exp2['serie_peor_caso_vs_r']['ajuste_voraz_importancia']['r2']:.4f}** | `{(exp2['serie_peor_caso_vs_r']['ajuste_voraz_importancia']['coef_nr2'] or exp2['serie_peor_caso_vs_r']['ajuste_voraz_importancia']['coef_nr']):.3e}` |",
+        f"| Pieza 3a — Ruta Crítica CPM en DAG vs. $(n + m)$ | $\\Theta(n + m)$ | **{exp3['ajuste_teorico']['r2']:.4f}** | `{exp3['ajuste_teorico']['constante_c']:.3e}` |",
+        f"| Pieza 3b — Heurística Voraz en DAG | $\\mathcal{{O}}(n \\log n + n + m)$ | **{exp4['aceleracion_dag_voraz']['ajuste_teorico']['r2']:.4f}** | `{exp4['aceleracion_dag_voraz']['ajuste_teorico']['constante_c']:.3e}` |",
+        f"| Pieza 2 — Presupuesto Único (Cobertura Mín. + DP) | $\\mathcal{{O}}(T_{{aud}} + n B)$ | **{exp4['optimizacion_conjunta_exacta']['ajuste_teorico']['r2']:.4f}** | `{exp4['optimizacion_conjunta_exacta']['ajuste_teorico']['coef_nr2']:.3e}` |",
         f"| Optimización Conjunta Heurística | $\\mathcal{{O}}(n_{{aud}} r^2 + n B_{{conj}})$ | **{exp4['optimizacion_conjunta_heuristica']['ajuste_teorico']['r2']:.4f}** | `{exp4['optimizacion_conjunta_heuristica']['ajuste_teorico']['constante_c']:.3e}` |",
         "",
         "## 2. Verificación Empírica de Cotas Armónicas frente al Óptimo Exacto ($OPT$)",
         "",
         f"- **Total de instancias verificadas contra Branch & Bound exacto:** `{exp5['total_instancias_verificadas']}`",
         f"- **Violaciones a $|Voraz| \\le H_r \\cdot OPT_{{card}}$:** `{exp5['violaciones_cota_cardinal']}`",
+        f"- **Violaciones a $Costo(Chvátal) \\le H(d) \\cdot OPT_{{costo}}$:** `{exp5['violaciones_cota_Hd']}`",
         f"- **Violaciones a $Costo(Chvátal) \\le H_r \\cdot OPT_{{costo}}$:** `{exp5['violaciones_cota_chvatal']}`",
         f"- **Violaciones a $Costo(Voraz_{{imp}}) \\le (1 + \\ln(P/p_{{\\min}})) \\cdot OPT_{{costo}}$:** `{exp5['violaciones_cota_importancia']}`",
         "",
@@ -160,18 +163,21 @@ def main() -> None:
 
     exp5 = resultados["experimento_5_verificacion_Hr"]
     print("\n [RESUMEN DE AJUSTES TEÓRICOS R^2]")
-    print(f"   - DP Mochila vs n (Theta(n*B)):            R^2 = {resultados['experimento_1_dp_mochila']['serie_vs_n']['ajuste_teorico']['r2']:.4f}")
-    print(f"   - DP Mochila vs B=2^k (Pseudo-polinomial): R^2 = {resultados['experimento_1_dp_mochila']['serie_pseudo_polinomial_B']['ajuste_teorico']['r2']:.4f}")
-    print(f"   - Voraz Estándar peor caso (O(n*r^2)):     R^2 = {resultados['experimento_2_auditoria_voraz']['serie_peor_caso_vs_r']['ajuste_voraz_estandar']['r2']:.4f}")
-    print(f"   - Ruta Crítica CPM en DAG (Theta(n+m)):    R^2 = {resultados['experimento_3_cpm_dag']['ajuste_teorico']['r2']:.4f}")
-    print(f"   - Aceleración Voraz en DAG:                R^2 = {resultados['experimento_4_dag_y_conjunta']['aceleracion_dag_voraz']['ajuste_teorico']['r2']:.4f}")
-    print(f"   - Optimización Conjunta Heurística:        R^2 = {resultados['experimento_4_dag_y_conjunta']['optimizacion_conjunta_heuristica']['ajuste_teorico']['r2']:.4f}")
+    print(f"   - DP Mochila vs n (Theta(n*B)):              R^2 = {resultados['experimento_1_dp_mochila']['serie_vs_n']['ajuste_teorico']['r2']:.4f}")
+    print(f"   - DP Mochila vs B=2^k (Pseudo-polinomial):   R^2 = {resultados['experimento_1_dp_mochila']['serie_pseudo_polinomial_B']['ajuste_teorico']['r2']:.4f}")
+    print(f"   - Voraz Estándar peor caso (O(n*r^2)):       R^2 = {resultados['experimento_2_auditoria_voraz']['serie_peor_caso_vs_r']['ajuste_voraz_estandar']['r2']:.4f}")
+    print(f"   - Pieza 1 — Ponderada Chvátal (O(n*r^2)):    R^2 = {resultados['experimento_2_auditoria_voraz']['serie_peor_caso_vs_r']['ajuste_voraz_ponderado']['r2']:.4f}")
+    print(f"   - Pieza 3a — Ruta Crítica CPM (Theta(n+m)):  R^2 = {resultados['experimento_3_cpm_dag']['ajuste_teorico']['r2']:.4f}")
+    print(f"   - Pieza 3b — Heurística Voraz en DAG:        R^2 = {resultados['experimento_4_dag_y_conjunta']['aceleracion_dag_voraz']['ajuste_teorico']['r2']:.4f}")
+    print(f"   - Pieza 2 — Presupuesto Único (Exacto+DP):   R^2 = {resultados['experimento_4_dag_y_conjunta']['optimizacion_conjunta_exacta']['ajuste_teorico']['r2']:.4f}")
+    print(f"   - Optimización Conjunta Heurística:          R^2 = {resultados['experimento_4_dag_y_conjunta']['optimizacion_conjunta_heuristica']['ajuste_teorico']['r2']:.4f}")
 
-    print("\n [VERIFICACIÓN EMPÍRICA DE COTAS ARMÓNICAS H_r FRENTE A OPT]")
+    print("\n [VERIFICACIÓN EMPÍRICA DE COTAS ARMÓNICAS H(d) Y H_r FRENTE A OPT]")
     print(f"   - Instancias contrastadas con Branch & Bound exacto: {exp5['total_instancias_verificadas']}")
     print(
         f"   - Violaciones observadas: cardinal={exp5['violaciones_cota_cardinal']}, "
-        f"Chvátal={exp5['violaciones_cota_chvatal']}, importancia={exp5['violaciones_cota_importancia']}"
+        f"H(d)={exp5['violaciones_cota_Hd']}, Chvátal_Hr={exp5['violaciones_cota_chvatal']}, "
+        f"importancia={exp5['violaciones_cota_importancia']}"
     )
 
     print(f"\n [ARTEFACTOS GENERADOS EN {cron_total['segundos']:.2f} s]")

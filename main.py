@@ -14,6 +14,7 @@ from src.algorithms.ruta_critica_dag import calcular_ruta_critica
 from src.algorithms.aceleracion_dag import (
     acelerar_dag,
     acelerar_dag_voraz,
+    acelerar_dag_voraz_ruta_critica,
     acelerar_dag_exacto,
 )
 from src.algorithms.auditoria_importancia import seleccionar_cobertura_por_importancia
@@ -91,20 +92,30 @@ def procesar_caso(
     if metodo_dag == "todos":
         with medir_tiempo() as timer_dag_voraz:
             res_dag_voraz = acelerar_dag_voraz(caso.grafo, caso.presupuesto_aceleracion)
+        with medir_tiempo() as timer_dag_vcrit:
+            res_dag_vcrit = acelerar_dag_voraz_ruta_critica(
+                caso.grafo, caso.presupuesto_aceleracion
+            )
         with medir_tiempo() as timer_dag_exacto:
-            res_dag_exacto = acelerar_dag_exacto(
+            res_dag_exacto = acelerar_dag(
                 caso.grafo,
                 caso.presupuesto_aceleracion,
-                limite_nodos=limite_bb,
-                cota_inicial=res_dag_voraz,
+                metodo="exacto",
+                limite_nodos_bb=limite_bb,
             )
-        tiempo_acel_dag = timer_dag_voraz["segundos"] + timer_dag_exacto["segundos"]
+        tiempo_acel_dag = (
+            timer_dag_voraz["segundos"]
+            + timer_dag_vcrit["segundos"]
+            + timer_dag_exacto["segundos"]
+        )
         resultado_acel_dag = res_dag_exacto if res_dag_exacto.es_optimo_certificado else res_dag_voraz
         comparativa_dag = {
             "voraz": res_dag_voraz.a_diccionario(),
-            "exacto_bb": res_dag_exacto.a_diccionario(),
+            "voraz_ruta_critica": res_dag_vcrit.a_diccionario(),
+            "exacto": res_dag_exacto.a_diccionario(),
             "tiempo_voraz_segundos": round(timer_dag_voraz["segundos"], 8),
-            "tiempo_exacto_bb_segundos": round(timer_dag_exacto["segundos"], 8),
+            "tiempo_voraz_ruta_critica_segundos": round(timer_dag_vcrit["segundos"], 8),
+            "tiempo_exacto_segundos": round(timer_dag_exacto["segundos"], 8),
         }
     else:
         with medir_tiempo() as timer_dag:
@@ -154,6 +165,7 @@ def procesar_caso(
                 if resultado_imp.es_cobertura_completa
                 else None
             )
+            cota_hd = resultado_ponderada.cota_armonica_Hd
             cota_hr = resultado_imp.cota_armonica_clasica_Hr
             cota_imp = resultado_imp.cota_armonica_importancia_continua
             payload_aud_exacta["comparativa_cotas"] = {
@@ -163,6 +175,11 @@ def procesar_caso(
                     round(resultado_ponderada.costo_total - opt_c, 6)
                     if resultado_ponderada.es_cobertura_completa
                     else None
+                ),
+                "tamano_max_conjunto_d": resultado_ponderada.tamano_max_conjunto_d,
+                "cota_Hd": round(cota_hd, 6),
+                "cumple_cota_Hd": (
+                    bool(ratio_pond <= cota_hd + 1e-9) if ratio_pond is not None else None
                 ),
                 "cota_Hr": round(cota_hr, 6),
                 "cumple_cota_Hr": (
@@ -244,9 +261,14 @@ def procesar_caso(
     print(f"     - Cobertura Completa del Universo: {'SÍ' if resultado_voraz.es_cobertura_completa else 'NO'}")
     print(f"     - Tiempo de cómputo Voraz: {tiempo_voraz*1000:.4f} ms")
 
-    print("\n [3] RESULTADOS AUDITORÍA VORAZ PONDERADA POR COSTO (CHVÁTAL 1979):")
+    print("\n [3] RESULTADOS AUDITORÍA VORAZ PONDERADA POR COSTO (CHVÁTAL 1979 — PIEZA 1):")
     print(f"     - Interacciones Seleccionadas ({resultado_ponderada.cardinalidad_cobertura}): {resultado_ponderada.interacciones_seleccionadas}")
     print(f"     - Costo Total Resultante (heurístico): {resultado_ponderada.costo_total:.2f}")
+    print(
+        f"     - Cota armónica H(d) con d = {resultado_ponderada.tamano_max_conjunto_d}: "
+        f"H({resultado_ponderada.tamano_max_conjunto_d}) = {resultado_ponderada.cota_armonica_Hd:.4f} "
+        f"(H_r = {resultado_ponderada.cota_armonica_Hr:.4f})"
+    )
     print(f"     - Cobertura Completa del Universo: {'SÍ' if resultado_ponderada.es_cobertura_completa else 'NO'}")
     print(f"     - Tiempo de cómputo Ponderada: {tiempo_ponderada*1000:.4f} ms")
 
@@ -283,11 +305,18 @@ def procesar_caso(
     print(f"     - Etapas Aceleradas ({len(resultado_acel_dag.etapas_aceleradas)}): {resultado_acel_dag.etapas_aceleradas}")
     print(f"     - Camino Crítico Final: {' -> '.join(resultado_acel_dag.camino_critico_final)}")
     if comparativa_dag:
+        v_sel = comparativa_dag["voraz"]["etapas_aceleradas"]
         v_fin = comparativa_dag["voraz"]["duracion_critica_final"]
         v_cost = comparativa_dag["voraz"]["presupuesto_usado"]
-        e_fin = comparativa_dag["exacto_bb"]["duracion_critica_final"]
-        e_cost = comparativa_dag["exacto_bb"]["presupuesto_usado"]
-        print(f"     - Comparativa DAG: Voraz = {v_fin} u (costo {v_cost}) vs. Exacto B&B = {e_fin} u (costo {e_cost})")
+        vc_sel = comparativa_dag["voraz_ruta_critica"]["etapas_aceleradas"]
+        vc_fin = comparativa_dag["voraz_ruta_critica"]["duracion_critica_final"]
+        vc_cost = comparativa_dag["voraz_ruta_critica"]["presupuesto_usado"]
+        e_sel = comparativa_dag["exacto"]["etapas_aceleradas"]
+        e_fin = comparativa_dag["exacto"]["duracion_critica_final"]
+        e_cost = comparativa_dag["exacto"]["presupuesto_usado"]
+        print(f"     - Heurística Voraz (d_i/c_i): {v_sel} -> duración {v_fin} u (costo {v_cost})")
+        print(f"     - Voraz sobre Ruta Crítica:   {vc_sel} -> duración {vc_fin} u (costo {vc_cost})")
+        print(f"     - Óptimo Exacto:              {e_sel} -> duración {e_fin} u (costo {e_cost})")
     print(f"     - Tiempo de cómputo Aceleración DAG: {tiempo_acel_dag*1000:.4f} ms")
 
     print("\n [7] AUDITORÍA PONDERADA POR IMPORTANCIA DE RIESGOS (VARIANTE 1):")
@@ -312,8 +341,8 @@ def procesar_caso(
         if comp and comp.get("ratio_ponderada_vs_opt") is not None:
             print(
                 f"     - Voraz Ponderada vs. OPT: {resultado_ponderada.costo_total:.2f} / {rae.costo_total:.2f} "
-                f"= {comp['ratio_ponderada_vs_opt']:.4f} (exceso: {comp['exceso_ponderada']:.2f}) "
-                f"<= H_r ({comp['cota_Hr']:.3f}) [{'CUMPLE' if comp['cumple_cota_Hr'] else 'EXCEDE'}]"
+                f"= {comp['ratio_ponderada_vs_opt']:.4f} <= H(d={comp['tamano_max_conjunto_d']}) = {comp['cota_Hd']:.4f} "
+                f"[{'CUMPLE' if comp['cumple_cota_Hd'] else 'EXCEDE'}]"
             )
         print(f"     - Tiempo de cómputo Auditoría Exacta: {tiempo_aud_exacta*1000:.4f} ms")
 
@@ -325,12 +354,24 @@ def procesar_caso(
             print(f"     - Auditoría: costo {rc.costo_auditoria:.2f} -> {rc.interacciones_auditadas}")
             print(f"     - Aceleración: costo {rc.costo_aceleracion} -> {rc.etapas_aceleradas}")
             print(f"     - Gasto total: {rc.costo_conjunto_usado:.2f} / {rc.presupuesto_conjunto_disponible} (remanente {rc.presupuesto_conjunto_remanente:.2f})")
-            print(f"     - Duración crítica: {rc.duracion_original} -> {rc.duracion_final} (ahorro {rc.ahorro_tiempo})")
+            print(f"     - Duración crítica: {rc.duracion_original} -> {rc.duracion_final} (reducción lograda: {rc.ahorro_tiempo})")
+            if rc.perdida_reduccion_voraz_ponderado is not None:
+                print(
+                    f"     - Pérdida de reducción si audita el voraz (última fila DP): "
+                    f"{rc.perdida_reduccion_voraz_ponderado} u (voraz ponderado) | "
+                    f"{rc.perdida_reduccion_voraz_estandar} u (voraz estándar)"
+                )
         print(f"     - Decisión: {rc.motivo_decision}")
         for rep in rc.comparativa_repartos:
+            perd_txt = (
+                f" pérdida_red={rep.perdida_reduccion_tiempo_vs_optimo:>2}"
+                if rep.perdida_reduccion_tiempo_vs_optimo is not None
+                else ""
+            )
             print(
                 f"       · {rep.estrategia_auditoria:<26} audit={rep.costo_auditoria:>6.2f} "
-                f"b_acel={rep.presupuesto_aceleracion_disponible:>3} M={rep.duracion_critica_final:>4} "
+                f"b_acel={rep.presupuesto_aceleracion_disponible:>3} red={rep.ahorro_tiempo:>3} "
+                f"M={rep.duracion_critica_final:>4}{perd_txt} "
                 f"[{'factible' if rep.factible else 'infactible'}]"
             )
         print(f"     - Tiempo de cómputo Conjunta: {tiempo_conjunto*1000:.4f} ms")
@@ -409,9 +450,9 @@ def main() -> None:
     parser.add_argument(
         "--metodo-dag",
         type=str,
-        choices=["auto", "voraz", "exacto", "bb", "todos"],
+        choices=["auto", "voraz", "voraz_critico", "exacto", "bb", "todos"],
         default="auto",
-        help="Estrategia para acelerar el flujo en DAG: auto, voraz, exacto, bb o todos (default: auto).",
+        help="Estrategia para acelerar el flujo en DAG: auto, voraz, voraz_critico, exacto, bb o todos (default: auto).",
     )
     parser.add_argument(
         "--limite-bb",

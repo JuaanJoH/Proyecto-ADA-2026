@@ -1,24 +1,19 @@
 """
-Variante 2: optimización conjunta de aceleración y auditoría bajo un presupuesto único.
+Variante 2: un solo presupuesto B para auditar y acelerar (optimización conjunta).
 
 Problema:
-    min_{X ⊆ V, Y ⊆ I} M(X)   s.a.   ∪_{j in Y} S_j = U   y   sum_{i in X} c_i + sum_{j in Y} w_j <= B_conj
+    min_{X ⊆ V, Y ⊆ I} M(X)   s.a.   ∪_{j in Y} S_j = U   y   sum_{i in X} c_i + sum_{j in Y} w_j <= B
     (opcional: sum_{i in X} c_i <= tope_aceleracion).
 
 Propiedad clave (monotonía): M*(b), la duración crítica mínima con presupuesto de aceleración b,
-es no creciente en b. Dada una cobertura Y, lo mejor es gastar b(Y) = floor(B_conj - w(Y))
-(recortado por el tope). Por tanto la cobertura de MÍNIMO COSTO maximiza b y es óptima:
-el problema conjunto se reduce a  Y* = Set Cover de costo mínimo (con tope B_conj)  +
-X* = aceleración óptima con b* = floor(B_conj - w(Y*)).
+es no creciente en b. Dada una cobertura Y, el presupuesto restante para acelerar es
+b(Y) = floor(B - w(Y)). Por tanto la cobertura de COSTO MÍNIMO Y* maximiza b* = floor(B - w(Y*))
+y alcanza el óptimo global conjunto.
 
-Modos:
-    exacto:     Y* por Branch & Bound; X* por DP Θ(n·b) si el flujo es cadena, o Branch & Bound en DAG.
-                Certifica el óptimo global si ambos subproblemas terminan sin agotar límites.
-    heuristico: tres voraces (cardinal, Chvátal, importancia) con poda de redundancia; en cadena una única
-                tabla DP hasta el mayor remanente da el ahorro de cada reparto en O(1):
-                T = O(n_aud·r² + n·B_conj); en DAG usa el voraz de ruta crítica:
-                T = O(n_aud·r² + n²(n+m)).
-    auto:       exacto si r <= 18, heurístico en otro caso.
+Con la última fila de la programación dinámica (DP[n][0..b*]), se consulta en O(1) la reducción
+de tiempo lograda tanto con b* como con el remanente b_voraz que deja la cobertura voraz,
+reportando exactamente cuánta reducción de tiempo se pierde si la cobertura la hace el voraz:
+    Delta_reduccion = DP[n][b*] - DP[n][b_voraz].
 """
 
 import math
@@ -33,10 +28,7 @@ from src.models.resultado_optimizacion_conjunta import (
 from src.algorithms.aceleracion_dag import acelerar_dag, acelerar_dag_voraz
 from src.algorithms.aceleracion_dp import construir_tabla_dp, reconstruir_solucion_optima
 from src.algorithms.auditoria_exacta import seleccionar_cobertura_exacta
-from src.algorithms.auditoria_importancia import (
-    podar_cobertura_redundante,
-    seleccionar_cobertura_por_importancia,
-)
+from src.algorithms.auditoria_importancia import seleccionar_cobertura_por_importancia
 from src.algorithms.auditoria_ponderada import seleccionar_cobertura_ponderada
 from src.algorithms.auditoria_voraz import seleccionar_cobertura_voraz
 from src.algorithms.ruta_critica_dag import calcular_ruta_critica
@@ -82,59 +74,80 @@ def optimizar_flujo_y_auditoria_conjunta(
             b = min(b, tope_aceleracion)
         return max(b, 0)
 
-    # ---------- Candidatos de auditoría por voraces (heurístico y comparativa) ----------
+    # ---------- Coberturas voraces puras (sin poda artificial) ----------
     def candidatos_voraces() -> List[Tuple[str, List[Interaccion], bool]]:
         salidas: List[Tuple[str, List[Interaccion], bool]] = []
-        r1 = seleccionar_cobertura_voraz(universo, caso.interacciones)
-        r2 = seleccionar_cobertura_ponderada(universo, caso.interacciones)
-        r3 = seleccionar_cobertura_por_importancia(universo, caso.interacciones, caso.importancias)
+        r_pond = seleccionar_cobertura_ponderada(universo, caso.interacciones)
+        r_est = seleccionar_cobertura_voraz(universo, caso.interacciones)
+        r_imp = seleccionar_cobertura_por_importancia(
+            universo, caso.interacciones, caso.importancias
+        )
         for nombre, res in (
-            ("voraz_estandar", r1),
-            ("voraz_costo_chvatal", r2),
-            ("voraz_importancia", r3),
+            ("voraz_ponderado_costo", r_pond),
+            ("voraz_estandar_cardinal", r_est),
+            ("voraz_importancia", r_imp),
         ):
             objs = [por_id[i] for i in res.interacciones_seleccionadas]
-            completa = res.es_cobertura_completa
-            if completa:
-                objs = podar_cobertura_redundante(universo, objs)
-            salidas.append((nombre + "+poda", objs, completa))
+            salidas.append((nombre, objs, res.es_cobertura_completa))
         return salidas
 
-    def evaluar_aceleracion_heuristica(
-        b: int, tabla: Optional[List[List[int]]]
-    ) -> Tuple[int, int, Optional[Any]]:
-        """(duracion_final, presupuesto_usado, resultado_o_None) para un remanente b."""
-        if es_cadena and tabla is not None:
-            vector, _, usado = reconstruir_solucion_optima(grafo.etapas, b, tabla)
-            return duracion_original - tabla[grafo.n][b], usado, None
-        res = acelerar_dag_voraz(grafo, b)
-        return res.duracion_critica_final, res.presupuesto_usado, res
-
-    def evaluar_candidatos() -> List[Dict[str, Any]]:
-        cands = candidatos_voraces()
+    def evaluar_con_tabla(
+        cands_raw: List[Tuple[str, List[Interaccion], bool]],
+        tabla_compartida: Optional[List[List[int]]] = None,
+        usar_exacto_dag: bool = False,
+    ) -> Tuple[List[Dict[str, Any]], Optional[List[List[int]]]]:
         info: List[Dict[str, Any]] = []
-        for nombre, objs, completa in cands:
+        for nombre, objs, completa in cands_raw:
             costo_aud = round(sum(it.costo for it in objs), 6)
             factible = completa and costo_aud <= b_conj + EPS
             info.append(
                 {
-                    "nombre": nombre, "objs": objs, "costo_aud": costo_aud,
-                    "factible": factible, "b": remanente(costo_aud) if factible else 0,
+                    "nombre": nombre,
+                    "objs": objs,
+                    "costo_aud": costo_aud,
+                    "factible": factible,
+                    "b": remanente(costo_aud) if factible else 0,
                 }
             )
-        tabla = None
-        if es_cadena:
-            cap = max([c["b"] for c in info if c["factible"]], default=0)
-            tabla = construir_tabla_dp(grafo.etapas, cap)  # una sola tabla, consultas O(1)
-        for c in info:
-            if c["factible"]:
-                dur, usado, res = evaluar_aceleracion_heuristica(c["b"], tabla)
-            else:
-                dur, usado, res = duracion_original, 0, None
-            c.update(duracion=dur, usado=usado, res=res)
-        return info
 
-    def a_reparto(c: Dict[str, Any]) -> EvaluacionRepartoConjunto:
+        tabla = tabla_compartida
+        if es_cadena and tabla is None:
+            cap = max([c["b"] for c in info if c["factible"]], default=0)
+            tabla = construir_tabla_dp(grafo.etapas, cap)
+
+        for c in info:
+            if not c["factible"]:
+                c.update(duracion=duracion_original, ahorro=0, usado=0, etapas=[], res=None)
+                continue
+            b_disp = c["b"]
+            if es_cadena and tabla is not None:
+                ahorro = tabla[grafo.n][b_disp]  # Lectura O(1) en la última fila de la DP
+                vec, _, usado = reconstruir_solucion_optima(grafo.etapas, b_disp, tabla)
+                etapas_sel = [grafo.ids_etapas[idx] for idx, bit in enumerate(vec) if bit == 1]
+                c.update(
+                    duracion=duracion_original - ahorro,
+                    ahorro=ahorro,
+                    usado=usado,
+                    etapas=etapas_sel,
+                    res=None,
+                )
+            else:
+                res_dag = (
+                    acelerar_dag(grafo, b_disp, metodo="exacto", limite_nodos_bb=limite_nodos_bb)
+                    if usar_exacto_dag
+                    else acelerar_dag_voraz(grafo, b_disp)
+                )
+                c.update(
+                    duracion=res_dag.duracion_critica_final,
+                    ahorro=duracion_original - res_dag.duracion_critica_final,
+                    usado=res_dag.presupuesto_usado,
+                    etapas=list(res_dag.etapas_aceleradas),
+                    res=res_dag,
+                )
+        return info, tabla
+
+    def a_reparto(c: Dict[str, Any], ahorro_ref: Optional[int] = None) -> EvaluacionRepartoConjunto:
+        perdida = (ahorro_ref - c["ahorro"]) if ahorro_ref is not None else None
         return EvaluacionRepartoConjunto(
             estrategia_auditoria=c["nombre"],
             costo_auditoria=c["costo_aud"],
@@ -142,31 +155,50 @@ def optimizar_flujo_y_auditoria_conjunta(
             presupuesto_aceleracion_usado=c["usado"],
             costo_conjunto_total=round(c["costo_aud"] + c["usado"], 6),
             duracion_critica_final=c["duracion"],
-            ahorro_tiempo=duracion_original - c["duracion"],
+            ahorro_tiempo=c["ahorro"],
             factible=c["factible"],
+            perdida_reduccion_tiempo_vs_optimo=perdida,
+            interacciones_seleccionadas=[it.id for it in c["objs"]],
+            etapas_aceleradas=list(c["etapas"]),
         )
 
-    def infactible(motivo: str, comparativa: List[EvaluacionRepartoConjunto],
-                   detalle_aud: Dict[str, Any], certificado: bool) -> ResultadoOptimizacionConjunta:
+    def infactible(
+        motivo: str,
+        comparativa: List[EvaluacionRepartoConjunto],
+        detalle_aud: Dict[str, Any],
+        certificado: bool,
+    ) -> ResultadoOptimizacionConjunta:
         return ResultadoOptimizacionConjunta(
-            metodo=f"conjunto_{modo}", es_factible=False, es_optimo_certificado=certificado,
-            presupuesto_conjunto_disponible=b_conj, tope_aceleracion=tope_aceleracion,
-            costo_auditoria=0.0, costo_aceleracion=0, costo_conjunto_usado=0.0,
-            presupuesto_conjunto_remanente=float(b_conj), duracion_original=duracion_original,
-            duracion_final=duracion_original, ahorro_tiempo=0, etapas_aceleradas=[],
-            interacciones_auditadas=[], es_cobertura_completa=False,
-            comparativa_repartos=comparativa, detalle_aceleracion={}, detalle_auditoria=detalle_aud,
+            metodo=f"conjunto_{modo}",
+            es_factible=False,
+            es_optimo_certificado=certificado,
+            presupuesto_conjunto_disponible=b_conj,
+            tope_aceleracion=tope_aceleracion,
+            costo_auditoria=0.0,
+            costo_aceleracion=0,
+            costo_conjunto_usado=0.0,
+            presupuesto_conjunto_remanente=float(b_conj),
+            duracion_original=duracion_original,
+            duracion_final=duracion_original,
+            ahorro_tiempo=0,
+            etapas_aceleradas=[],
+            interacciones_auditadas=[],
+            es_cobertura_completa=False,
+            comparativa_repartos=comparativa,
+            detalle_aceleracion={},
+            detalle_auditoria=detalle_aud,
             motivo_decision=motivo,
         )
 
     # =============================== MODO EXACTO ===============================
     if modo == "exacto":
         cobertura = seleccionar_cobertura_exacta(
-            universo, caso.interacciones, objetivo="costo", tope_costo=float(b_conj),
+            universo,
+            caso.interacciones,
+            objetivo="costo",
+            tope_costo=float(b_conj),
             limite_nodos=limite_nodos_bb,
         )
-        comparativa: List[EvaluacionRepartoConjunto] = []
-        info_h = evaluar_candidatos() if incluir_comparativa else []
 
         if not cobertura.es_factible:
             motivo = "No existe cobertura completa con costo <= presupuesto conjunto. " + cobertura.motivo
@@ -176,79 +208,142 @@ def optimizar_flujo_y_auditoria_conjunta(
                 )
                 if sin_tope.es_factible:
                     motivo += f" Costo mínimo de cobertura = {sin_tope.costo_total} > {b_conj}."
-            comparativa = [a_reparto(c) for c in info_h]
-            return infactible(motivo, comparativa, cobertura.a_diccionario(),
-                              cobertura.es_optimo_certificado)
+            info_h, _ = evaluar_con_tabla(candidatos_voraces()) if incluir_comparativa else ([], None)
+            comparativa_inf = [a_reparto(c) for c in info_h]
+            return infactible(
+                motivo, comparativa_inf, cobertura.a_diccionario(), cobertura.es_optimo_certificado
+            )
 
         costo_aud = cobertura.costo_total
-        b = remanente(costo_aud)
-        res_acel = acelerar_dag(grafo, b, metodo="exacto", limite_nodos_bb=limite_nodos_bb)
+        b_opt = remanente(costo_aud)
+
+        # Una única tabla DP en cadena hasta cap_dp = max(b_opt, b_voraces) para leer la última fila
+        tabla_unica: Optional[List[List[int]]] = None
+        ultima_fila: Optional[List[int]] = None
+        if es_cadena:
+            tabla_unica = construir_tabla_dp(grafo.etapas, b_opt)
+            ultima_fila = list(tabla_unica[grafo.n])
+
+        res_acel = acelerar_dag(grafo, b_opt, metodo="exacto", limite_nodos_bb=limite_nodos_bb)
+        ahorro_opt = duracion_original - res_acel.duracion_critica_final
         certificado = cobertura.es_optimo_certificado and res_acel.es_optimo_certificado
-        comparativa.append(
+
+        comparativa: List[EvaluacionRepartoConjunto] = [
             EvaluacionRepartoConjunto(
                 estrategia_auditoria="exacto_costo_minimo",
-                costo_auditoria=costo_aud, presupuesto_aceleracion_disponible=b,
+                costo_auditoria=costo_aud,
+                presupuesto_aceleracion_disponible=b_opt,
                 presupuesto_aceleracion_usado=res_acel.presupuesto_usado,
                 costo_conjunto_total=round(costo_aud + res_acel.presupuesto_usado, 6),
                 duracion_critica_final=res_acel.duracion_critica_final,
-                ahorro_tiempo=duracion_original - res_acel.duracion_critica_final, factible=True,
+                ahorro_tiempo=ahorro_opt,
+                factible=True,
+                perdida_reduccion_tiempo_vs_optimo=0,
+                interacciones_seleccionadas=list(cobertura.interacciones_seleccionadas),
+                etapas_aceleradas=list(res_acel.etapas_aceleradas),
             )
-        )
-        comparativa += [a_reparto(c) for c in info_h]
+        ]
+
+        perdida_pond: Optional[int] = None
+        perdida_est: Optional[int] = None
+        if incluir_comparativa:
+            info_h, _ = evaluar_con_tabla(
+                candidatos_voraces(),
+                tabla_compartida=tabla_unica,
+                usar_exacto_dag=True,
+            )
+            for c in info_h:
+                rep = a_reparto(c, ahorro_ref=ahorro_opt)
+                comparativa.append(rep)
+                if c["nombre"] == "voraz_ponderado_costo":
+                    perdida_pond = rep.perdida_reduccion_tiempo_vs_optimo
+                elif c["nombre"] == "voraz_estandar_cardinal":
+                    perdida_est = rep.perdida_reduccion_tiempo_vs_optimo
+
         usado_total = round(costo_aud + res_acel.presupuesto_usado, 6)
+        nota_perdida = ""
+        if perdida_pond is not None:
+            nota_perdida = (
+                f" Pérdida de reducción de tiempo si audita el voraz (leída en última fila DP): "
+                f"{perdida_pond} u (voraz ponderado) / {perdida_est} u (voraz estándar)."
+            )
         return ResultadoOptimizacionConjunta(
-            metodo="conjunto_exacto", es_factible=True, es_optimo_certificado=certificado,
-            presupuesto_conjunto_disponible=b_conj, tope_aceleracion=tope_aceleracion,
-            costo_auditoria=costo_aud, costo_aceleracion=res_acel.presupuesto_usado,
+            metodo="conjunto_exacto",
+            es_factible=True,
+            es_optimo_certificado=certificado,
+            presupuesto_conjunto_disponible=b_conj,
+            tope_aceleracion=tope_aceleracion,
+            costo_auditoria=costo_aud,
+            costo_aceleracion=res_acel.presupuesto_usado,
             costo_conjunto_usado=usado_total,
             presupuesto_conjunto_remanente=round(b_conj - usado_total, 6),
-            duracion_original=duracion_original, duracion_final=res_acel.duracion_critica_final,
-            ahorro_tiempo=duracion_original - res_acel.duracion_critica_final,
+            duracion_original=duracion_original,
+            duracion_final=res_acel.duracion_critica_final,
+            ahorro_tiempo=ahorro_opt,
             etapas_aceleradas=list(res_acel.etapas_aceleradas),
             interacciones_auditadas=list(cobertura.interacciones_seleccionadas),
-            es_cobertura_completa=True, comparativa_repartos=comparativa,
-            detalle_aceleracion=res_acel.a_diccionario(), detalle_auditoria=cobertura.a_diccionario(),
+            es_cobertura_completa=True,
+            comparativa_repartos=comparativa,
+            detalle_aceleracion=res_acel.a_diccionario(),
+            detalle_auditoria=cobertura.a_diccionario(),
             motivo_decision=(
-                f"Cobertura de costo mínimo {costo_aud} deja b = {b} para acelerar "
-                f"(M*(b) es monótona no creciente). Aceleración: {res_acel.metodo}."
+                f"Cobertura de costo mínimo {costo_aud} deja b* = {b_opt} para la mochila "
+                f"(ahorro óptimo = {ahorro_opt}).{nota_perdida}"
                 + ("" if certificado else " Optimalidad NO certificada (límite de nodos).")
             ),
+            ultima_fila_dp=ultima_fila,
+            perdida_reduccion_voraz_ponderado=perdida_pond,
+            perdida_reduccion_voraz_estandar=perdida_est,
         )
 
     # ============================== MODO HEURÍSTICO ==============================
-    info = evaluar_candidatos()
-    comparativa = [a_reparto(c) for c in info]
+    info, tabla_h = evaluar_con_tabla(candidatos_voraces())
     factibles = [c for c in info if c["factible"]]
     if not factibles:
+        comparativa_h = [a_reparto(c) for c in info]
         return infactible(
             "Ningún voraz produjo una cobertura completa dentro del presupuesto conjunto "
             "(no implica infactibilidad real; use metodo='exacto' para decidirlo).",
-            comparativa, {}, False,
+            comparativa_h,
+            {},
+            False,
         )
     mejor = min(factibles, key=lambda c: (c["duracion"], c["costo_aud"] + c["usado"], c["nombre"]))
+    mejor_ahorro = mejor["ahorro"]
+    comparativa_h = [a_reparto(c, ahorro_ref=mejor_ahorro) for c in info]
     res_acel = mejor["res"]
     if res_acel is None:
         res_acel = acelerar_dag(grafo, mejor["b"], metodo="auto")
     usado_total = round(mejor["costo_aud"] + res_acel.presupuesto_usado, 6)
     objs = mejor["objs"]
+    ultima_fila_h = list(tabla_h[grafo.n]) if (es_cadena and tabla_h is not None) else None
     return ResultadoOptimizacionConjunta(
-        metodo="conjunto_heuristico", es_factible=True, es_optimo_certificado=False,
-        presupuesto_conjunto_disponible=b_conj, tope_aceleracion=tope_aceleracion,
-        costo_auditoria=mejor["costo_aud"], costo_aceleracion=res_acel.presupuesto_usado,
+        metodo="conjunto_heuristico",
+        es_factible=True,
+        es_optimo_certificado=False,
+        presupuesto_conjunto_disponible=b_conj,
+        tope_aceleracion=tope_aceleracion,
+        costo_auditoria=mejor["costo_aud"],
+        costo_aceleracion=res_acel.presupuesto_usado,
         costo_conjunto_usado=usado_total,
         presupuesto_conjunto_remanente=round(b_conj - usado_total, 6),
-        duracion_original=duracion_original, duracion_final=res_acel.duracion_critica_final,
-        ahorro_tiempo=duracion_original - res_acel.duracion_critica_final,
+        duracion_original=duracion_original,
+        duracion_final=res_acel.duracion_critica_final,
+        ahorro_tiempo=mejor_ahorro,
         etapas_aceleradas=list(res_acel.etapas_aceleradas),
-        interacciones_auditadas=[it.id for it in objs], es_cobertura_completa=True,
-        comparativa_repartos=comparativa, detalle_aceleracion=res_acel.a_diccionario(),
+        interacciones_auditadas=[it.id for it in objs],
+        es_cobertura_completa=True,
+        comparativa_repartos=comparativa_h,
+        detalle_aceleracion=res_acel.a_diccionario(),
         detalle_auditoria={
-            "metodo": mejor["nombre"], "costo_total": mejor["costo_aud"],
+            "metodo": mejor["nombre"],
+            "costo_total": mejor["costo_aud"],
             "interacciones_seleccionadas": [it.id for it in objs],
             "detalle_interacciones": [it.a_diccionario() for it in objs],
         },
         motivo_decision=(
-            f"Mejor reparto entre {len(factibles)} cobertura(s) factible(s): '{mejor['nombre']}' "
-            f"(costo {mejor['costo_aud']}, remanente de aceleración {mejor['b']}). Sin garantía de óptimo."
+            f"Mejor reparto heurístico entre {len(factibles)} cobertura(s) factible(s): '{mejor['nombre']}' "
+            f"(costo {mejor['costo_aud']}, remanente {mejor['b']}). Sin garantía de óptimo."
         ),
+        ultima_fila_dp=ultima_fila_h,
     )

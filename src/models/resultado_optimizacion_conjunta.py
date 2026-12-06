@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 
@@ -14,6 +14,9 @@ class EvaluacionRepartoConjunto:
     duracion_critica_final: int
     ahorro_tiempo: int
     factible: bool
+    perdida_reduccion_tiempo_vs_optimo: Optional[int] = None
+    interacciones_seleccionadas: List[str] = field(default_factory=list)
+    etapas_aceleradas: List[str] = field(default_factory=list)
 
     def a_diccionario(self) -> Dict[str, Any]:
         return {
@@ -24,13 +27,16 @@ class EvaluacionRepartoConjunto:
             "costo_conjunto_total": self.costo_conjunto_total,
             "duracion_critica_final": self.duracion_critica_final,
             "ahorro_tiempo": self.ahorro_tiempo,
+            "perdida_reduccion_tiempo_vs_optimo": self.perdida_reduccion_tiempo_vs_optimo,
+            "interacciones_seleccionadas": list(self.interacciones_seleccionadas),
+            "etapas_aceleradas": list(self.etapas_aceleradas),
             "factible": self.factible,
         }
 
 
 @dataclass
 class ResultadoOptimizacionConjunta:
-    """Decisión simultánea (X, Y): etapas a acelerar y interacciones a auditar (Variante 2)."""
+    """Decisión simultánea (X, Y): etapas a acelerar e interacciones a auditar (Variante 2)."""
 
     metodo: str
     es_factible: bool
@@ -51,6 +57,9 @@ class ResultadoOptimizacionConjunta:
     detalle_aceleracion: Dict[str, Any]
     detalle_auditoria: Dict[str, Any]
     motivo_decision: str
+    ultima_fila_dp: Optional[List[int]] = None
+    perdida_reduccion_voraz_ponderado: Optional[int] = None
+    perdida_reduccion_voraz_estandar: Optional[int] = None
 
     def a_diccionario(self) -> Dict[str, Any]:
         return {
@@ -66,6 +75,9 @@ class ResultadoOptimizacionConjunta:
             "duracion_original": self.duracion_original,
             "duracion_final": self.duracion_final,
             "ahorro_tiempo": self.ahorro_tiempo,
+            "perdida_reduccion_voraz_ponderado": self.perdida_reduccion_voraz_ponderado,
+            "perdida_reduccion_voraz_estandar": self.perdida_reduccion_voraz_estandar,
+            "ultima_fila_dp": list(self.ultima_fila_dp) if self.ultima_fila_dp is not None else None,
             "etapas_aceleradas": list(self.etapas_aceleradas),
             "interacciones_auditadas": list(self.interacciones_auditadas),
             "es_cobertura_completa": self.es_cobertura_completa,
