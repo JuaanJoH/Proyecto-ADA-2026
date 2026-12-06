@@ -319,7 +319,7 @@ def main() -> None:
             pass
 
     parser = argparse.ArgumentParser(
-        description="Proyecto Semestral ADAG - Grupo 3 (Ruta): Optimización de Flujo en Serie/DAG y Auditoría."
+        description="Proyecto - Grupo 3 (Ruta): Optimización de Flujo en Serie/DAG y Auditoría."
     )
     parser.add_argument(
         "--input",

@@ -82,7 +82,7 @@ def main() -> None:
             pass
 
     parser = argparse.ArgumentParser(
-        description="Batería reproducible de validación experimental y gráficas (Entrega Final ADAG)."
+        description="Batería reproducible de validación experimental y gráficas (Entrega Final del Proyecto)."
     )
     parser.add_argument(
         "--seed",

@@ -1,5 +1,5 @@
 # Manual Técnico: Sistema de Optimización de Flujo en Serie/DAG y Auditoría
-## Proyecto Semestral ADAG — Grupo 3 (Ruta) | Entrega Final
+## Proyecto — Grupo 3 (Ruta) | Entrega Final
 **Integrantes:** Juan José Hernández Velásquez, Víctor Manuel Valencia Álvarez  
 **Repositorio:** `Proyecto-ADA-2026`
 
@@ -7,7 +7,7 @@
 
 ## 1. Resumen Ejecutivo y Alcance
 
-Este sistema implementa la solución integral, reproducible y validada experimentalmente para la **Entrega Final** del proyecto semestral de **Análisis y Diseño de Algoritmos (ADAG)**. Su alcance cubre el problema base y las tres variantes obligatorias:
+Este sistema implementa la solución integral, reproducible y validada experimentalmente para la **Entrega Final** del proyecto de **Análisis y Diseño de Algoritmos**. Su alcance cubre el problema base y las tres variantes obligatorias:
 
 1. **Parte 1 — Aceleración Óptima de Cadena en Serie:** Maximiza la reducción temporal bajo presupuesto entero $B$ mediante **Programación Dinámica (Mochila 0/1)** en tiempo exacto pseudo-polinomial $\Theta(n \cdot B)$.
 2. **Parte 2 — Cobertura de Auditoría (Set Cover):** Aproxima la cobertura mínima del universo de $r$ categorías de riesgo mediante **Voraz Estándar** y **Voraz Ponderado por Costo (Chvátal, 1979)** en $\mathcal{O}(n_{\text{aud}} \cdot r^2)$ con garantía armónica $H_r \le \ln r + 1$, complementados con un solucionador **exacto Branch & Bound** para certificar $OPT$.

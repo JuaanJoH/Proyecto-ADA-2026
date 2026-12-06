@@ -39,26 +39,56 @@
 
 \begin{document}
 
-\begin{center}
-  {\LARGE \textbf{Formalización Matemática, Demostraciones de NP-Dureza, Variantes en DAG y Validación Experimental}}\\[0.8em]
-  {\large Proyecto Semestral ADAG --- Grupo 3 (Ruta)}\\[0.3em]
-  {\large Entrega Final: Ruta Crítica con Aceleración bajo Presupuesto, Auditoría Ponderada y Optimización Conjunta}\\[1.2em]
-  \textbf{Grupo 3 (Ruta)}\\
-  Juan José Hernández Velásquez\\
-  Víctor Manuel Valencia Álvarez\\[0.6em]
-  Análisis y Diseño de Algoritmos (ADAG)\\
-  Facultad de Ingeniería --- Periodo 2026-2\\[0.6em]
-  5 de diciembre de 2026
-\end{center}
+\begin{titlepage}
+  \centering
+  \vspace*{2.5cm}
 
-\vspace{0.4em}
-\hrule
+  \rule{\textwidth}{0.8pt}\\[0.65cm]
+  {\LARGE \textbf{Formalización Matemática, Demostraciones de NP-Dureza, Variantes en DAG y Validación Experimental}}\\[0.55cm]
+  {\large Ruta Crítica con Aceleración bajo Presupuesto, Auditoría Ponderada y Optimización Conjunta}\\[0.45cm]
+  \rule{\textwidth}{0.8pt}\\[1.8cm]
+
+  {\large \textbf{Proyecto --- Grupo 3 (Ruta)}}\\[1.4cm]
+
+  {\normalsize \textbf{Integrantes}}\\[0.45em]
+  {\large Juan José Hernández Velásquez}\\[0.2em]
+  {\large Víctor Manuel Valencia Álvarez}\\[1.8cm]
+
+  \vfill
+
+  {\normalsize Análisis y Diseño de Algoritmos}\\[0.2em]
+  {\normalsize Ingeniería de Sistemas y Computación}\\[0.2em]
+  {\normalsize Facultad de Ingeniería e IA --- Universidad de Caldas}\\[0.2em]
+  {\normalsize 5 de diciembre de 2026}
+\end{titlepage}
+\setcounter{page}{2}
+
+\vspace*{0.5cm}
 \begin{abstract}
 \noindent
-Este informe técnico presenta la fundamentación matemática, algorítmica y experimental completa para la \textbf{Entrega Final} del Proyecto Semestral de Análisis y Diseño de Algoritmos (ADAG), incorporando la totalidad de las correcciones derivadas de la evaluación previa y las tres variantes obligatorias del enunciado. En primer lugar, se formaliza la \emph{Aceleración Óptima de una Cadena en Serie bajo Presupuesto} sobre el dominio general entero $t_i \ge 0$, $c_i \ge 0$ y $0 \le d_i \le t_i$, demostrando su NP-dureza mediante una reducción polinomial $\Theta(m)$ desde \emph{Mochila 0/1} con normalización explícita de instancias triviales, deduciendo paso a paso la complejidad exacta $T(n,B)=\Theta(n\cdot B)$ de la Programación Dinámica y justificando rigurosamente su carácter pseudo-polinomial $\Theta(n\cdot 2^k)$ en el tamaño en bits $k=\lfloor \log_2 \max(1,B)\rfloor + 1$. En segundo lugar, se modela la \emph{Cobertura de Auditoría Normativa} con verificación global previa de factibilidad $\bigcup_j S_j = U$, probando su NP-completitud desde \emph{Vertex Cover}, deduciendo $T(n_{\text{aud}},r)=\mathcal{O}(n_{\text{aud}}\cdot r^2)$ para los algoritmos voraces (cardinal y ponderado por costo de Chvátal) y resolviendo la \textbf{Variante 1} (categorías de riesgo con distinta importancia $p_k > 0$), para la cual se demuestra la cota armónica adaptada $\text{Costo}(\text{Voraz}_{\text{imp}}) \le (1 + \ln(P/p_{\min}))\,OPT$ (y $H_P\cdot OPT$ para pesos enteros). En tercer lugar, se desarrolla la \textbf{Variante 3} sobre Grafos Acíclicos Dirigidos (DAG) generales con etapas en paralelo, deduciendo $T(n,m)=\Theta(n+m)$ para el cálculo de ruta más larga (Kahn + DP sobre orden topológico) e implementando tanto una heurística voraz fuertemente polinomial $\mathcal{O}(k\cdot n(n+m))\subseteq \mathcal{O}(n^2(n+m))$ como un algoritmo exacto \emph{Branch \& Bound} con reducción exacta de dominio. En cuarto lugar, se formula y resuelve la \textbf{Variante 2} de optimización conjunta bajo presupuesto único $B_{\text{conj}}$, demostrando la propiedad de descomposición exacta por monotonía de la duración crítica óptima $M^*(b)$. Finalmente, se reportan las trazas completas (incluyendo estados y reconstrucción paso a paso de la matriz DP sobre el caso docente) y una validación experimental reproducible (\texttt{seed=2026}) sobre $\ge 6$ escalas crecientes con ajustes $R^2 \in [0.9236, 0.9999]$ y $0$ violaciones empíricas a las cotas armónicas frente al óptimo exacto certificado en $159$ instancias.
+Este informe técnico presenta la fundamentación matemática, algorítmica y experimental completa para la \textbf{Entrega Final} del Proyecto de Análisis y Diseño de Algoritmos, incorporando la totalidad de las correcciones derivadas de la evaluación previa y las tres variantes obligatorias del enunciado.
+
+\medskip
+\noindent
+En primer lugar, se formaliza la \emph{Aceleración Óptima de una Cadena en Serie bajo Presupuesto} sobre el dominio general entero $t_i \ge 0$, $c_i \ge 0$ y $0 \le d_i \le t_i$, demostrando su NP-dureza mediante una reducción polinomial $\Theta(m)$ desde \emph{Mochila 0/1} con normalización explícita de instancias triviales, deduciendo paso a paso la complejidad exacta $T(n,B)=\Theta(n\cdot B)$ de la Programación Dinámica y justificando rigurosamente su carácter pseudo-polinomial $\Theta(n\cdot 2^k)$ en el tamaño en bits $k=\lfloor \log_2 \max(1,B)\rfloor + 1$.
+
+\medskip
+\noindent
+En segundo lugar, se modela la \emph{Cobertura de Auditoría Normativa} con verificación global previa de factibilidad $\bigcup_j S_j = U$, probando su NP-completitud desde \emph{Vertex Cover}, deduciendo $T(n_{\text{aud}},r)=\mathcal{O}(n_{\text{aud}}\cdot r^2)$ para los algoritmos voraces (cardinal y ponderado por costo de Chvátal) y resolviendo la \textbf{Variante 1} (categorías de riesgo con distinta importancia $p_k > 0$), para la cual se demuestra la cota armónica adaptada $\text{Costo}(\text{Voraz}_{\text{imp}}) \le (1 + \ln(P/p_{\min}))\,OPT$ (y $H_P\cdot OPT$ para pesos enteros).
+
+\medskip
+\noindent
+En tercer lugar, se desarrolla la \textbf{Variante 3} sobre Grafos Acíclicos Dirigidos (DAG) generales con etapas en paralelo, deduciendo $T(n,m)=\Theta(n+m)$ para el cálculo de ruta más larga (Kahn + DP sobre orden topológico) e implementando tanto una heurística voraz fuertemente polinomial $\mathcal{O}(k\cdot n(n+m))\subseteq \mathcal{O}(n^2(n+m))$ como un algoritmo exacto \emph{Branch \& Bound} con reducción exacta de dominio.
+
+\medskip
+\noindent
+En cuarto lugar, se formula y resuelve la \textbf{Variante 2} de optimización conjunta bajo presupuesto único $B_{\text{conj}}$, demostrando la propiedad de descomposición exacta por monotonía de la duración crítica óptima $M^*(b)$.
+
+\medskip
+\noindent
+Finalmente, se reportan las trazas completas (incluyendo estados y reconstrucción paso a paso de la matriz DP sobre el caso docente) y una validación experimental reproducible (\texttt{seed=2026}) sobre $\ge 6$ escalas crecientes con ajustes $R^2 \in [0.9236, 0.9999]$ y $0$ violaciones empíricas a las cotas armónicas frente al óptimo exacto certificado en $159$ instancias.
 \end{abstract}
-\hrule
-\vspace{0.8em}
+\newpage
 
 \tableofcontents
 \newpage
