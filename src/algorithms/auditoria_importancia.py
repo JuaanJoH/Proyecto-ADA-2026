@@ -94,6 +94,7 @@ def seleccionar_cobertura_por_importancia(
     pendientes: Set[str] = set(universo)
     disponibles = list(interacciones)
     seleccionadas: List[Interaccion] = []
+    elegida_por_etapa: Dict[str, Interaccion] = {}
     traza: List[Dict[str, Any]] = []
     iteracion = 1
 
@@ -124,18 +125,31 @@ def seleccionar_cobertura_por_importancia(
         mejor: Optional[Interaccion] = None
         mejor_ratio = float("inf")
         mejor_dp = 0.0
+        mejor_costo_marginal = 0.0
         mejores_nuevos: Set[str] = set()
         pendiente_antes = sum(pesos[r] for r in pendientes)
         evaluacion: List[Dict[str, Any]] = []
 
         for cand in disponibles:
+            prev = (
+                elegida_por_etapa.get(cand.etapa_id)
+                if cand.etapa_id is not None
+                else None
+            )
+            if prev is not None:
+                if not prev.riesgos_cubiertos.issubset(cand.riesgos_cubiertos):
+                    continue
+                costo_marginal = max(0.0, cand.costo - prev.costo)
+            else:
+                costo_marginal = cand.costo
+
             nuevos = cand.riesgos_cubiertos & pendientes
             dp = sum(pesos[r] for r in nuevos)
-            ratio = cand.costo / dp if dp > 0 else float("inf")
+            ratio = costo_marginal / dp if dp > 0 else float("inf")
             evaluacion.append(
                 {
                     "id": cand.id,
-                    "costo": cand.costo,
+                    "costo": costo_marginal,
                     "nuevos_riesgos_posibles": sorted(nuevos),
                     "importancia_marginal": round(dp, 6),
                     "ratio_costo_importancia": round(ratio, 6) if dp > 0 else None,
@@ -144,17 +158,29 @@ def seleccionar_cobertura_por_importancia(
             if dp <= 0:
                 continue
             if ratio < mejor_ratio:
-                mejor, mejor_ratio, mejor_dp, mejores_nuevos = cand, ratio, dp, nuevos
+                mejor, mejor_ratio, mejor_dp, mejor_costo_marginal, mejores_nuevos = (
+                    cand, ratio, dp, costo_marginal, nuevos
+                )
             elif abs(ratio - mejor_ratio) < EPS:
                 if dp > mejor_dp + EPS or (
                     abs(dp - mejor_dp) <= EPS and mejor is not None and str(cand.id) < str(mejor.id)
                 ):
-                    mejor, mejor_ratio, mejor_dp, mejores_nuevos = cand, ratio, dp, nuevos
+                    mejor, mejor_ratio, mejor_dp, mejor_costo_marginal, mejores_nuevos = (
+                        cand, ratio, dp, costo_marginal, nuevos
+                    )
 
         if mejor is None:
             break
 
-        seleccionadas.append(mejor)
+        if mejor.etapa_id is not None and mejor.etapa_id in elegida_por_etapa:
+            prev_sel = elegida_por_etapa[mejor.etapa_id]
+            idx_prev = seleccionadas.index(prev_sel)
+            seleccionadas[idx_prev] = mejor
+            elegida_por_etapa[mejor.etapa_id] = mejor
+        else:
+            seleccionadas.append(mejor)
+            if mejor.etapa_id is not None:
+                elegida_por_etapa[mejor.etapa_id] = mejor
         disponibles.remove(mejor)
         pendientes -= mejores_nuevos
         traza.append(
@@ -162,7 +188,7 @@ def seleccionar_cobertura_por_importancia(
                 "iteracion": iteracion,
                 "interaccion_elegida": mejor.id,
                 "descripcion": mejor.descripcion,
-                "costo_interaccion": mejor.costo,
+                "costo_interaccion": mejor_costo_marginal,
                 "riesgos_nuevos_cubiertos": sorted(mejores_nuevos),
                 "importancia_marginal": round(mejor_dp, 6),
                 "ratio_costo_importancia": round(mejor_ratio, 6),

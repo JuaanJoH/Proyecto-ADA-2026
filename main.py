@@ -9,6 +9,7 @@ from src.models.resultado_ejecucion_caso import ResultadoEjecucionCaso
 from src.algorithms.aceleracion_dp import calcular_aceleracion_optima_dp
 from src.algorithms.auditoria_voraz import seleccionar_cobertura_voraz
 from src.algorithms.auditoria_ponderada import seleccionar_cobertura_ponderada
+from src.algorithms.auditoria_exacta import seleccionar_cobertura_exacta
 from src.algorithms.ruta_critica_dag import calcular_ruta_critica
 from src.algorithms.aceleracion_dag import (
     acelerar_dag,
@@ -37,6 +38,7 @@ def procesar_caso(
     limite_bb: int = 2_000_000,
     metodo_conjunto: str = "auto",
     tope_aceleracion: Optional[int] = None,
+    metodo_auditoria: str = "auto",
 ) -> Path:
     tipo_flujo = (
         "Cadena en serie (inferida)"
@@ -123,6 +125,56 @@ def procesar_caso(
         )
     tiempo_imp = timer_imp["segundos"]
 
+    # 6b. AUDITORÍA EXACTA EN COSTO (Branch & Bound) para certificar OPT y cotas armónicas
+    resultado_aud_exacta = None
+    payload_aud_exacta: Optional[Dict[str, Any]] = None
+    tiempo_aud_exacta = 0.0
+    ejecutar_exacta = metodo_auditoria == "exacto" or (
+        metodo_auditoria == "auto" and len(caso.universo_riesgos) <= 18
+    )
+    if ejecutar_exacta:
+        with medir_tiempo() as timer_aud_exacta:
+            resultado_aud_exacta = seleccionar_cobertura_exacta(
+                universo_riesgos=caso.universo_riesgos,
+                interacciones=caso.interacciones,
+                objetivo="costo",
+                limite_nodos=limite_bb,
+            )
+        tiempo_aud_exacta = timer_aud_exacta["segundos"]
+        payload_aud_exacta = resultado_aud_exacta.a_diccionario()
+        if resultado_aud_exacta.es_factible and resultado_aud_exacta.costo_total > 0:
+            opt_c = resultado_aud_exacta.costo_total
+            ratio_pond = (
+                round(resultado_ponderada.costo_total / opt_c, 6)
+                if resultado_ponderada.es_cobertura_completa
+                else None
+            )
+            ratio_imp = (
+                round(resultado_imp.costo_total / opt_c, 6)
+                if resultado_imp.es_cobertura_completa
+                else None
+            )
+            cota_hr = resultado_imp.cota_armonica_clasica_Hr
+            cota_imp = resultado_imp.cota_armonica_importancia_continua
+            payload_aud_exacta["comparativa_cotas"] = {
+                "opt_costo": opt_c,
+                "ratio_ponderada_vs_opt": ratio_pond,
+                "exceso_ponderada": (
+                    round(resultado_ponderada.costo_total - opt_c, 6)
+                    if resultado_ponderada.es_cobertura_completa
+                    else None
+                ),
+                "cota_Hr": round(cota_hr, 6),
+                "cumple_cota_Hr": (
+                    bool(ratio_pond <= cota_hr + 1e-9) if ratio_pond is not None else None
+                ),
+                "ratio_importancia_vs_opt": ratio_imp,
+                "cota_importancia_continua": round(cota_imp, 6),
+                "cumple_cota_importancia": (
+                    bool(ratio_imp <= cota_imp + 1e-9) if ratio_imp is not None else None
+                ),
+            }
+
     # 7. VARIANTE 2: Optimización conjunta (solo si el caso define presupuesto conjunto)
     resultado_conjunto = None
     tiempo_conjunto = 0.0
@@ -138,7 +190,7 @@ def procesar_caso(
 
     tiempo_total = (
         tiempo_dp + tiempo_voraz + tiempo_ponderada + tiempo_cpm + tiempo_acel_dag
-        + tiempo_imp + tiempo_conjunto
+        + tiempo_imp + tiempo_aud_exacta + tiempo_conjunto
     )
 
     tiempos = {
@@ -148,6 +200,7 @@ def procesar_caso(
         "ruta_critica_dag_segundos": round(tiempo_cpm, 8),
         "aceleracion_dag_segundos": round(tiempo_acel_dag, 8),
         "auditoria_importancia_segundos": round(tiempo_imp, 8),
+        "auditoria_exacta_segundos": round(tiempo_aud_exacta, 8),
         "optimizacion_conjunta_segundos": round(tiempo_conjunto, 8),
         "total_ejecucion_segundos": round(tiempo_total, 8),
     }
@@ -166,6 +219,7 @@ def procesar_caso(
         ruta_critica_dag=resultado_cpm.a_diccionario(),
         aceleracion_dag=payload_acel_dag,
         auditoria_importancia=resultado_imp.a_diccionario(),
+        auditoria_exacta=payload_aud_exacta,
         optimizacion_conjunta=resultado_conjunto.a_diccionario() if resultado_conjunto else None,
     )
 
@@ -245,6 +299,23 @@ def procesar_caso(
         f"H_P (p enteras) = {resultado_imp.cota_armonica_importancia_discreta}"
     )
     print(f"     - Tiempo de cómputo Importancia: {tiempo_imp*1000:.4f} ms")
+
+    if resultado_aud_exacta is not None:
+        rae = resultado_aud_exacta
+        print("\n [7b] AUDITORÍA EXACTA EN COSTO (BRANCH & BOUND — CERTIFICACIÓN OPT):")
+        print(
+            f"     - Interacciones Óptimas ({rae.cardinalidad_cobertura}): {rae.interacciones_seleccionadas} "
+            f"| Óptimo certificado: {'SÍ' if rae.es_optimo_certificado else 'NO'} (nodos: {rae.nodos_explorados})"
+        )
+        print(f"     - Costo Mínimo Exacto (OPT): {rae.costo_total:.2f}")
+        comp = payload_aud_exacta.get("comparativa_cotas") if payload_aud_exacta else None
+        if comp and comp.get("ratio_ponderada_vs_opt") is not None:
+            print(
+                f"     - Voraz Ponderada vs. OPT: {resultado_ponderada.costo_total:.2f} / {rae.costo_total:.2f} "
+                f"= {comp['ratio_ponderada_vs_opt']:.4f} (exceso: {comp['exceso_ponderada']:.2f}) "
+                f"<= H_r ({comp['cota_Hr']:.3f}) [{'CUMPLE' if comp['cumple_cota_Hr'] else 'EXCEDE'}]"
+            )
+        print(f"     - Tiempo de cómputo Auditoría Exacta: {tiempo_aud_exacta*1000:.4f} ms")
 
     if resultado_conjunto is not None:
         rc = resultado_conjunto
@@ -362,6 +433,13 @@ def main() -> None:
         help="Tope opcional de gasto en aceleración dentro del presupuesto conjunto (default: sin tope).",
     )
     parser.add_argument(
+        "--metodo-auditoria",
+        type=str,
+        choices=["auto", "voraz", "exacto"],
+        default="auto",
+        help="Ejecución del solucionador exacto de auditoría para certificar OPT: auto (si r<=18), exacto o voraz (default: auto).",
+    )
+    parser.add_argument(
         "--verbose",
         "-v",
         action="store_true",
@@ -401,6 +479,7 @@ def main() -> None:
                 limite_bb=args.limite_bb,
                 metodo_conjunto=args.metodo_conjunto,
                 tope_aceleracion=args.tope_aceleracion,
+                metodo_auditoria=args.metodo_auditoria,
             )
         except Exception as e:
             print(f"Error procesando {archivo.name}: {e}", file=sys.stderr)

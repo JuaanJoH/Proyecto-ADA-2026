@@ -45,6 +45,7 @@ def seleccionar_cobertura_ponderada(
 
     interacciones_disponibles = list(interacciones)
     interacciones_seleccionadas: List[Interaccion] = []
+    elegida_por_etapa: Dict[str, Interaccion] = {}
     traza_pasos: List[Dict[str, Any]] = []
 
     iteracion = 1
@@ -53,22 +54,35 @@ def seleccionar_cobertura_ponderada(
         mejor_interaccion: Optional[Interaccion] = None
         mejor_ratio: float = float("inf")
         mejor_cantidad_nuevos: int = 0
+        mejor_costo_marginal: float = 0.0
         mejores_riesgos_nuevos: Set[str] = set()
 
         evaluacion_candidatos: List[Dict[str, Any]] = []
 
         for candidata in interacciones_disponibles:
+            prev = (
+                elegida_por_etapa.get(candidata.etapa_id)
+                if candidata.etapa_id is not None
+                else None
+            )
+            if prev is not None:
+                if not prev.riesgos_cubiertos.issubset(candidata.riesgos_cubiertos):
+                    continue
+                costo_marginal = max(0.0, candidata.costo - prev.costo)
+            else:
+                costo_marginal = candidata.costo
+
             nuevos = candidata.riesgos_cubiertos.intersection(riesgos_pendientes)
             cantidad_nuevos = len(nuevos)
 
             if cantidad_nuevos > 0:
-                ratio = candidata.costo / cantidad_nuevos
+                ratio = costo_marginal / cantidad_nuevos
             else:
                 ratio = float("inf")
 
             evaluacion_candidatos.append({
                 "id": candidata.id,
-                "costo": candidata.costo,
+                "costo": costo_marginal,
                 "nuevos_riesgos_posibles": sorted(list(nuevos)),
                 "cantidad_nuevos": cantidad_nuevos,
                 "ratio_costo_efectividad": round(ratio, 4) if ratio != float("inf") else None,
@@ -79,18 +93,21 @@ def seleccionar_cobertura_ponderada(
                 if ratio < mejor_ratio:
                     mejor_ratio = ratio
                     mejor_cantidad_nuevos = cantidad_nuevos
+                    mejor_costo_marginal = costo_marginal
                     mejor_interaccion = candidata
                     mejores_riesgos_nuevos = nuevos
                 elif abs(ratio - mejor_ratio) < 1e-9:
                     if cantidad_nuevos > mejor_cantidad_nuevos:
                         mejor_ratio = ratio
                         mejor_cantidad_nuevos = cantidad_nuevos
+                        mejor_costo_marginal = costo_marginal
                         mejor_interaccion = candidata
                         mejores_riesgos_nuevos = nuevos
                     elif cantidad_nuevos == mejor_cantidad_nuevos and mejor_interaccion is not None:
                         if str(candidata.id) < str(mejor_interaccion.id):
                             mejor_ratio = ratio
                             mejor_cantidad_nuevos = cantidad_nuevos
+                            mejor_costo_marginal = costo_marginal
                             mejor_interaccion = candidata
                             mejores_riesgos_nuevos = nuevos
 
@@ -98,7 +115,15 @@ def seleccionar_cobertura_ponderada(
         if mejor_interaccion is None or mejor_cantidad_nuevos <= 0:
             break
 
-        interacciones_seleccionadas.append(mejor_interaccion)
+        if mejor_interaccion.etapa_id is not None and mejor_interaccion.etapa_id in elegida_por_etapa:
+            prev_sel = elegida_por_etapa[mejor_interaccion.etapa_id]
+            idx_prev = interacciones_seleccionadas.index(prev_sel)
+            interacciones_seleccionadas[idx_prev] = mejor_interaccion
+            elegida_por_etapa[mejor_interaccion.etapa_id] = mejor_interaccion
+        else:
+            interacciones_seleccionadas.append(mejor_interaccion)
+            if mejor_interaccion.etapa_id is not None:
+                elegida_por_etapa[mejor_interaccion.etapa_id] = mejor_interaccion
         interacciones_disponibles.remove(mejor_interaccion)
         riesgos_pendientes.difference_update(mejores_riesgos_nuevos)
         riesgos_cubiertos_acumulados.update(mejores_riesgos_nuevos)
@@ -108,7 +133,7 @@ def seleccionar_cobertura_ponderada(
                 iteracion=iteracion,
                 interaccion_elegida=mejor_interaccion.id,
                 descripcion=mejor_interaccion.descripcion,
-                costo_interaccion=mejor_interaccion.costo,
+                costo_interaccion=mejor_costo_marginal,
                 riesgos_nuevos_cubiertos=sorted(list(mejores_riesgos_nuevos)),
                 total_riesgos_nuevos=len(mejores_riesgos_nuevos),
                 ratio_costo_efectividad=round(mejor_ratio, 6),

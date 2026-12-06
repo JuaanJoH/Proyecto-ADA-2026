@@ -165,6 +165,7 @@ def cargar_caso_prueba(ruta_archivo: Union[str, Path]) -> CasoPruebaEntrada:
                         descripcion=str(it.get("descripcion", f"Interacción {idx + 1}")),
                         riesgos_cubiertos=set(str(r) for r in it["riesgos_cubiertos"]),
                         costo=float(it.get("costo", 1.0)),
+                        etapa_id=str(it["etapa_id"]) if it.get("etapa_id") is not None else None,
                     )
                 )
         else:
@@ -182,6 +183,7 @@ def cargar_caso_prueba(ruta_archivo: Union[str, Path]) -> CasoPruebaEntrada:
                                 descripcion=f"Auditoría {var_id} en etapa {etapa_id}",
                                 riesgos_cubiertos=riesgos_v,
                                 costo=costo_v,
+                                etapa_id=etapa_id,
                             )
                         )
                 elif "riesgos_cubiertos_auditoria_completa" in e:
@@ -193,6 +195,7 @@ def cargar_caso_prueba(ruta_archivo: Union[str, Path]) -> CasoPruebaEntrada:
                                 str(r) for r in e["riesgos_cubiertos_auditoria_completa"]
                             ),
                             costo=float(e.get("costo_auditoria", 1.0)),
+                            etapa_id=etapa_id,
                         )
                     )
 

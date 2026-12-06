@@ -13,6 +13,7 @@ class ResultadoEjecucionCaso:
     ruta_critica_dag: Optional[Dict[str, Any]] = None
     aceleracion_dag: Optional[Dict[str, Any]] = None
     auditoria_importancia: Optional[Dict[str, Any]] = None
+    auditoria_exacta: Optional[Dict[str, Any]] = None
     optimizacion_conjunta: Optional[Dict[str, Any]] = None
 
     def a_diccionario(self) -> Dict[str, Any]:
@@ -21,6 +22,7 @@ class ResultadoEjecucionCaso:
             "ruta_critica_dag",
             "aceleracion_dag",
             "auditoria_importancia",
+            "auditoria_exacta",
             "optimizacion_conjunta",
         ):
             if datos.get(clave) is None:

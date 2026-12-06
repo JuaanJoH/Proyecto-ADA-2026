@@ -45,6 +45,7 @@ def seleccionar_cobertura_voraz(
 
     interacciones_disponibles = list(interacciones)
     interacciones_seleccionadas: List[Interaccion] = []
+    elegida_por_etapa: Dict[str, Interaccion] = {}
     traza_pasos: List[Dict[str, Any]] = []
 
     iteracion = 1
@@ -57,6 +58,14 @@ def seleccionar_cobertura_voraz(
         evaluacion_candidatos: List[Dict[str, Any]] = []
 
         for candidata in interacciones_disponibles:
+            prev = (
+                elegida_por_etapa.get(candidata.etapa_id)
+                if candidata.etapa_id is not None
+                else None
+            )
+            if prev is not None and not prev.riesgos_cubiertos.issubset(candidata.riesgos_cubiertos):
+                continue
+
             nuevos = candidata.riesgos_cubiertos.intersection(riesgos_pendientes)
             cantidad_nuevos = len(nuevos)
 
@@ -81,8 +90,16 @@ def seleccionar_cobertura_voraz(
         if mejor_interaccion is None or max_nuevos_riesgos <= 0:
             break
 
-        # Aplicar selección voraz
-        interacciones_seleccionadas.append(mejor_interaccion)
+        # Aplicar selección voraz (con reemplazo si es upgrade de la misma etapa)
+        if mejor_interaccion.etapa_id is not None and mejor_interaccion.etapa_id in elegida_por_etapa:
+            prev_sel = elegida_por_etapa[mejor_interaccion.etapa_id]
+            idx_prev = interacciones_seleccionadas.index(prev_sel)
+            interacciones_seleccionadas[idx_prev] = mejor_interaccion
+            elegida_por_etapa[mejor_interaccion.etapa_id] = mejor_interaccion
+        else:
+            interacciones_seleccionadas.append(mejor_interaccion)
+            if mejor_interaccion.etapa_id is not None:
+                elegida_por_etapa[mejor_interaccion.etapa_id] = mejor_interaccion
         interacciones_disponibles.remove(mejor_interaccion)
         riesgos_pendientes.difference_update(mejores_riesgos_nuevos)
         riesgos_cubiertos_acumulados.update(mejores_riesgos_nuevos)

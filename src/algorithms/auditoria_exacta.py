@@ -80,13 +80,24 @@ def seleccionar_cobertura_exacta(
     if r_total == 0:
         return _resultado(True, True, [], 1, 0, [], "Universo vacío: cobertura trivial.")
 
-    # 1. Dominancia
+    # 1. Dominancia (respetando exclusión mutua por etapa_id cuando una etapa tiene >1 variación)
+    conteo_etapas: Dict[str, int] = {}
+    for it in inter:
+        if it.etapa_id is not None:
+            conteo_etapas[it.etapa_id] = conteo_etapas.get(it.etapa_id, 0) + 1
+    etapas_multiples = {eid for eid, cnt in conteo_etapas.items() if cnt > 1}
+
     vivas: List[int] = []
     for a in range(n):
         dominada = mascaras[a] == 0
         if not dominada:
             for b in range(n):
                 if b == a or mascaras[a] & ~mascaras[b]:
+                    continue
+                # Si b pertenece a una etapa con múltiples variaciones distintas a la de a,
+                # elegir b podría bloquear otras variaciones necesarias de esa etapa: no domina a 'a'.
+                etapa_b = inter[b].etapa_id
+                if etapa_b in etapas_multiples and etapa_b != inter[a].etapa_id:
                     continue
                 if prim[b] <= prim[a] + EPS and sec[b] <= sec[a] + EPS:
                     identica = (
@@ -100,6 +111,19 @@ def seleccionar_cobertura_exacta(
         if not dominada:
             vivas.append(a)
     descartadas = n - len(vivas)
+
+    # Bitmask de exclusión mutua solo para etapas con >1 variación sobreviviente
+    conteo_vivas: Dict[str, int] = {}
+    for j in vivas:
+        eid = inter[j].etapa_id
+        if eid is not None:
+            conteo_vivas[eid] = conteo_vivas.get(eid, 0) + 1
+    etapas_conflicto = sorted(eid for eid, cnt in conteo_vivas.items() if cnt > 1)
+    bit_por_etapa = {eid: 1 << idx for idx, eid in enumerate(etapas_conflicto)}
+    etapa_bit = [
+        bit_por_etapa.get(inter[j].etapa_id, 0) if inter[j].etapa_id is not None else 0
+        for j in range(n)
+    ]
 
     opciones: List[List[int]] = []
     mask_opc: List[int] = []
@@ -120,7 +144,14 @@ def seleccionar_cobertura_exacta(
     mejor: Dict[str, Any] = {"prim": None, "sec": None, "sel": None}
     estado = {"nodos": 0, "agotado": False}
 
-    def dfs(cubierto: int, p_ac: float, s_ac: float, c_ac: float, elegidas: List[int]) -> None:
+    def dfs(
+        cubierto: int,
+        p_ac: float,
+        s_ac: float,
+        c_ac: float,
+        elegidas: List[int],
+        etapas_mask: int,
+    ) -> None:
         estado["nodos"] += 1
         if estado["nodos"] > limite_nodos:
             estado["agotado"] = True
@@ -151,24 +182,44 @@ def seleccionar_cobertura_exacta(
             if abs(total - mejor["prim"]) <= EPS and s_ac >= mejor["sec"] - EPS:
                 return
 
-        k_ram = min(
-            (k for k in range(r_total) if not (cubierto >> k) & 1),
-            key=lambda k: (len(opciones[k]), k),
-        )
+        k_ram = -1
+        opc_ram: List[int] = []
+        mejor_len = n + 1
+        for k in range(r_total):
+            if (cubierto >> k) & 1:
+                continue
+            if etapas_mask:
+                disp = [j for j in opciones[k] if not (etapa_bit[j] & etapas_mask)]
+            else:
+                disp = opciones[k]
+            if not disp:
+                return
+            if len(disp) < mejor_len:
+                mejor_len = len(disp)
+                k_ram = k
+                opc_ram = disp
+
         candidatas = sorted(
-            opciones[k_ram],
+            opc_ram,
             key=lambda j: (prim[j] / bin(mascaras[j] & ~cubierto).count("1"), j),
         )
         for j in candidatas:
             if tope_costo is not None and c_ac + costos[j] > tope_costo + EPS:
                 continue
             elegidas.append(j)
-            dfs(cubierto | mascaras[j], p_ac + prim[j], s_ac + sec[j], c_ac + costos[j], elegidas)
+            dfs(
+                cubierto | mascaras[j],
+                p_ac + prim[j],
+                s_ac + sec[j],
+                c_ac + costos[j],
+                elegidas,
+                etapas_mask | etapa_bit[j],
+            )
             elegidas.pop()
             if estado["agotado"]:
                 return
 
-    dfs(0, 0.0, 0.0, 0.0, [])
+    dfs(0, 0.0, 0.0, 0.0, [], 0)
     certificado = not estado["agotado"]
 
     if mejor["sel"] is None:

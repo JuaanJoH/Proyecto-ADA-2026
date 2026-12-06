@@ -1,15 +1,16 @@
 {
   "id_caso": "entrada_G3_mochila_20_nodos",
-  "timestamp_utc": "2026-12-05T22:52:13.729161+00:00",
+  "timestamp_utc": "2026-12-06T05:19:40.204778+00:00",
   "tiempos_ejecucion_segundos": {
-    "aceleracion_dp_segundos": 0.000162,
-    "auditoria_voraz_segundos": 0.0001382,
-    "auditoria_ponderada_segundos": 0.0002742,
-    "ruta_critica_dag_segundos": 0.0001241,
-    "aceleracion_dag_segundos": 0.0005875,
-    "auditoria_importancia_segundos": 0.000492,
-    "optimizacion_conjunta_segundos": 0.0048069,
-    "total_ejecucion_segundos": 0.0065849
+    "aceleracion_dp_segundos": 0.0001664,
+    "auditoria_voraz_segundos": 0.0001462,
+    "auditoria_ponderada_segundos": 0.0003993,
+    "ruta_critica_dag_segundos": 8.28e-05,
+    "aceleracion_dag_segundos": 0.0006083,
+    "auditoria_importancia_segundos": 0.0006723,
+    "auditoria_exacta_segundos": 0.0016834,
+    "optimizacion_conjunta_segundos": 0.0064673,
+    "total_ejecucion_segundos": 0.010226
   },
   "aceleracion_dp": {
     "ahorro_optimo": 55,
@@ -1090,11 +1091,6 @@
             "cantidad_nuevos": 1
           },
           {
-            "id": "E01_parcial",
-            "nuevos_riesgos_posibles": [],
-            "cantidad_nuevos": 0
-          },
-          {
             "id": "E02_parcial",
             "nuevos_riesgos_posibles": [],
             "cantidad_nuevos": 0
@@ -1278,11 +1274,6 @@
             "cantidad_nuevos": 1
           },
           {
-            "id": "E01_parcial",
-            "nuevos_riesgos_posibles": [],
-            "cantidad_nuevos": 0
-          },
-          {
             "id": "E02_completa",
             "nuevos_riesgos_posibles": [],
             "cantidad_nuevos": 0
@@ -1416,11 +1407,6 @@
             "cantidad_nuevos": 1
           },
           {
-            "id": "E01_parcial",
-            "nuevos_riesgos_posibles": [],
-            "cantidad_nuevos": 0
-          },
-          {
             "id": "E02_completa",
             "nuevos_riesgos_posibles": [],
             "cantidad_nuevos": 0
@@ -1442,11 +1428,6 @@
           },
           {
             "id": "E05_parcial",
-            "nuevos_riesgos_posibles": [],
-            "cantidad_nuevos": 0
-          },
-          {
-            "id": "E06_parcial",
             "nuevos_riesgos_posibles": [],
             "cantidad_nuevos": 0
           },
@@ -2326,13 +2307,6 @@
             "ratio_costo_efectividad": 7.0
           },
           {
-            "id": "E01_parcial",
-            "costo": 3.0,
-            "nuevos_riesgos_posibles": [],
-            "cantidad_nuevos": 0,
-            "ratio_costo_efectividad": null
-          },
-          {
             "id": "E02_parcial",
             "costo": 4.0,
             "nuevos_riesgos_posibles": [],
@@ -2566,13 +2540,6 @@
             "ratio_costo_efectividad": 8.0
           },
           {
-            "id": "E01_parcial",
-            "costo": 3.0,
-            "nuevos_riesgos_posibles": [],
-            "cantidad_nuevos": 0,
-            "ratio_costo_efectividad": null
-          },
-          {
             "id": "E02_completa",
             "costo": 7.0,
             "nuevos_riesgos_posibles": [],
@@ -2750,13 +2717,6 @@
             "ratio_costo_efectividad": 8.0
           },
           {
-            "id": "E01_parcial",
-            "costo": 3.0,
-            "nuevos_riesgos_posibles": [],
-            "cantidad_nuevos": 0,
-            "ratio_costo_efectividad": null
-          },
-          {
             "id": "E02_completa",
             "costo": 7.0,
             "nuevos_riesgos_posibles": [],
@@ -2787,13 +2747,6 @@
           {
             "id": "E05_parcial",
             "costo": 4.0,
-            "nuevos_riesgos_posibles": [],
-            "cantidad_nuevos": 0,
-            "ratio_costo_efectividad": null
-          },
-          {
-            "id": "E06_parcial",
-            "costo": 5.0,
             "nuevos_riesgos_posibles": [],
             "cantidad_nuevos": 0,
             "ratio_costo_efectividad": null
@@ -4261,56 +4214,53 @@
   },
   "auditoria_importancia": {
     "metodo": "voraz_importancia",
-    "cardinalidad_cobertura": 6,
-    "costo_total": 28.0,
+    "cardinalidad_cobertura": 5,
+    "costo_total": 27.0,
     "importancia_total_universo": 42.0,
     "importancia_cubierta": 42.0,
     "es_cobertura_completa": true,
     "interacciones_seleccionadas": [
-      "E01_parcial",
-      "E20_completa",
-      "E19_parcial",
-      "E13_parcial",
+      "E01_completa",
+      "E16_completa",
+      "E13_completa",
       "E18_parcial",
-      "E12_completa"
+      "E06_parcial"
     ],
     "detalle_interacciones": [
       {
-        "id": "E01_parcial",
-        "descripcion": "Auditoría parcial en etapa E01",
+        "id": "E01_completa",
+        "descripcion": "Auditoría completa en etapa E01",
         "riesgos_cubiertos": [
           "R01",
-          "R02"
+          "R02",
+          "R03",
+          "R10"
         ],
-        "costo": 3.0
+        "costo": 6.0,
+        "etapa_id": "E01"
       },
       {
-        "id": "E20_completa",
-        "descripcion": "Auditoría completa en etapa E20",
+        "id": "E16_completa",
+        "descripcion": "Auditoría completa en etapa E16",
         "riesgos_cubiertos": [
-          "R06",
+          "R04",
+          "R05",
           "R09",
-          "R10",
+          "R12"
+        ],
+        "costo": 7.0,
+        "etapa_id": "E16"
+      },
+      {
+        "id": "E13_completa",
+        "descripcion": "Auditoría completa en etapa E13",
+        "riesgos_cubiertos": [
+          "R05",
+          "R06",
           "R11"
         ],
-        "costo": 8.0
-      },
-      {
-        "id": "E19_parcial",
-        "descripcion": "Auditoría parcial en etapa E19",
-        "riesgos_cubiertos": [
-          "R03",
-          "R04"
-        ],
-        "costo": 4.0
-      },
-      {
-        "id": "E13_parcial",
-        "descripcion": "Auditoría parcial en etapa E13",
-        "riesgos_cubiertos": [
-          "R05"
-        ],
-        "costo": 3.0
+        "costo": 6.0,
+        "etapa_id": "E13"
       },
       {
         "id": "E18_parcial",
@@ -4319,18 +4269,18 @@
           "R01",
           "R08"
         ],
-        "costo": 3.0
+        "costo": 3.0,
+        "etapa_id": "E18"
       },
       {
-        "id": "E12_completa",
-        "descripcion": "Auditoría completa en etapa E12",
+        "id": "E06_parcial",
+        "descripcion": "Auditoría parcial en etapa E06",
         "riesgos_cubiertos": [
-          "R03",
-          "R07",
-          "R09",
-          "R12"
+          "R02",
+          "R07"
         ],
-        "costo": 7.0
+        "costo": 5.0,
+        "etapa_id": "E06"
       }
     ],
     "universo_objetivo": [
@@ -4756,27 +4706,37 @@
       },
       {
         "iteracion": 2,
-        "interaccion_elegida": "E20_completa",
-        "descripcion": "Auditoría completa en etapa E20",
-        "costo_interaccion": 8.0,
+        "interaccion_elegida": "E01_completa",
+        "descripcion": "Auditoría completa en etapa E01",
+        "costo_interaccion": 3.0,
         "riesgos_nuevos_cubiertos": [
-          "R06",
-          "R09",
-          "R10",
-          "R11"
+          "R03",
+          "R10"
         ],
-        "importancia_marginal": 16.0,
-        "ratio_costo_importancia": 0.5,
+        "importancia_marginal": 7.0,
+        "ratio_costo_importancia": 0.428571,
         "importancia_pendiente_antes": 33.0,
         "riesgos_restantes_por_cubrir": [
-          "R03",
           "R04",
           "R05",
+          "R06",
           "R07",
           "R08",
+          "R09",
+          "R11",
           "R12"
         ],
         "candidatos_evaluados": [
+          {
+            "id": "E01_completa",
+            "costo": 3.0,
+            "nuevos_riesgos_posibles": [
+              "R03",
+              "R10"
+            ],
+            "importancia_marginal": 7.0,
+            "ratio_costo_importancia": 0.428571
+          },
           {
             "id": "E20_completa",
             "costo": 8.0,
@@ -4953,16 +4913,6 @@
             "ratio_costo_importancia": 0.8
           },
           {
-            "id": "E01_completa",
-            "costo": 6.0,
-            "nuevos_riesgos_posibles": [
-              "R03",
-              "R10"
-            ],
-            "importancia_marginal": 7.0,
-            "ratio_costo_importancia": 0.857143
-          },
-          {
             "id": "E02_completa",
             "costo": 7.0,
             "nuevos_riesgos_posibles": [
@@ -5120,55 +5070,101 @@
       },
       {
         "iteracion": 3,
-        "interaccion_elegida": "E19_parcial",
-        "descripcion": "Auditoría parcial en etapa E19",
-        "costo_interaccion": 4.0,
+        "interaccion_elegida": "E16_completa",
+        "descripcion": "Auditoría completa en etapa E16",
+        "costo_interaccion": 7.0,
         "riesgos_nuevos_cubiertos": [
-          "R03",
-          "R04"
-        ],
-        "importancia_marginal": 7.0,
-        "ratio_costo_importancia": 0.571429,
-        "importancia_pendiente_antes": 17.0,
-        "riesgos_restantes_por_cubrir": [
+          "R04",
           "R05",
-          "R07",
-          "R08",
+          "R09",
           "R12"
         ],
+        "importancia_marginal": 13.0,
+        "ratio_costo_importancia": 0.538462,
+        "importancia_pendiente_antes": 26.0,
+        "riesgos_restantes_por_cubrir": [
+          "R06",
+          "R07",
+          "R08",
+          "R11"
+        ],
         "candidatos_evaluados": [
-          {
-            "id": "E19_parcial",
-            "costo": 4.0,
-            "nuevos_riesgos_posibles": [
-              "R03",
-              "R04"
-            ],
-            "importancia_marginal": 7.0,
-            "ratio_costo_importancia": 0.571429
-          },
-          {
-            "id": "E19_completa",
-            "costo": 7.0,
-            "nuevos_riesgos_posibles": [
-              "R03",
-              "R04",
-              "R05",
-              "R07"
-            ],
-            "importancia_marginal": 12.0,
-            "ratio_costo_importancia": 0.583333
-          },
           {
             "id": "E16_completa",
             "costo": 7.0,
             "nuevos_riesgos_posibles": [
               "R04",
               "R05",
+              "R09",
               "R12"
+            ],
+            "importancia_marginal": 13.0,
+            "ratio_costo_importancia": 0.538462
+          },
+          {
+            "id": "E13_completa",
+            "costo": 6.0,
+            "nuevos_riesgos_posibles": [
+              "R05",
+              "R06",
+              "R11"
+            ],
+            "importancia_marginal": 11.0,
+            "ratio_costo_importancia": 0.545455
+          },
+          {
+            "id": "E09_completa",
+            "costo": 7.0,
+            "nuevos_riesgos_posibles": [
+              "R04",
+              "R07",
+              "R11"
+            ],
+            "importancia_marginal": 11.0,
+            "ratio_costo_importancia": 0.636364
+          },
+          {
+            "id": "E18_completa",
+            "costo": 6.0,
+            "nuevos_riesgos_posibles": [
+              "R08",
+              "R11",
+              "R12"
+            ],
+            "importancia_marginal": 9.0,
+            "ratio_costo_importancia": 0.666667
+          },
+          {
+            "id": "E19_completa",
+            "costo": 7.0,
+            "nuevos_riesgos_posibles": [
+              "R04",
+              "R05",
+              "R07"
             ],
             "importancia_marginal": 10.0,
             "ratio_costo_importancia": 0.7
+          },
+          {
+            "id": "E20_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [
+              "R06",
+              "R09",
+              "R11"
+            ],
+            "importancia_marginal": 11.0,
+            "ratio_costo_importancia": 0.727273
+          },
+          {
+            "id": "E05_completa",
+            "costo": 7.0,
+            "nuevos_riesgos_posibles": [
+              "R04",
+              "R11"
+            ],
+            "importancia_marginal": 9.0,
+            "ratio_costo_importancia": 0.777778
           },
           {
             "id": "E05_parcial",
@@ -5181,6 +5177,15 @@
           },
           {
             "id": "E09_parcial",
+            "costo": 4.0,
+            "nuevos_riesgos_posibles": [
+              "R04"
+            ],
+            "importancia_marginal": 5.0,
+            "ratio_costo_importancia": 0.8
+          },
+          {
+            "id": "E19_parcial",
             "costo": 4.0,
             "nuevos_riesgos_posibles": [
               "R04"
@@ -5199,13 +5204,77 @@
             "ratio_costo_importancia": 0.875
           },
           {
-            "id": "E09_completa",
+            "id": "E06_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [
+              "R07",
+              "R08",
+              "R11"
+            ],
+            "importancia_marginal": 9.0,
+            "ratio_costo_importancia": 0.888889
+          },
+          {
+            "id": "E10_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [
+              "R05",
+              "R08",
+              "R09"
+            ],
+            "importancia_marginal": 9.0,
+            "ratio_costo_importancia": 0.888889
+          },
+          {
+            "id": "E03_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [
+              "R06",
+              "R07",
+              "R12"
+            ],
+            "importancia_marginal": 8.0,
+            "ratio_costo_importancia": 1.0
+          },
+          {
+            "id": "E15_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [
+              "R06",
+              "R11"
+            ],
+            "importancia_marginal": 8.0,
+            "ratio_costo_importancia": 1.0
+          },
+          {
+            "id": "E12_completa",
             "costo": 7.0,
             "nuevos_riesgos_posibles": [
-              "R04",
-              "R07"
+              "R07",
+              "R09",
+              "R12"
             ],
             "importancia_marginal": 7.0,
+            "ratio_costo_importancia": 1.0
+          },
+          {
+            "id": "E04_completa",
+            "costo": 6.0,
+            "nuevos_riesgos_posibles": [
+              "R08",
+              "R09"
+            ],
+            "importancia_marginal": 6.0,
+            "ratio_costo_importancia": 1.0
+          },
+          {
+            "id": "E07_completa",
+            "costo": 6.0,
+            "nuevos_riesgos_posibles": [
+              "R05",
+              "R09"
+            ],
+            "importancia_marginal": 6.0,
             "ratio_costo_importancia": 1.0
           },
           {
@@ -5227,27 +5296,6 @@
             "ratio_costo_importancia": 1.0
           },
           {
-            "id": "E12_completa",
-            "costo": 7.0,
-            "nuevos_riesgos_posibles": [
-              "R03",
-              "R07",
-              "R12"
-            ],
-            "importancia_marginal": 6.0,
-            "ratio_costo_importancia": 1.166667
-          },
-          {
-            "id": "E04_completa",
-            "costo": 6.0,
-            "nuevos_riesgos_posibles": [
-              "R03",
-              "R08"
-            ],
-            "importancia_marginal": 5.0,
-            "ratio_costo_importancia": 1.2
-          },
-          {
             "id": "E11_completa",
             "costo": 6.0,
             "nuevos_riesgos_posibles": [
@@ -5257,43 +5305,42 @@
             "ratio_costo_importancia": 1.2
           },
           {
-            "id": "E18_completa",
-            "costo": 6.0,
+            "id": "E03_parcial",
+            "costo": 5.0,
             "nuevos_riesgos_posibles": [
-              "R08",
-              "R12"
+              "R06"
             ],
-            "importancia_marginal": 5.0,
-            "ratio_costo_importancia": 1.2
+            "importancia_marginal": 4.0,
+            "ratio_costo_importancia": 1.25
           },
           {
-            "id": "E10_completa",
+            "id": "E17_parcial",
+            "costo": 5.0,
+            "nuevos_riesgos_posibles": [
+              "R06"
+            ],
+            "importancia_marginal": 4.0,
+            "ratio_costo_importancia": 1.25
+          },
+          {
+            "id": "E08_completa",
             "costo": 8.0,
             "nuevos_riesgos_posibles": [
-              "R05",
-              "R08"
+              "R06",
+              "R12"
             ],
             "importancia_marginal": 6.0,
             "ratio_costo_importancia": 1.333333
           },
           {
-            "id": "E05_completa",
-            "costo": 7.0,
-            "nuevos_riesgos_posibles": [
-              "R04"
-            ],
-            "importancia_marginal": 5.0,
-            "ratio_costo_importancia": 1.4
-          },
-          {
-            "id": "E06_completa",
+            "id": "E17_completa",
             "costo": 8.0,
             "nuevos_riesgos_posibles": [
-              "R07",
-              "R08"
+              "R06",
+              "R07"
             ],
-            "importancia_marginal": 5.0,
-            "ratio_costo_importancia": 1.6
+            "importancia_marginal": 6.0,
+            "ratio_costo_importancia": 1.333333
           },
           {
             "id": "E10_parcial",
@@ -5303,44 +5350,6 @@
             ],
             "importancia_marginal": 3.0,
             "ratio_costo_importancia": 1.666667
-          },
-          {
-            "id": "E03_completa",
-            "costo": 8.0,
-            "nuevos_riesgos_posibles": [
-              "R07",
-              "R12"
-            ],
-            "importancia_marginal": 4.0,
-            "ratio_costo_importancia": 2.0
-          },
-          {
-            "id": "E08_completa",
-            "costo": 8.0,
-            "nuevos_riesgos_posibles": [
-              "R03",
-              "R12"
-            ],
-            "importancia_marginal": 4.0,
-            "ratio_costo_importancia": 2.0
-          },
-          {
-            "id": "E07_completa",
-            "costo": 6.0,
-            "nuevos_riesgos_posibles": [
-              "R05"
-            ],
-            "importancia_marginal": 3.0,
-            "ratio_costo_importancia": 2.0
-          },
-          {
-            "id": "E13_completa",
-            "costo": 6.0,
-            "nuevos_riesgos_posibles": [
-              "R05"
-            ],
-            "importancia_marginal": 3.0,
-            "ratio_costo_importancia": 2.0
           },
           {
             "id": "E14_completa",
@@ -5361,51 +5370,8 @@
             "ratio_costo_importancia": 2.5
           },
           {
-            "id": "E15_parcial",
-            "costo": 5.0,
-            "nuevos_riesgos_posibles": [
-              "R03"
-            ],
-            "importancia_marginal": 2.0,
-            "ratio_costo_importancia": 2.5
-          },
-          {
-            "id": "E01_completa",
-            "costo": 6.0,
-            "nuevos_riesgos_posibles": [
-              "R03"
-            ],
-            "importancia_marginal": 2.0,
-            "ratio_costo_importancia": 3.0
-          },
-          {
-            "id": "E15_completa",
-            "costo": 8.0,
-            "nuevos_riesgos_posibles": [
-              "R03"
-            ],
-            "importancia_marginal": 2.0,
-            "ratio_costo_importancia": 4.0
-          },
-          {
-            "id": "E17_completa",
-            "costo": 8.0,
-            "nuevos_riesgos_posibles": [
-              "R07"
-            ],
-            "importancia_marginal": 2.0,
-            "ratio_costo_importancia": 4.0
-          },
-          {
             "id": "E02_parcial",
             "costo": 4.0,
-            "nuevos_riesgos_posibles": [],
-            "importancia_marginal": 0,
-            "ratio_costo_importancia": null
-          },
-          {
-            "id": "E03_parcial",
-            "costo": 5.0,
             "nuevos_riesgos_posibles": [],
             "importancia_marginal": 0,
             "ratio_costo_importancia": null
@@ -5432,7 +5398,7 @@
             "ratio_costo_importancia": null
           },
           {
-            "id": "E17_parcial",
+            "id": "E15_parcial",
             "costo": 5.0,
             "nuevos_riesgos_posibles": [],
             "importancia_marginal": 0,
@@ -5442,28 +5408,70 @@
       },
       {
         "iteracion": 4,
-        "interaccion_elegida": "E13_parcial",
-        "descripcion": "Auditoría parcial en etapa E13",
-        "costo_interaccion": 3.0,
+        "interaccion_elegida": "E13_completa",
+        "descripcion": "Auditoría completa en etapa E13",
+        "costo_interaccion": 6.0,
         "riesgos_nuevos_cubiertos": [
-          "R05"
+          "R06",
+          "R11"
         ],
-        "importancia_marginal": 3.0,
-        "ratio_costo_importancia": 1.0,
-        "importancia_pendiente_antes": 10.0,
+        "importancia_marginal": 8.0,
+        "ratio_costo_importancia": 0.75,
+        "importancia_pendiente_antes": 13.0,
         "riesgos_restantes_por_cubrir": [
           "R07",
-          "R08",
-          "R12"
+          "R08"
         ],
         "candidatos_evaluados": [
           {
-            "id": "E13_parcial",
-            "costo": 3.0,
+            "id": "E13_completa",
+            "costo": 6.0,
             "nuevos_riesgos_posibles": [
-              "R05"
+              "R06",
+              "R11"
             ],
-            "importancia_marginal": 3.0,
+            "importancia_marginal": 8.0,
+            "ratio_costo_importancia": 0.75
+          },
+          {
+            "id": "E18_completa",
+            "costo": 6.0,
+            "nuevos_riesgos_posibles": [
+              "R08",
+              "R11"
+            ],
+            "importancia_marginal": 7.0,
+            "ratio_costo_importancia": 0.857143
+          },
+          {
+            "id": "E06_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [
+              "R07",
+              "R08",
+              "R11"
+            ],
+            "importancia_marginal": 9.0,
+            "ratio_costo_importancia": 0.888889
+          },
+          {
+            "id": "E15_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [
+              "R06",
+              "R11"
+            ],
+            "importancia_marginal": 8.0,
+            "ratio_costo_importancia": 1.0
+          },
+          {
+            "id": "E20_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [
+              "R06",
+              "R11"
+            ],
+            "importancia_marginal": 8.0,
             "ratio_costo_importancia": 1.0
           },
           {
@@ -5476,80 +5484,67 @@
             "ratio_costo_importancia": 1.0
           },
           {
-            "id": "E18_completa",
-            "costo": 6.0,
+            "id": "E09_completa",
+            "costo": 7.0,
             "nuevos_riesgos_posibles": [
-              "R08",
-              "R12"
-            ],
-            "importancia_marginal": 5.0,
-            "ratio_costo_importancia": 1.2
-          },
-          {
-            "id": "E10_completa",
-            "costo": 8.0,
-            "nuevos_riesgos_posibles": [
-              "R05",
-              "R08"
+              "R07",
+              "R11"
             ],
             "importancia_marginal": 6.0,
-            "ratio_costo_importancia": 1.333333
+            "ratio_costo_importancia": 1.166667
           },
           {
-            "id": "E16_completa",
-            "costo": 7.0,
-            "nuevos_riesgos_posibles": [
-              "R05",
-              "R12"
-            ],
-            "importancia_marginal": 5.0,
-            "ratio_costo_importancia": 1.4
-          },
-          {
-            "id": "E19_completa",
-            "costo": 7.0,
-            "nuevos_riesgos_posibles": [
-              "R05",
-              "R07"
-            ],
-            "importancia_marginal": 5.0,
-            "ratio_costo_importancia": 1.4
-          },
-          {
-            "id": "E06_completa",
-            "costo": 8.0,
-            "nuevos_riesgos_posibles": [
-              "R07",
-              "R08"
-            ],
-            "importancia_marginal": 5.0,
-            "ratio_costo_importancia": 1.6
-          },
-          {
-            "id": "E10_parcial",
+            "id": "E03_parcial",
             "costo": 5.0,
             "nuevos_riesgos_posibles": [
-              "R05"
-            ],
-            "importancia_marginal": 3.0,
-            "ratio_costo_importancia": 1.666667
-          },
-          {
-            "id": "E12_completa",
-            "costo": 7.0,
-            "nuevos_riesgos_posibles": [
-              "R07",
-              "R12"
+              "R06"
             ],
             "importancia_marginal": 4.0,
-            "ratio_costo_importancia": 1.75
+            "ratio_costo_importancia": 1.25
+          },
+          {
+            "id": "E17_parcial",
+            "costo": 5.0,
+            "nuevos_riesgos_posibles": [
+              "R06"
+            ],
+            "importancia_marginal": 4.0,
+            "ratio_costo_importancia": 1.25
           },
           {
             "id": "E03_completa",
             "costo": 8.0,
             "nuevos_riesgos_posibles": [
-              "R07",
-              "R12"
+              "R06",
+              "R07"
+            ],
+            "importancia_marginal": 6.0,
+            "ratio_costo_importancia": 1.333333
+          },
+          {
+            "id": "E17_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [
+              "R06",
+              "R07"
+            ],
+            "importancia_marginal": 6.0,
+            "ratio_costo_importancia": 1.333333
+          },
+          {
+            "id": "E05_completa",
+            "costo": 7.0,
+            "nuevos_riesgos_posibles": [
+              "R11"
+            ],
+            "importancia_marginal": 4.0,
+            "ratio_costo_importancia": 1.75
+          },
+          {
+            "id": "E08_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [
+              "R06"
             ],
             "importancia_marginal": 4.0,
             "ratio_costo_importancia": 2.0
@@ -5562,33 +5557,6 @@
             ],
             "importancia_marginal": 3.0,
             "ratio_costo_importancia": 2.0
-          },
-          {
-            "id": "E07_completa",
-            "costo": 6.0,
-            "nuevos_riesgos_posibles": [
-              "R05"
-            ],
-            "importancia_marginal": 3.0,
-            "ratio_costo_importancia": 2.0
-          },
-          {
-            "id": "E13_completa",
-            "costo": 6.0,
-            "nuevos_riesgos_posibles": [
-              "R05"
-            ],
-            "importancia_marginal": 3.0,
-            "ratio_costo_importancia": 2.0
-          },
-          {
-            "id": "E02_completa",
-            "costo": 7.0,
-            "nuevos_riesgos_posibles": [
-              "R05"
-            ],
-            "importancia_marginal": 3.0,
-            "ratio_costo_importancia": 2.333333
           },
           {
             "id": "E14_completa",
@@ -5609,7 +5577,16 @@
             "ratio_costo_importancia": 2.5
           },
           {
-            "id": "E09_completa",
+            "id": "E10_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [
+              "R08"
+            ],
+            "importancia_marginal": 3.0,
+            "ratio_costo_importancia": 2.666667
+          },
+          {
+            "id": "E12_completa",
             "costo": 7.0,
             "nuevos_riesgos_posibles": [
               "R07"
@@ -5618,26 +5595,17 @@
             "ratio_costo_importancia": 3.5
           },
           {
-            "id": "E08_completa",
-            "costo": 8.0,
-            "nuevos_riesgos_posibles": [
-              "R12"
-            ],
-            "importancia_marginal": 2.0,
-            "ratio_costo_importancia": 4.0
-          },
-          {
-            "id": "E17_completa",
-            "costo": 8.0,
+            "id": "E19_completa",
+            "costo": 7.0,
             "nuevos_riesgos_posibles": [
               "R07"
             ],
             "importancia_marginal": 2.0,
-            "ratio_costo_importancia": 4.0
+            "ratio_costo_importancia": 3.5
           },
           {
-            "id": "E01_completa",
-            "costo": 6.0,
+            "id": "E02_completa",
+            "costo": 7.0,
             "nuevos_riesgos_posibles": [],
             "importancia_marginal": 0,
             "ratio_costo_importancia": null
@@ -5650,22 +5618,15 @@
             "ratio_costo_importancia": null
           },
           {
-            "id": "E03_parcial",
-            "costo": 5.0,
-            "nuevos_riesgos_posibles": [],
-            "importancia_marginal": 0,
-            "ratio_costo_importancia": null
-          },
-          {
-            "id": "E05_completa",
-            "costo": 7.0,
-            "nuevos_riesgos_posibles": [],
-            "importancia_marginal": 0,
-            "ratio_costo_importancia": null
-          },
-          {
             "id": "E05_parcial",
             "costo": 4.0,
+            "nuevos_riesgos_posibles": [],
+            "importancia_marginal": 0,
+            "ratio_costo_importancia": null
+          },
+          {
+            "id": "E07_completa",
+            "costo": 6.0,
             "nuevos_riesgos_posibles": [],
             "importancia_marginal": 0,
             "ratio_costo_importancia": null
@@ -5685,6 +5646,13 @@
             "ratio_costo_importancia": null
           },
           {
+            "id": "E10_parcial",
+            "costo": 5.0,
+            "nuevos_riesgos_posibles": [],
+            "importancia_marginal": 0,
+            "ratio_costo_importancia": null
+          },
+          {
             "id": "E11_completa",
             "costo": 6.0,
             "nuevos_riesgos_posibles": [],
@@ -5699,15 +5667,15 @@
             "ratio_costo_importancia": null
           },
           {
-            "id": "E14_parcial",
-            "costo": 4.0,
+            "id": "E13_parcial",
+            "costo": 3.0,
             "nuevos_riesgos_posibles": [],
             "importancia_marginal": 0,
             "ratio_costo_importancia": null
           },
           {
-            "id": "E15_completa",
-            "costo": 8.0,
+            "id": "E14_parcial",
+            "costo": 4.0,
             "nuevos_riesgos_posibles": [],
             "importancia_marginal": 0,
             "ratio_costo_importancia": null
@@ -5720,8 +5688,8 @@
             "ratio_costo_importancia": null
           },
           {
-            "id": "E17_parcial",
-            "costo": 5.0,
+            "id": "E19_parcial",
+            "costo": 4.0,
             "nuevos_riesgos_posibles": [],
             "importancia_marginal": 0,
             "ratio_costo_importancia": null
@@ -5738,10 +5706,9 @@
         ],
         "importancia_marginal": 3.0,
         "ratio_costo_importancia": 1.0,
-        "importancia_pendiente_antes": 7.0,
+        "importancia_pendiente_antes": 5.0,
         "riesgos_restantes_por_cubrir": [
-          "R07",
-          "R12"
+          "R07"
         ],
         "candidatos_evaluados": [
           {
@@ -5754,16 +5721,6 @@
             "ratio_costo_importancia": 1.0
           },
           {
-            "id": "E18_completa",
-            "costo": 6.0,
-            "nuevos_riesgos_posibles": [
-              "R08",
-              "R12"
-            ],
-            "importancia_marginal": 5.0,
-            "ratio_costo_importancia": 1.2
-          },
-          {
             "id": "E06_completa",
             "costo": 8.0,
             "nuevos_riesgos_posibles": [
@@ -5774,27 +5731,16 @@
             "ratio_costo_importancia": 1.6
           },
           {
-            "id": "E12_completa",
-            "costo": 7.0,
+            "id": "E04_completa",
+            "costo": 6.0,
             "nuevos_riesgos_posibles": [
-              "R07",
-              "R12"
+              "R08"
             ],
-            "importancia_marginal": 4.0,
-            "ratio_costo_importancia": 1.75
-          },
-          {
-            "id": "E03_completa",
-            "costo": 8.0,
-            "nuevos_riesgos_posibles": [
-              "R07",
-              "R12"
-            ],
-            "importancia_marginal": 4.0,
+            "importancia_marginal": 3.0,
             "ratio_costo_importancia": 2.0
           },
           {
-            "id": "E04_completa",
+            "id": "E18_completa",
             "costo": 6.0,
             "nuevos_riesgos_posibles": [
               "R08"
@@ -5839,10 +5785,10 @@
             "ratio_costo_importancia": 3.5
           },
           {
-            "id": "E16_completa",
+            "id": "E12_completa",
             "costo": 7.0,
             "nuevos_riesgos_posibles": [
-              "R12"
+              "R07"
             ],
             "importancia_marginal": 2.0,
             "ratio_costo_importancia": 3.5
@@ -5857,10 +5803,10 @@
             "ratio_costo_importancia": 3.5
           },
           {
-            "id": "E08_completa",
+            "id": "E03_completa",
             "costo": 8.0,
             "nuevos_riesgos_posibles": [
-              "R12"
+              "R07"
             ],
             "importancia_marginal": 2.0,
             "ratio_costo_importancia": 4.0
@@ -5873,13 +5819,6 @@
             ],
             "importancia_marginal": 2.0,
             "ratio_costo_importancia": 4.0
-          },
-          {
-            "id": "E01_completa",
-            "costo": 6.0,
-            "nuevos_riesgos_posibles": [],
-            "importancia_marginal": 0,
-            "ratio_costo_importancia": null
           },
           {
             "id": "E02_completa",
@@ -5931,6 +5870,13 @@
             "ratio_costo_importancia": null
           },
           {
+            "id": "E08_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [],
+            "importancia_marginal": 0,
+            "ratio_costo_importancia": null
+          },
+          {
             "id": "E09_parcial",
             "costo": 4.0,
             "nuevos_riesgos_posibles": [],
@@ -5954,13 +5900,6 @@
           {
             "id": "E11_parcial",
             "costo": 3.0,
-            "nuevos_riesgos_posibles": [],
-            "importancia_marginal": 0,
-            "ratio_costo_importancia": null
-          },
-          {
-            "id": "E13_completa",
-            "costo": 6.0,
             "nuevos_riesgos_posibles": [],
             "importancia_marginal": 0,
             "ratio_costo_importancia": null
@@ -5992,43 +5931,36 @@
             "nuevos_riesgos_posibles": [],
             "importancia_marginal": 0,
             "ratio_costo_importancia": null
+          },
+          {
+            "id": "E19_parcial",
+            "costo": 4.0,
+            "nuevos_riesgos_posibles": [],
+            "importancia_marginal": 0,
+            "ratio_costo_importancia": null
+          },
+          {
+            "id": "E20_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [],
+            "importancia_marginal": 0,
+            "ratio_costo_importancia": null
           }
         ]
       },
       {
         "iteracion": 6,
-        "interaccion_elegida": "E12_completa",
-        "descripcion": "Auditoría completa en etapa E12",
-        "costo_interaccion": 7.0,
+        "interaccion_elegida": "E06_parcial",
+        "descripcion": "Auditoría parcial en etapa E06",
+        "costo_interaccion": 5.0,
         "riesgos_nuevos_cubiertos": [
-          "R07",
-          "R12"
+          "R07"
         ],
-        "importancia_marginal": 4.0,
-        "ratio_costo_importancia": 1.75,
-        "importancia_pendiente_antes": 4.0,
+        "importancia_marginal": 2.0,
+        "ratio_costo_importancia": 2.5,
+        "importancia_pendiente_antes": 2.0,
         "riesgos_restantes_por_cubrir": [],
         "candidatos_evaluados": [
-          {
-            "id": "E12_completa",
-            "costo": 7.0,
-            "nuevos_riesgos_posibles": [
-              "R07",
-              "R12"
-            ],
-            "importancia_marginal": 4.0,
-            "ratio_costo_importancia": 1.75
-          },
-          {
-            "id": "E03_completa",
-            "costo": 8.0,
-            "nuevos_riesgos_posibles": [
-              "R07",
-              "R12"
-            ],
-            "importancia_marginal": 4.0,
-            "ratio_costo_importancia": 2.0
-          },
           {
             "id": "E06_parcial",
             "costo": 5.0,
@@ -6037,15 +5969,6 @@
             ],
             "importancia_marginal": 2.0,
             "ratio_costo_importancia": 2.5
-          },
-          {
-            "id": "E18_completa",
-            "costo": 6.0,
-            "nuevos_riesgos_posibles": [
-              "R12"
-            ],
-            "importancia_marginal": 2.0,
-            "ratio_costo_importancia": 3.0
           },
           {
             "id": "E09_completa",
@@ -6057,10 +5980,10 @@
             "ratio_costo_importancia": 3.5
           },
           {
-            "id": "E16_completa",
+            "id": "E12_completa",
             "costo": 7.0,
             "nuevos_riesgos_posibles": [
-              "R12"
+              "R07"
             ],
             "importancia_marginal": 2.0,
             "ratio_costo_importancia": 3.5
@@ -6075,7 +5998,7 @@
             "ratio_costo_importancia": 3.5
           },
           {
-            "id": "E06_completa",
+            "id": "E03_completa",
             "costo": 8.0,
             "nuevos_riesgos_posibles": [
               "R07"
@@ -6084,10 +6007,10 @@
             "ratio_costo_importancia": 4.0
           },
           {
-            "id": "E08_completa",
+            "id": "E06_completa",
             "costo": 8.0,
             "nuevos_riesgos_posibles": [
-              "R12"
+              "R07"
             ],
             "importancia_marginal": 2.0,
             "ratio_costo_importancia": 4.0
@@ -6100,13 +6023,6 @@
             ],
             "importancia_marginal": 2.0,
             "ratio_costo_importancia": 4.0
-          },
-          {
-            "id": "E01_completa",
-            "costo": 6.0,
-            "nuevos_riesgos_posibles": [],
-            "importancia_marginal": 0,
-            "ratio_costo_importancia": null
           },
           {
             "id": "E02_completa",
@@ -6165,6 +6081,13 @@
             "ratio_costo_importancia": null
           },
           {
+            "id": "E08_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [],
+            "importancia_marginal": 0,
+            "ratio_costo_importancia": null
+          },
+          {
             "id": "E09_parcial",
             "costo": 4.0,
             "nuevos_riesgos_posibles": [],
@@ -6195,13 +6118,6 @@
           {
             "id": "E11_parcial",
             "costo": 3.0,
-            "nuevos_riesgos_posibles": [],
-            "importancia_marginal": 0,
-            "ratio_costo_importancia": null
-          },
-          {
-            "id": "E13_completa",
-            "costo": 6.0,
             "nuevos_riesgos_posibles": [],
             "importancia_marginal": 0,
             "ratio_costo_importancia": null
@@ -6240,10 +6156,136 @@
             "nuevos_riesgos_posibles": [],
             "importancia_marginal": 0,
             "ratio_costo_importancia": null
+          },
+          {
+            "id": "E18_completa",
+            "costo": 3.0,
+            "nuevos_riesgos_posibles": [],
+            "importancia_marginal": 0,
+            "ratio_costo_importancia": null
+          },
+          {
+            "id": "E19_parcial",
+            "costo": 4.0,
+            "nuevos_riesgos_posibles": [],
+            "importancia_marginal": 0,
+            "ratio_costo_importancia": null
+          },
+          {
+            "id": "E20_completa",
+            "costo": 8.0,
+            "nuevos_riesgos_posibles": [],
+            "importancia_marginal": 0,
+            "ratio_costo_importancia": null
           }
         ]
       }
     ]
+  },
+  "auditoria_exacta": {
+    "metodo": "exacto_costo",
+    "objetivo": "costo",
+    "es_factible": true,
+    "es_optimo_certificado": true,
+    "nodos_explorados": 661,
+    "interacciones_descartadas_por_dominancia": 0,
+    "cardinalidad_cobertura": 4,
+    "costo_total": 24.0,
+    "interacciones_seleccionadas": [
+      "E18_completa",
+      "E20_completa",
+      "E19_completa",
+      "E01_parcial"
+    ],
+    "detalle_interacciones": [
+      {
+        "id": "E18_completa",
+        "descripcion": "Auditoría completa en etapa E18",
+        "riesgos_cubiertos": [
+          "R01",
+          "R08",
+          "R11",
+          "R12"
+        ],
+        "costo": 6.0,
+        "etapa_id": "E18"
+      },
+      {
+        "id": "E20_completa",
+        "descripcion": "Auditoría completa en etapa E20",
+        "riesgos_cubiertos": [
+          "R06",
+          "R09",
+          "R10",
+          "R11"
+        ],
+        "costo": 8.0,
+        "etapa_id": "E20"
+      },
+      {
+        "id": "E19_completa",
+        "descripcion": "Auditoría completa en etapa E19",
+        "riesgos_cubiertos": [
+          "R03",
+          "R04",
+          "R05",
+          "R07"
+        ],
+        "costo": 7.0,
+        "etapa_id": "E19"
+      },
+      {
+        "id": "E01_parcial",
+        "descripcion": "Auditoría parcial en etapa E01",
+        "riesgos_cubiertos": [
+          "R01",
+          "R02"
+        ],
+        "costo": 3.0,
+        "etapa_id": "E01"
+      }
+    ],
+    "universo_objetivo": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12"
+    ],
+    "riesgos_cubiertos_totales": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12"
+    ],
+    "es_cobertura_completa": true,
+    "riesgos_huerfanos_no_cubiertos": [],
+    "motivo": "Óptimo global certificado por Branch & Bound.",
+    "comparativa_cotas": {
+      "opt_costo": 24.0,
+      "ratio_ponderada_vs_opt": 1.083333,
+      "exceso_ponderada": 2.0,
+      "cota_Hr": 3.103211,
+      "cumple_cota_Hr": true,
+      "ratio_importancia_vs_opt": 1.125,
+      "cota_importancia_continua": 4.044522,
+      "cumple_cota_importancia": true
+    }
   },
   "optimizacion_conjunta": {
     "metodo": "conjunto_exacto",
@@ -6306,9 +6348,9 @@
       },
       {
         "estrategia_auditoria": "voraz_importancia+poda",
-        "costo_auditoria": 28.0,
-        "presupuesto_aceleracion_disponible": 72,
-        "presupuesto_aceleracion_usado": 72,
+        "costo_auditoria": 27.0,
+        "presupuesto_aceleracion_disponible": 73,
+        "presupuesto_aceleracion_usado": 73,
         "costo_conjunto_total": 100.0,
         "duracion_critica_final": 446,
         "ahorro_tiempo": 55,
@@ -7023,8 +7065,8 @@
       "objetivo": "costo",
       "es_factible": true,
       "es_optimo_certificado": true,
-      "nodos_explorados": 734,
-      "interacciones_descartadas_por_dominancia": 6,
+      "nodos_explorados": 661,
+      "interacciones_descartadas_por_dominancia": 0,
       "cardinalidad_cobertura": 4,
       "costo_total": 24.0,
       "interacciones_seleccionadas": [
@@ -7043,7 +7085,8 @@
             "R11",
             "R12"
           ],
-          "costo": 6.0
+          "costo": 6.0,
+          "etapa_id": "E18"
         },
         {
           "id": "E20_completa",
@@ -7054,7 +7097,8 @@
             "R10",
             "R11"
           ],
-          "costo": 8.0
+          "costo": 8.0,
+          "etapa_id": "E20"
         },
         {
           "id": "E19_completa",
@@ -7065,7 +7109,8 @@
             "R05",
             "R07"
           ],
-          "costo": 7.0
+          "costo": 7.0,
+          "etapa_id": "E19"
         },
         {
           "id": "E01_parcial",
@@ -7074,7 +7119,8 @@
             "R01",
             "R02"
           ],
-          "costo": 3.0
+          "costo": 3.0,
+          "etapa_id": "E01"
         }
       ],
       "universo_objetivo": [

@@ -200,6 +200,62 @@ class TestFase3(unittest.TestCase):
         self.assertFalse(mal.es_factible)
         self.assertIn("Costo mínimo", mal.motivo_decision)
 
+    def test_07_exclusion_mutua_y_upgrade_por_etapa(self) -> None:
+        # Caso A: upgrade parcial -> completa en la misma etapa E01
+        universo = ["R1", "R2", "R3"]
+        inters_upgrade = [
+            Interaccion("E01_parcial", "Parcial E01", {"R1", "R2"}, 2.0, etapa_id="E01"),
+            Interaccion("E01_completa", "Completa E01", {"R1", "R2", "R3"}, 5.0, etapa_id="E01"),
+            Interaccion("E02_completa", "Completa E02", {"R3"}, 4.0, etapa_id="E02"),
+        ]
+        res_pond = seleccionar_cobertura_ponderada(universo, inters_upgrade)
+        self.assertTrue(res_pond.es_cobertura_completa)
+        self.assertEqual(res_pond.interacciones_seleccionadas, ["E01_completa"])
+        self.assertAlmostEqual(res_pond.costo_total, 5.0, places=6)
+
+        res_imp = seleccionar_cobertura_por_importancia(universo, inters_upgrade)
+        self.assertTrue(res_imp.es_cobertura_completa)
+        self.assertEqual(res_imp.interacciones_seleccionadas, ["E01_completa"])
+        self.assertAlmostEqual(res_imp.costo_total, 5.0, places=6)
+
+        res_voraz = seleccionar_cobertura_voraz(universo, inters_upgrade)
+        self.assertTrue(res_voraz.es_cobertura_completa)
+        self.assertEqual(res_voraz.interacciones_seleccionadas, ["E01_completa"])
+
+        res_exacto = seleccionar_cobertura_exacta(universo, inters_upgrade, objetivo="costo")
+        self.assertTrue(res_exacto.es_optimo_certificado)
+        self.assertEqual(res_exacto.interacciones_seleccionadas, ["E01_completa"])
+        self.assertAlmostEqual(res_exacto.costo_total, 5.0, places=6)
+
+        # Caso B: variaciones incomparables en la misma etapa E01 (no debe dominar a E02)
+        inters_incomp = [
+            Interaccion("E01_v1", "Var 1 E01", {"R1"}, 2.0, etapa_id="E01"),
+            Interaccion("E01_v2", "Var 2 E01", {"R2"}, 2.0, etapa_id="E01"),
+            Interaccion("E02_v1", "Var 1 E02", {"R1"}, 3.0, etapa_id="E02"),
+        ]
+        ex_incomp = seleccionar_cobertura_exacta(["R1", "R2"], inters_incomp, objetivo="costo")
+        self.assertTrue(ex_incomp.es_factible)
+        self.assertTrue(ex_incomp.es_optimo_certificado)
+        self.assertEqual(set(ex_incomp.interacciones_seleccionadas), {"E01_v2", "E02_v1"})
+        self.assertAlmostEqual(ex_incomp.costo_total, 5.0, places=6)
+
+    def test_08_exacta_en_main_procesar_caso(self) -> None:
+        import json
+        import tempfile
+        from main import procesar_caso
+
+        caso = cargar_caso_prueba(CASO_OFICIAL)
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta_auto = procesar_caso(caso, Path(tmp), metodo_auditoria="auto")
+            datos_auto = json.loads(ruta_auto.read_text(encoding="utf-8"))
+            self.assertIn("auditoria_exacta", datos_auto)
+            self.assertTrue(datos_auto["auditoria_exacta"]["es_optimo_certificado"])
+            self.assertTrue(datos_auto["auditoria_exacta"]["comparativa_cotas"]["cumple_cota_Hr"])
+
+            ruta_voraz = procesar_caso(caso, Path(tmp), metodo_auditoria="voraz")
+            datos_voraz = json.loads(ruta_voraz.read_text(encoding="utf-8"))
+            self.assertNotIn("auditoria_exacta", datos_voraz)
+
 
 if __name__ == "__main__":
     unittest.main()

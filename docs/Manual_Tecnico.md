@@ -96,7 +96,8 @@ Proyecto-ADA-2026/
 * **Variante 1 — Por Importancia (`auditoria_importancia.py`):** Con importancias $p_k > 0$ por riesgo, elige en cada paso $j^* = \arg\min_{\Delta P_t(S_j) > 0} \frac{w_j}{\sum_{R_k \in S_j \cap U_t} p_k}$ en $\mathcal{O}(n_{\text{aud}} \cdot r^2)$. Cuando $p_k$ es uniforme coincide con Chvátal. Su cota de aproximación adaptada es:
   $$\text{Costo}(\text{Voraz}_{\text{imp}}) \le \left(1 + \ln\frac{P}{p_{\min}}\right) OPT, \quad P = \sum_{k=1}^r p_k$$
   (y además $\le H_P \cdot OPT$ cuando las importancias son enteras positivas). Incluye poda opcional de interacciones redundantes en $\mathcal{O}(k \cdot r)$.
-* **Set Cover Exacto (`auditoria_exacta.py`):** Branch & Bound por máscaras de bits con eliminación por dominancia, ramificación sobre el riesgo más restringido y cota inferior admisible por empaquetamiento de riesgos disjuntos. Soporta objetivos `"costo"` y `"cardinalidad"` y un `tope_costo` opcional; solo marca `es_optimo_certificado = True` si finaliza sin agotar `limite_nodos`.
+* **Set Cover Exacto (`auditoria_exacta.py`):** Branch & Bound por máscaras de bits con eliminación por dominancia (preservando variaciones en conflicto entre etapas distintas), ramificación sobre el riesgo más restringido y cota inferior admisible por empaquetamiento de riesgos disjuntos. Soporta objetivos `"costo"` y `"cardinalidad"` y un `tope_costo` opcional; solo marca `es_optimo_certificado = True` si finaliza sin agotar `limite_nodos`.
+* **Exclusión mutua por etapa (`etapa_id`):** Cuando una etapa define múltiples `variaciones_auditoria` (p. ej. `parcial` y `completa`), los cuatro solucionadores garantizan seleccionar **a lo sumo una variación por etapa**. Los algoritmos voraces soportan además *upgrade* incremental (`parcial → completa` con costo marginal $\Delta w = \max(0, w_{\text{nueva}} - w_{\text{prev}})$ cuando $S_{\text{prev}} \subseteq S_{\text{nueva}}$).
 
 ### 3.3. Variante 3 — Ruta Crítica en DAG y Aceleración bajo Presupuesto
 * **Ordenamiento Topológico y CPM (`orden_topologico.py`, `ruta_critica_dag.py`):**
@@ -129,6 +130,7 @@ Conserva todas las claves de la Primera Entrega (`aceleracion_dp`, `auditoria_vo
 * `ruta_critica_dag`: `duracion_critica`, `camino_critico`, `etapas_criticas`, `orden_topologico`, `tiempos_por_etapa`, `traza_dp`, `metricas`.
 * `aceleracion_dag`: `metodo`, `duracion_critica_original`, `duracion_critica_final`, `etapas_aceleradas`, `es_optimo_certificado`, `traza_iteraciones`.
 * `auditoria_importancia`: `costo_total`, `importancia_cubierta`, `cota_armonica_clasica_Hr`, `cota_armonica_importancia_continua`, `cota_armonica_importancia_discreta`, `traza_paso_a_paso`.
+* `auditoria_exacta`: (en `--metodo-auditoria auto` con $r \le 18$, o `exacto`) `costo_total` ($OPT$), `interacciones_seleccionadas`, `es_optimo_certificado`, `nodos_explorados` y `comparativa_cotas` (`ratio_ponderada_vs_opt`, `exceso_ponderada`, `cumple_cota_Hr`, `cumple_cota_importancia`).
 * `optimizacion_conjunta`: `es_factible`, `es_optimo_certificado`, `costo_auditoria`, `costo_aceleracion`, `duracion_final`, `etapas_aceleradas`, `interacciones_auditadas`, `comparativa_repartos`.
 
 ---
@@ -143,11 +145,14 @@ python main.py --input data/casos --metodo-dag todos --metodo-conjunto auto
 # Imponer tope individual de aceleración en optimización conjunta
 python main.py --input data/casos/entrada_G3_mochila_20_nodos.json --tope-aceleracion 72
 
+# Controlar certificación exacta de auditoría en consola y JSON (auto | exacto | voraz)
+python main.py --input data/casos/entrada_G3_mochila_20_nodos.json --metodo-auditoria exacto
+
 # Ejecutar batería experimental completa (genera JSON, tabla MD y 5 PNGs en docs/figuras/)
 python experimentos.py
 python experimentos.py --rapido
 
-# Ejecutar las 17 pruebas automatizadas (Fases 1 a 4)
+# Ejecutar las 19 pruebas automatizadas (Fases 1 a 4)
 python -m unittest discover -s tests -v
 ```
 
@@ -159,7 +164,7 @@ python -m unittest discover -s tests -v
 
 | Caso | Ruta Crítica Inicial | Aceleración Individual | Auditoría (Estándar / Chvátal / Importancia / Exacta) | Optimización Conjunta Exacta |
 | :--- | :---: | :---: | :---: | :---: |
-| `entrada_G3_mochila_20_nodos` ($n=20, B=72, B_{\text{conj}}=100$) | $501$ u | $446$ u (DP, costo $72$) | $29.0$ / $26.0$ / $28.0$ / **$24.0$** | **$443$ u** ($24 + 76 = 100$) |
+| `entrada_G3_mochila_20_nodos` ($n=20, B=72, B_{\text{conj}}=100$) | $501$ u | $446$ u (DP, costo $72$) | $29.0$ / $26.0$ / $27.0$ / **$24.0$** | **$443$ u** ($24 + 76 = 100$) |
 | `entrada_G3_dag_paralelo` ($n=10, m=13, B=19, B_{\text{conj}}=35$) | $76$ u (serie: $170$) | $66$ u (B&B, costo $19$; voraz: $67$) | $14.0$ / $16.0$ / $15.0$ / **$14.0$** | **$66$ u** ($14 + 19 = 33 \le 35$) |
 
 ### 6.2. Resumen de Validación Experimental (`seed = 2026`, 5 repeticiones)

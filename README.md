@@ -11,7 +11,7 @@
 Este repositorio contiene la solución algorítmica formal, reproducible y verificada experimentalmente para la **Entrega Final** del proyecto de **Análisis y Diseño de Algoritmos**. El sistema modela y optimiza flujos de trabajo (tanto en cadena en serie como en grafos acíclicos dirigidos generales con etapas en paralelo) junto con la cobertura normativa de riesgos de auditoría:
 
 1. **Parte 1 — Aceleración Óptima de Cadena en Serie:** Minimiza la duración total de una cadena de $n$ etapas bajo presupuesto entero $B$ mediante **Programación Dinámica (Mochila 0/1)** en tiempo exacto pseudo-polinomial $\Theta(n \cdot B)$.
-2. **Parte 2 — Cobertura de Auditoría (Set Cover):** Cubre el $100\%$ de las $r$ categorías de riesgo mediante **Algoritmo Voraz Estándar** ($\mathcal{O}(n_{\text{aud}} \cdot r^2)$, cota $H_r \le \ln r + 1$), **Voraz Ponderado por Costo** (Chvátal, 1979) y un **solucionador exacto Branch & Bound** para certificar $OPT$.
+2. **Parte 2 — Cobertura de Auditoría (Set Cover):** Cubre el $100\%$ de las $r$ categorías de riesgo mediante **Algoritmo Voraz Estándar** ($\mathcal{O}(n_{\text{aud}} \cdot r^2)$, cota $H_r \le \ln r + 1$), **Voraz Ponderado por Costo** (Chvátal, 1979) y un **solucionador exacto Branch & Bound** para certificar $OPT$ y contrastar empíricamente la cota armónica desde `main.py` (`--metodo-auditoria`). Todos los solvers respetan la **exclusión mutua por etapa** cuando una etapa define múltiples `variaciones_auditoria` (con soporte de *upgrade* incremental `parcial -> completa` en los voraces).
 3. **Variante 1 — Importancia de Categorías de Riesgo:** Incorpora pesos heterogéneos $p_k > 0$ por categoría minimizando el ratio costo / importancia marginal ($\mathcal{O}(n_{\text{aud}} \cdot r^2)$) con la cota armónica adaptada $1 + \ln(P / p_{\min})$.
 4. **Variante 2 — Optimización Conjunta:** Decide simultáneamente qué etapas acelerar y qué interacciones auditar bajo un presupuesto único $B_{\text{conj}}$ (modo exacto certificado y modo heurístico polinomial/pseudo-polinomial, tanto en serie como en DAG).
 5. **Variante 3 — Flujo General en DAG y Ruta Crítica:** Valida aciclicidad y calcula la ruta más larga mediante ordenamiento topológico (Kahn) + programación dinámica en tiempo $\Theta(n + m)$, seguido de aceleración en DAG (delegación exacta a DP en cadenas, heurística voraz con conteo de rutas críticas en $\mathcal{O}(n^2(n+m))$ y Branch & Bound exacto).
@@ -46,7 +46,7 @@ python main.py --input data/casos/entrada_G3_dag_paralelo.json --metodo-dag todo
 # 4. Ejecutar la validación experimental completa (genera JSON, tablas MD y 5 gráficas PNG)
 python experimentos.py
 
-# 5. Ejecutar la suite completa de pruebas automatizadas (17 tests)
+# 5. Ejecutar la suite completa de pruebas automatizadas (19 tests)
 python -m unittest discover -s tests -v
 ```
 
