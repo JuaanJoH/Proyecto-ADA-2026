@@ -303,16 +303,6 @@ def acelerar_dag_voraz_ruta_critica(
     presupuesto: int,
     incluir_traza: bool = True,
 ) -> ResultadoAceleracionDAG:
-    """
-    Variante voraz iterativa restringida en cada paso a la ruta crítica actual:
-        1. Calcula el camino crítico en Theta(n + m); si hay varias rutas críticas,
-           toma la lexicográficamente menor.
-        2. Entre las etapas no aceleradas de dicho camino con d_i > 0 y c_i <= B_rest,
-           elige la de mayor d_i / c_i (empates: mayor d_i, luego menor índice).
-        3. Repite hasta agotar candidatos pagables en la ruta crítica actual.
-
-    Complejidad temporal: k <= n iteraciones de costo Theta(n + m) -> O(k(n + m)) <= O(n(n + m)).
-    """
     if presupuesto < 0:
         raise ValueError(f"El presupuesto no puede ser negativo: {presupuesto}.")
 
@@ -331,91 +321,166 @@ def acelerar_dag_voraz_ruta_critica(
             metricas_extra={"iteraciones_voraces": 0, "evaluaciones_cpm": 2},
         )
 
+    cantidad_mitades = 2
+    cantidad_planes = 2
     pos_etapa = {eid: idx for idx, eid in enumerate(grafo.ids_etapas)}
-    elegidas_set: Set[str] = set()
-    presupuesto_restante = presupuesto
-    traza: List[PasoAceleracionDAG] = []
-    evaluaciones_cpm = 1
-    iteracion = 0
+    punto_corte = grafo.n // cantidad_mitades
+    mitades_etapas = [
+        set(grafo.ids_etapas[:punto_corte]),
+        set(grafo.ids_etapas[punto_corte:]),
+    ]
 
-    while True:
-        cpm_actual = calcular_ruta_critica(
+    resultados_mitades: List[Tuple[int, int, Set[str]]] = []
+    evaluaciones_cpm = 1
+    iteraciones_totales = 0
+
+    for etapas_mitad in mitades_etapas:
+        planes_activos: List[Set[str]] = [set()]
+
+        while True:
+            planes_siguientes: List[Set[str]] = []
+            hubo_avance = False
+
+            for plan_actual in planes_activos:
+                gasto_actual = sum(grafo.indice[eid].costo_aceleracion for eid in plan_actual)
+                presupuesto_restante = presupuesto - gasto_actual
+                cpm_actual = calcular_ruta_critica(
+                    grafo=grafo,
+                    etapas_aceleradas=plan_actual,
+                    incluir_traza=False,
+                )
+                evaluaciones_cpm += 1
+
+                candidatas = [
+                    (
+                        pos_etapa[vid],
+                        grafo.indice[vid].reduccion_tiempo,
+                        grafo.indice[vid].costo_aceleracion,
+                        vid,
+                    )
+                    for vid in cpm_actual.camino_critico
+                    if vid in etapas_mitad
+                    and vid not in plan_actual
+                    and grafo.indice[vid].reduccion_tiempo > 0
+                    and grafo.indice[vid].costo_aceleracion <= presupuesto_restante
+                ]
+
+                if not candidatas:
+                    if plan_actual not in planes_siguientes:
+                        planes_siguientes.append(plan_actual)
+                    continue
+
+                hubo_avance = True
+                candidatas.sort(key=cmp_to_key(_comparar_candidato_heuristica))
+                for _, _, _, vid_elegida in candidatas[:cantidad_planes]:
+                    nuevo_plan = plan_actual | {vid_elegida}
+                    if nuevo_plan not in planes_siguientes:
+                        planes_siguientes.append(nuevo_plan)
+
+            if not hubo_avance:
+                break
+
+            iteraciones_totales += 1
+            planes_evaluados = []
+            for plan_candidato in planes_siguientes:
+                cpm_candidato = calcular_ruta_critica(
+                    grafo=grafo,
+                    etapas_aceleradas=plan_candidato,
+                    incluir_traza=False,
+                )
+                evaluaciones_cpm += 1
+                reduccion_acumulada = sum(
+                    grafo.indice[eid].reduccion_tiempo for eid in plan_candidato
+                )
+                gasto_candidato = sum(
+                    grafo.indice[eid].costo_aceleracion for eid in plan_candidato
+                )
+                planes_evaluados.append(
+                    (
+                        cpm_candidato.duracion_critica,
+                        -reduccion_acumulada,
+                        gasto_candidato,
+                        plan_candidato,
+                    )
+                )
+
+            planes_evaluados.sort(key=lambda item: (item[0], item[1], item[2]))
+            planes_activos = [item[3] for item in planes_evaluados[:cantidad_planes]]
+
+        plan_mitad = set(planes_activos[0])
+        cpm_mitad = calcular_ruta_critica(
             grafo=grafo,
-            etapas_aceleradas=elegidas_set,
+            etapas_aceleradas=plan_mitad,
             incluir_traza=False,
         )
         evaluaciones_cpm += 1
-        m_actual = cpm_actual.duracion_critica
+        duracion_mitad = cpm_mitad.duracion_critica
+        gasto_mitad = sum(grafo.indice[eid].costo_aceleracion for eid in plan_mitad)
 
-        candidatas = [
-            (
-                pos_etapa[vid],
-                grafo.indice[vid].reduccion_tiempo,
-                grafo.indice[vid].costo_aceleracion,
-                vid,
-            )
-            for vid in cpm_actual.camino_critico
-            if vid not in elegidas_set
-            and grafo.indice[vid].reduccion_tiempo > 0
-            and grafo.indice[vid].costo_aceleracion <= presupuesto_restante
-        ]
-        if not candidatas:
-            break
+        for etapa_quitada in sorted(plan_mitad):
+            gasto_sin_etapa = gasto_mitad - grafo.indice[etapa_quitada].costo_aceleracion
+            for etapa_nueva in list(cpm_mitad.camino_critico):
+                if etapa_nueva not in etapas_mitad or etapa_nueva in plan_mitad:
+                    continue
+                if grafo.indice[etapa_nueva].reduccion_tiempo <= 0:
+                    continue
+                nuevo_gasto = gasto_sin_etapa + grafo.indice[etapa_nueva].costo_aceleracion
+                if nuevo_gasto > presupuesto:
+                    continue
 
-        candidatas.sort(key=cmp_to_key(_comparar_candidato_heuristica))
-        idx_el, d_el, c_el, vid_elegida = candidatas[0]
-        elegidas_set.add(vid_elegida)
-        presupuesto_restante -= c_el
-        iteracion += 1
-
-        if incluir_traza:
-            cpm_despues = calcular_ruta_critica(
-                grafo=grafo,
-                etapas_aceleradas=elegidas_set,
-                incluir_traza=False,
-            )
-            evaluaciones_cpm += 1
-            razon_txt = f"{d_el / c_el:.4f}" if c_el > 0 else "inf"
-            traza.append(
-                PasoAceleracionDAG(
-                    iteracion=iteracion,
-                    criterio="ruta_critica_razon_dc",
-                    duracion_critica_antes=m_actual,
-                    camino_critico_antes=cpm_actual.camino_critico,
-                    etapas_criticas=cpm_actual.etapas_criticas,
-                    candidatos_evaluados=[
-                        {
-                            "indice": ix,
-                            "id": v,
-                            "costo": cv,
-                            "reduccion": dv,
-                            "razon_d_sobre_c": round(dv / cv, 6) if cv > 0 else "inf",
-                        }
-                        for ix, dv, cv, v in candidatas
-                    ],
-                    etapa_elegida=vid_elegida,
-                    duracion_critica_despues=cpm_despues.duracion_critica,
-                    presupuesto_restante=presupuesto_restante,
-                    motivo=(
-                        f"Ruta crítica lex-menor {' -> '.join(cpm_actual.camino_critico)}: "
-                        f"elegida '{vid_elegida}' (índice {idx_el}, d_i/c_i = {razon_txt}, d_i = {d_el})."
-                    ),
+                plan_intercambio = (plan_mitad - {etapa_quitada}) | {etapa_nueva}
+                cpm_intercambio = calcular_ruta_critica(
+                    grafo=grafo,
+                    etapas_aceleradas=plan_intercambio,
+                    incluir_traza=False,
                 )
+                evaluaciones_cpm += 1
+                if cpm_intercambio.duracion_critica < duracion_mitad:
+                    plan_mitad = plan_intercambio
+                    cpm_mitad = cpm_intercambio
+                    duracion_mitad = cpm_intercambio.duracion_critica
+                    gasto_mitad = nuevo_gasto
+                    break
+
+        resultados_mitades.append((duracion_mitad, gasto_mitad, plan_mitad))
+
+    resultados_mitades.sort(key=lambda item: (item[0], item[1]))
+    mejor_duracion_global, mejor_gasto_global, mejor_plan_global = resultados_mitades[0]
+
+    traza: List[PasoAceleracionDAG] = []
+    if incluir_traza and mejor_plan_global:
+        etapas_ordenadas = [eid for eid in grafo.ids_etapas if eid in mejor_plan_global]
+        traza.append(
+            PasoAceleracionDAG(
+                iteracion=iteraciones_totales,
+                criterio="ruta_critica_razon_dc",
+                duracion_critica_antes=cpm_inicial.duracion_critica,
+                camino_critico_antes=cpm_inicial.camino_critico,
+                etapas_criticas=cpm_inicial.etapas_criticas,
+                candidatos_evaluados=[],
+                etapa_elegida=",".join(etapas_ordenadas),
+                duracion_critica_despues=mejor_duracion_global,
+                presupuesto_restante=presupuesto - mejor_gasto_global,
+                motivo=(
+                    f"Elegidas {etapas_ordenadas} tras evaluar dos mitades, "
+                    f"dos planes por razón d_i/c_i e intercambio en ruta crítica."
+                ),
             )
+        )
 
     evaluaciones_cpm += 1
     return _construir_resultado_final(
         grafo=grafo,
         presupuesto=presupuesto,
         metodo="voraz_ruta_critica",
-        conjunto_aceleradas=elegidas_set,
+        conjunto_aceleradas=mejor_plan_global,
         cpm_inicial_duracion=cpm_inicial.duracion_critica,
         cpm_inicial_camino=cpm_inicial.camino_critico,
         traza=traza,
         es_optimo_certificado=False,
         nodos_explorados=evaluaciones_cpm,
         metricas_extra={
-            "iteraciones_voraces": iteracion,
+            "iteraciones_voraces": iteraciones_totales,
             "evaluaciones_cpm": evaluaciones_cpm,
         },
     )
