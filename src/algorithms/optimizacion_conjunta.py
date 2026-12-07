@@ -35,6 +35,7 @@ from src.algorithms.ruta_critica_dag import calcular_ruta_critica
 
 EPS = 1e-9
 UMBRAL_R_EXACTO = 18
+LIMITE_COSTOS_AUDITORIA = 2
 
 
 def _piso(valor: float) -> int:
@@ -340,7 +341,32 @@ def optimizar_flujo_y_auditoria_conjunta(
         )
 
     # ============================== MODO HEURÍSTICO ==============================
-    info, tabla_h = evaluar_con_tabla(candidatos_voraces())
+    coberturas_candidatas = candidatos_voraces()
+    _, interacciones_base, _ = coberturas_candidatas[0]
+    if interacciones_base:
+        primera_interaccion = interacciones_base[0]
+        sin_primera = [it for it in caso.interacciones if it.id != primera_interaccion.id]
+        res_alternativa = seleccionar_cobertura_ponderada(universo, sin_primera)
+        objs_alternativa = [por_id[i] for i in res_alternativa.interacciones_seleccionadas]
+        coberturas_candidatas.append(
+            ("voraz_ponderado_alternativo", objs_alternativa, res_alternativa.es_cobertura_completa)
+        )
+
+    dos_coberturas: List[Tuple[str, List[Interaccion], bool]] = []
+    costos_guardados: List[float] = []
+    for nombre, objs_cand, es_completa in coberturas_candidatas:
+        costo_auditoria = sum(it.costo for it in objs_cand)
+        if not es_completa or costo_auditoria > b_conj + EPS:
+            continue
+        if any(abs(costo_auditoria - previo) <= EPS for previo in costos_guardados):
+            continue
+        costos_guardados.append(costo_auditoria)
+        dos_coberturas.append((nombre, objs_cand, es_completa))
+        if len(dos_coberturas) == LIMITE_COSTOS_AUDITORIA:
+            break
+
+    seleccion_evaluar = dos_coberturas if dos_coberturas else coberturas_candidatas
+    info, tabla_h = evaluar_con_tabla(seleccion_evaluar)
     factibles = [c for c in info if c["factible"]]
     if not factibles:
         comparativa_h = [a_reparto(c) for c in info]
