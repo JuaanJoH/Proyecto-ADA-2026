@@ -352,13 +352,83 @@ def optimizar_flujo_y_auditoria_conjunta(
             False,
         )
     mejor = min(factibles, key=lambda c: (c["duracion"], c["costo_aud"] + c["usado"], c["nombre"]))
-    mejor_ahorro = mejor["ahorro"]
-    comparativa_h = [a_reparto(c, ahorro_ref=mejor_ahorro) for c in info]
     res_acel = mejor["res"]
     if res_acel is None:
         res_acel = acelerar_dag(grafo, mejor["b"], metodo="auto")
-    usado_total = round(mejor["costo_aud"] + res_acel.presupuesto_usado, 6)
-    objs = mejor["objs"]
+
+    objs = list(mejor["objs"])
+    costo_auditoria = mejor["costo_aud"]
+    presupuesto_aceleracion = mejor["b"]
+    etapas_elegidas = list(res_acel.etapas_aceleradas)
+    costo_aceleracion = res_acel.presupuesto_usado
+    duracion_actual = res_acel.duracion_critica_final
+    detalle_aceleracion = res_acel.a_diccionario()
+    universo_objetivo = set(universo)
+
+    for pos in range(len(objs)):
+        for candidata in caso.interacciones:
+            if any(it.id == candidata.id for it in objs):
+                continue
+            etapas_ocupadas = {
+                it.etapa_id for idx, it in enumerate(objs) if idx != pos and it.etapa_id is not None
+            }
+            if candidata.etapa_id in etapas_ocupadas:
+                continue
+            nuevas_interacciones = list(objs)
+            nuevas_interacciones[pos] = candidata
+            nuevo_costo_aud = sum(it.costo for it in nuevas_interacciones)
+            if nuevo_costo_aud >= costo_auditoria:
+                continue
+            riesgos_cubiertos = set().union(*(it.riesgos_cubiertos for it in nuevas_interacciones))
+            if not universo_objetivo.issubset(riesgos_cubiertos):
+                continue
+            nuevo_presupuesto_acel = remanente(nuevo_costo_aud)
+            metodo_acel = "auto" if es_cadena else "voraz"
+            nueva_acel = acelerar_dag(grafo, nuevo_presupuesto_acel, metodo=metodo_acel)
+            if nueva_acel.duracion_critica_final < duracion_actual:
+                objs = nuevas_interacciones
+                costo_auditoria = nuevo_costo_aud
+                presupuesto_aceleracion = nuevo_presupuesto_acel
+                etapas_elegidas = list(nueva_acel.etapas_aceleradas)
+                costo_aceleracion = nueva_acel.presupuesto_usado
+                duracion_actual = nueva_acel.duracion_critica_final
+                detalle_aceleracion = nueva_acel.a_diccionario()
+
+    for pos in range(len(etapas_elegidas)):
+        for etapa_entrante in grafo.ids_etapas:
+            if etapa_entrante in etapas_elegidas:
+                continue
+            etapa_saliente = etapas_elegidas[pos]
+            nuevo_costo_acel = (
+                costo_aceleracion
+                - grafo.indice[etapa_saliente].costo_aceleracion
+                + grafo.indice[etapa_entrante].costo_aceleracion
+            )
+            if nuevo_costo_acel > presupuesto_aceleracion:
+                continue
+            nuevas_etapas = list(etapas_elegidas)
+            nuevas_etapas[pos] = etapa_entrante
+            nueva_duracion = calcular_ruta_critica(
+                grafo, set(nuevas_etapas), incluir_traza=False
+            ).duracion_critica
+            if nueva_duracion < duracion_actual:
+                etapas_elegidas = nuevas_etapas
+                costo_aceleracion = nuevo_costo_acel
+                duracion_actual = nueva_duracion
+
+    etapas_elegidas = [eid for eid in grafo.ids_etapas if eid in set(etapas_elegidas)]
+    mejor_ahorro = duracion_original - duracion_actual
+    mejor.update(
+        objs=objs,
+        costo_aud=costo_auditoria,
+        b=presupuesto_aceleracion,
+        duracion=duracion_actual,
+        ahorro=mejor_ahorro,
+        usado=costo_aceleracion,
+        etapas=etapas_elegidas,
+    )
+    comparativa_h = [a_reparto(c, ahorro_ref=mejor_ahorro) for c in info]
+    usado_total = round(mejor["costo_aud"] + costo_aceleracion, 6)
     ultima_fila_h = list(tabla_h[grafo.n]) if (es_cadena and tabla_h is not None) else None
     return ResultadoOptimizacionConjunta(
         metodo="conjunto_heuristico",
@@ -367,17 +437,17 @@ def optimizar_flujo_y_auditoria_conjunta(
         presupuesto_conjunto_disponible=b_conj,
         tope_aceleracion=tope_aceleracion,
         costo_auditoria=mejor["costo_aud"],
-        costo_aceleracion=res_acel.presupuesto_usado,
+        costo_aceleracion=costo_aceleracion,
         costo_conjunto_usado=usado_total,
         presupuesto_conjunto_remanente=round(b_conj - usado_total, 6),
         duracion_original=duracion_original,
-        duracion_final=res_acel.duracion_critica_final,
+        duracion_final=duracion_actual,
         ahorro_tiempo=mejor_ahorro,
-        etapas_aceleradas=list(res_acel.etapas_aceleradas),
+        etapas_aceleradas=etapas_elegidas,
         interacciones_auditadas=[it.id for it in objs],
         es_cobertura_completa=True,
         comparativa_repartos=comparativa_h,
-        detalle_aceleracion=res_acel.a_diccionario(),
+        detalle_aceleracion=detalle_aceleracion,
         detalle_auditoria={
             "metodo": mejor["nombre"],
             "costo_total": mejor["costo_aud"],
