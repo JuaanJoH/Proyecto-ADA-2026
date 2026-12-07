@@ -20,6 +20,8 @@ import math
 from typing import Any, Dict, List, Optional, Tuple
 
 from src.models.caso_prueba_entrada import CasoPruebaEntrada
+from src.models.etapa import Etapa
+from src.models.grafo_flujo import GrafoFlujo
 from src.models.interaccion import Interaccion
 from src.models.resultado_optimizacion_conjunta import (
     EvaluacionRepartoConjunto,
@@ -35,6 +37,7 @@ from src.algorithms.ruta_critica_dag import calcular_ruta_critica
 
 EPS = 1e-9
 UMBRAL_R_EXACTO = 18
+CANTIDAD_MITADES = 2
 
 
 def _piso(valor: float) -> int:
@@ -351,6 +354,42 @@ def optimizar_flujo_y_auditoria_conjunta(
             {},
             False,
         )
+
+    punto_corte = len(grafo.etapas) // CANTIDAD_MITADES
+    mitades_etapas = (grafo.etapas[:punto_corte], grafo.etapas[punto_corte:])
+    grafos_mitades = []
+    for etapas_mitad in mitades_etapas:
+        ids_mitad = {etapa.id for etapa in etapas_mitad}
+        etapas_filtradas = [
+            Etapa(
+                id=etapa.id,
+                nombre=etapa.nombre,
+                duracion_original=etapa.duracion_original,
+                costo_aceleracion=etapa.costo_aceleracion,
+                reduccion_tiempo=etapa.reduccion_tiempo if etapa.id in ids_mitad else 0,
+            )
+            for etapa in grafo.etapas
+        ]
+        grafos_mitades.append(GrafoFlujo(etapas_filtradas, grafo.aristas, grafo.flujo_inferido))
+
+    metodo_acel = "auto" if es_cadena else "voraz"
+    for candidato in factibles:
+        resultados_mitades = [
+            acelerar_dag(grafo_mitad, candidato["b"], metodo=metodo_acel)
+            for grafo_mitad in grafos_mitades
+        ]
+        mejor_mitad = min(
+            resultados_mitades,
+            key=lambda r: (r.duracion_critica_final, r.presupuesto_usado),
+        )
+        candidato.update(
+            duracion=mejor_mitad.duracion_critica_final,
+            ahorro=duracion_original - mejor_mitad.duracion_critica_final,
+            usado=mejor_mitad.presupuesto_usado,
+            etapas=list(mejor_mitad.etapas_aceleradas),
+            res=mejor_mitad,
+        )
+
     mejor = min(factibles, key=lambda c: (c["duracion"], c["costo_aud"] + c["usado"], c["nombre"]))
     mejor_ahorro = mejor["ahorro"]
     comparativa_h = [a_reparto(c, ahorro_ref=mejor_ahorro) for c in info]
