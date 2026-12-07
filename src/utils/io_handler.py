@@ -118,9 +118,9 @@ def cargar_caso_prueba(ruta_archivo: Union[str, Path]) -> CasoPruebaEntrada:
         raise ValueError(f"La raíz del JSON en {ruta_archivo} debe ser un objeto.")
 
     flujo = _parsear_flujo(datos)
-    es_formato_profesora = "parametros" in datos or "categorias_riesgo" in datos
+    es_formato_extendido = "parametros" in datos or "categorias_riesgo" in datos
 
-    if es_formato_profesora:
+    if es_formato_extendido:
         id_caso = str(datos.get("id_caso", datos.get("caso", path.stem)))
         params = datos.get("parametros", {})
         sufijo_var = f" ({params['variante']})" if "variante" in params else ""

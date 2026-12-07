@@ -28,7 +28,7 @@ Proyecto-ADA/
 ├── data/
 │   ├── casos/                                 # Casos JSON propios (base 20 nodos, controles P1..P3, invalidos/)
 │   ├── casos_sinteticos/                      # [NUEVO] 5 instancias DAG sintéticas reproducibles (n=25..400)
-│   └── resultados/                            # JSONs exportados con métricas, tiempos, trazas y semilla fija
+│   └── resultados/                            # JSONs exportados con métricas, tiempos, trazas, semilla fija y resumen_experimentos.md
 ├── src/
 │   ├── models/
 │   │   ├── etapa.py                           # Dataclass de etapa (duración, costo aceleración, reducción)
@@ -168,18 +168,18 @@ Conserva todas las llaves originales de la Primera Entrega (`id_caso`, `timestam
 ```json
 {
   "id_caso": "entrada_G3_mochila_20_nodos",
-  "timestamp_utc": "2026-12-07T00:50:01+00:00",
+  "timestamp_utc": "2026-12-07T01:28:33.566040+00:00",
   "seed": 2026,
   "tiempos_ejecucion_segundos": {
-    "aceleracion_dp_segundos": 0.0003671,
-    "auditoria_voraz_segundos": 0.0003433,
-    "auditoria_ponderada_segundos": 0.0005320,
-    "ruta_critica_dag_segundos": 0.0002028,
-    "aceleracion_dag_segundos": 0.0056462,
-    "auditoria_importancia_segundos": 0.0009352,
-    "auditoria_exacta_segundos": 0.0032875,
-    "optimizacion_conjunta_segundos": 0.0068443,
-    "total_ejecucion_segundos": 0.0181584
+    "aceleracion_dp_segundos": 0.0001481,
+    "auditoria_voraz_segundos": 0.0001453,
+    "auditoria_ponderada_segundos": 0.000202,
+    "ruta_critica_dag_segundos": 0.0000851,
+    "aceleracion_dag_segundos": 0.0031895,
+    "auditoria_importancia_segundos": 0.0003871,
+    "auditoria_exacta_segundos": 0.001752,
+    "optimizacion_conjunta_segundos": 0.002429,
+    "total_ejecucion_segundos": 0.0083381
   },
   "aceleracion_dp": {
     "ahorro_optimo": 55,

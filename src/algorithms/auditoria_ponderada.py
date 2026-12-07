@@ -102,23 +102,25 @@ def seleccionar_cobertura_ponderada(
                 "ratio_costo_efectividad": round(ratio, 4) if ratio != float("inf") else None,
             })
 
-            # Criterio: minimizar ratio; desempate simétrico por mayor cantidad de nuevos, luego ID
+            # Criterio: minimizar ratio (comparación racional exacta); desempate por mayor cantidad de nuevos, luego ID
             if cantidad_nuevos > 0:
-                if abs(ratio - mejor_ratio) <= 1e-9:
-                    if cantidad_nuevos > mejor_cantidad_nuevos:
-                        mejor_ratio = ratio
-                        mejor_cantidad_nuevos = cantidad_nuevos
-                        mejor_costo_marginal = costo_marginal
-                        mejor_interaccion = candidata
-                        mejores_riesgos_nuevos = nuevos
-                    elif cantidad_nuevos == mejor_cantidad_nuevos and mejor_interaccion is not None:
-                        if str(candidata.id) < str(mejor_interaccion.id):
-                            mejor_ratio = ratio
-                            mejor_cantidad_nuevos = cantidad_nuevos
-                            mejor_costo_marginal = costo_marginal
-                            mejor_interaccion = candidata
-                            mejores_riesgos_nuevos = nuevos
-                elif ratio < mejor_ratio:
+                if mejor_interaccion is None:
+                    es_mejor = True
+                else:
+                    izq = costo_marginal * mejor_cantidad_nuevos
+                    der = mejor_costo_marginal * cantidad_nuevos
+                    if abs(izq - der) <= 1e-9:
+                        es_mejor = (
+                            cantidad_nuevos > mejor_cantidad_nuevos
+                            or (
+                                cantidad_nuevos == mejor_cantidad_nuevos
+                                and str(candidata.id) < str(mejor_interaccion.id)
+                            )
+                        )
+                    else:
+                        es_mejor = izq < der
+
+                if es_mejor:
                     mejor_ratio = ratio
                     mejor_cantidad_nuevos = cantidad_nuevos
                     mejor_costo_marginal = costo_marginal
@@ -155,8 +157,8 @@ def seleccionar_cobertura_ponderada(
                 candidatos_evaluados=sorted(
                     evaluacion_candidatos,
                     key=lambda x: (
-                        x["ratio_costo_efectividad"]
-                        if x["ratio_costo_efectividad"] is not None
+                        (x["costo"] / x["cantidad_nuevos"])
+                        if x["cantidad_nuevos"] > 0
                         else float("inf"),
                         -x["cantidad_nuevos"],
                         str(x["id"]),

@@ -1,16 +1,16 @@
 {
   "id_caso": "control_G3_paralelo_B4",
-  "timestamp_utc": "2026-12-07T00:58:18.070542+00:00",
+  "timestamp_utc": "2026-12-07T01:28:33.509001+00:00",
   "tiempos_ejecucion_segundos": {
-    "aceleracion_dp_segundos": 4.9e-05,
-    "auditoria_voraz_segundos": 5.65e-05,
-    "auditoria_ponderada_segundos": 3.98e-05,
-    "ruta_critica_dag_segundos": 6.3e-05,
-    "aceleracion_dag_segundos": 0.0006528,
-    "auditoria_importancia_segundos": 6.14e-05,
-    "auditoria_exacta_segundos": 5.85e-05,
+    "aceleracion_dp_segundos": 5.62e-05,
+    "auditoria_voraz_segundos": 7.34e-05,
+    "auditoria_ponderada_segundos": 5.44e-05,
+    "ruta_critica_dag_segundos": 7.34e-05,
+    "aceleracion_dag_segundos": 0.0008316,
+    "auditoria_importancia_segundos": 0.0008896,
+    "auditoria_exacta_segundos": 6.15e-05,
     "optimizacion_conjunta_segundos": 0.0,
-    "total_ejecucion_segundos": 0.000981
+    "total_ejecucion_segundos": 0.0020401
   },
   "aceleracion_dp": {
     "ahorro_optimo": 8,
@@ -984,9 +984,9 @@
           "limite_nodos": 2000000
         }
       },
-      "tiempo_voraz_segundos": 0.0001686,
-      "tiempo_voraz_ruta_critica_segundos": 0.0001475,
-      "tiempo_exacto_segundos": 0.0003367
+      "tiempo_voraz_segundos": 0.0002114,
+      "tiempo_voraz_ruta_critica_segundos": 0.0002006,
+      "tiempo_exacto_segundos": 0.0004196
     }
   },
   "auditoria_importancia": {

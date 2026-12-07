@@ -248,7 +248,7 @@ Se diseñó la instancia propia \texttt{data/casos/control\_pieza1\_auditoria\_c
       \item Paso 3 ($U_3 = \{R_3, R_7\}$): elige \texttt{E07\_completa} con $\rho = 3/1 = 3.0000$ (cubre $\{R_7\}$).
       \item Paso 4 ($U_4 = \{R_3\}$): empatan \texttt{E02\_completa} ($4/1 = 4.0$) y \texttt{E06\_completa} ($4/1 = 4.0$); por menor ID elige \texttt{E02\_completa} (cubre $\{R_3\}$).
     \end{enumerate}
-    Total voraz: $\mathbf{13.00}$ ($0.1688\text{ ms}$).
+    Total voraz: $\mathbf{13.00}$ ($0.1501\text{ ms}$).
   \item \textbf{Contraste contra $OPT$ y $H(d)$:} \texttt{auditoria\_exacta.py} certifica $OPT = \mathbf{11.00}$ con $\{\texttt{E02\_completa}, \texttt{E05\_completa}, \texttt{E07\_completa}\}$ ($4 + 4 + 3 = 11$). El cociente observado cumple $13 / 11 = \mathbf{1.1818} \le H(3) = \mathbf{1.8333}$. En el caso base de $20$ nodos ($d=4$), obtiene $26 / 24 = 1.0833 \le H(4) = 2.0833$.
   \item \textbf{Medición empírica frente a $T(n_{\text{aud}}, r)$:} evaluada sobre $6$ tamaños crecientes en peor caso cuadrático ($r \in \{40, 80, 140, 220, 320, 440\}$ con $n_{\text{aud}} = 500$, Figura~\ref{fig:exp2}), el ajuste a $\mathcal{O}(n_{\text{aud}}\cdot r^2)$ alcanza $\mathbf{R^2 = 0.9846}$, y sobre $159$ instancias contrastadas contra $OPT$ (Figura~\ref{fig:exp5}) registra \textbf{0 violaciones} de $H(d)$.
 \end{itemize}
@@ -363,7 +363,7 @@ Total: $T_{\text{CPM}}(n, m) = \Theta(n + m) + \Theta(n + m) + \Theta(n + m) + \
   \item \textbf{Selección voraz lineal (sin poda posterior):} un único barrido sobre la lista ordenada incorpora cada etapa con $c_i \le B_{\text{rest}}$ actualizando $B_{\text{rest}} \leftarrow B_{\text{rest}} - c_i$ en $\Theta(1)$ por etapa $\implies \mathcal{O}(n)$.
   \item \textbf{CPM final:} una llamada a \texttt{calcular\_ruta\_critica} con el conjunto elegido $X_{\text{heur}}$ para obtener $M(X_{\text{heur}})$ y la ruta crítica final lexicográficamente menor $\implies \Theta(n + m)$.
 \end{enumerate}
-Sumando las cinco fases:
+Sumando las cinco fases (con \texttt{incluir\_traza=False} en medición de tiempo puro; al activar la traza paso a paso en CLI se añaden $2k \le 2n$ evaluaciones CPM de diagnóstico):
 \begin{equation}
   T_{\text{heur}}(n, m) = \Theta(n + m) + \Theta(n) + \mathcal{O}(n \log n) + \mathcal{O}(n) + \Theta(n + m) = \mathcal{O}(n \log n + n + m).
 \end{equation}
@@ -421,12 +421,12 @@ La batería experimental (\texttt{python experimentos.py --seed 2026}) evalúa c
 \toprule
 \textbf{Caso (\texttt{data/casos/})} & \textbf{Pieza Evaluada} & \textbf{Resultado Voraz / Heurístico} & \textbf{Resultado Óptimo Exacto} & \textbf{Control / Garantía Verificada} & \textbf{Tiempo Total (ms)} \\
 \midrule
-\texttt{entrada\_G3\_mochila\_20\_nodos} & Base 1.ª Ent. + P1 + P2 & Aud.: $26.00$; Cadena: coincide & Serie: $\mathbf{446\text{ u}}$; Conj.: $\mathbf{443\text{ u}}$ & $26/24 \le H(4)=2.0833$; $\Delta_{\text{DP}} = 2\text{ u} / 4\text{ u}$ & $18.16$ \\
-\texttt{control\_pieza1\_auditoria\_costo} & Pieza 1 ($n=8, r=7, d=3$) & \texttt{[E01,E03,E07,E02]} $\to \mathbf{13.00}$ & \texttt{[E02,E05,E07]} $\to \mathbf{11.00}$ & $13/11 = 1.1818 \le H(3) = 1.8333$ & $2.10$ \\
-\texttt{control\_pieza2\_presupuesto\_unico} & Pieza 2 ($n=8, r=6, B=28$) & Pond.: $11.0 \to b=17 \to M=99$ & Mín.: $8.0 \to b^*=20 \to \mathbf{M=94}$ & Pérdida en \texttt{DP[8]}: $\mathbf{5\text{ u}}$ (pond.) / $\mathbf{8\text{ u}}$ (est.) & $3.73$ \\
-\texttt{control\_G3\_paralelo\_B4} & Pieza 3 Control Guía ($B=4$) & $\mathbf{\{B\} \to 35\text{ u}}$ & $\mathbf{\{C\} \to 28\text{ u}}$ ($A\to B\to D$) & Reproduce exacto el control de la guía & $2.08$ \\
-\texttt{control\_pieza3\_paralelo\_sin\_cruce} & Pieza 3 Propio ($n=9, B=16$) & \texttt{[E04,E05,E06,E07]} $\to \mathbf{54\text{ u}}$ & \texttt{[E02,E06,E09]} $\to \mathbf{43\text{ u}}$ & Costo óptimo $14/16$, 3 ramas sin cruce & $4.64$ \\
-\texttt{entrada\_G3\_dag\_paralelo} & Caso integral DAG ($B_{\text{conj}}=35$) & Heur. DAG: $76\text{ u}$; Aud.: $16.00$ & DAG y Conjunta: $\mathbf{66\text{ u}}$ & Convergencia triple, costo total $33/35$ & $15.72$ \\
+\texttt{entrada\_G3\_mochila\_20\_nodos} & Base 1.ª Ent. + P1 + P2 & Aud.: $26.00$; Cadena: coincide & Serie: $\mathbf{446\text{ u}}$; Conj.: $\mathbf{443\text{ u}}$ & $26/24 \le H(4)=2.0833$; $\Delta_{\text{DP}} = 2\text{ u} / 4\text{ u}$ & $8.34$ \\
+\texttt{control\_pieza1\_auditoria\_costo} & Pieza 1 ($n=8, r=7, d=3$) & \texttt{[E01,E03,E07,E02]} $\to \mathbf{13.00}$ & \texttt{[E02,E05,E07]} $\to \mathbf{11.00}$ & $13/11 = 1.1818 \le H(3) = 1.8333$ & $1.34$ \\
+\texttt{control\_pieza2\_presupuesto\_unico} & Pieza 2 ($n=8, r=6, B=28$) & Pond.: $11.0 \to b=17 \to M=99$ & Mín.: $8.0 \to b^*=20 \to \mathbf{M=94}$ & Pérdida en \texttt{DP[8]}: $\mathbf{5\text{ u}}$ (pond.) / $\mathbf{8\text{ u}}$ (est.) & $5.33$ \\
+\texttt{control\_G3\_paralelo\_B4} & Pieza 3 Control Guía ($B=4$) & $\mathbf{\{B\} \to 35\text{ u}}$ & $\mathbf{\{C\} \to 28\text{ u}}$ ($A\to B\to D$) & Reproduce exacto el control de la guía & $2.04$ \\
+\texttt{control\_pieza3\_paralelo\_sin\_cruce} & Pieza 3 Propio ($n=9, B=16$) & \texttt{[E04,E05,E06,E07]} $\to \mathbf{54\text{ u}}$ & \texttt{[E02,E06,E09]} $\to \mathbf{43\text{ u}}$ & Costo óptimo $14/16$, 3 ramas sin cruce & $1.94$ \\
+\texttt{entrada\_G3\_dag\_paralelo} & Caso integral DAG ($B_{\text{conj}}=35$) & Heur. DAG: $76\text{ u}$; Aud.: $16.00$ & DAG y Conjunta: $\mathbf{66\text{ u}}$ & Convergencia triple, costo total $33/35$ & $7.17$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -442,7 +442,7 @@ La batería experimental (\texttt{python experimentos.py --seed 2026}) evalúa c
 \textbf{Experimento / Pieza} & \textbf{Escalas Evaluadas ($\ge 6$ tamaños)} & \textbf{Complejidad Teórica} & $\mathbf{R^2}$ & \textbf{Constante $c$ (s/op)} \\
 \midrule
 1A. Base Parte 1: DP Mochila 0/1 vs. $n$ & $n \in \{100, 250, 500, 1000, 2000, 3500\}$, $B=400$ & $\Theta(n \cdot B)$ & \textbf{0.9975} & $2.525 \times 10^{-7}$ \\
-1B. Base Parte 1: DP Mochila 0/1 vs. $B = 2^k$ & $k \in \{7, 8, 9, 10, 11, 12, 13\}$ bits ($n=250$) & $\Theta(n \cdot 2^k)$ & \textbf{0.9996} & $2.168 \times 10^{-7}$ \\
+1B. Base Parte 1: DP Mochila 0/1 vs. $B = 2^{k-1}$ & $B \in \{64,\dots,4096\}$ ($k \in \{7,\dots,13\}$ bits, $n=250$) & $\Theta(n \cdot 2^k)$ & \textbf{0.9996} & $2.168 \times 10^{-7}$ \\
 2A. Base Parte 2: Auditoría Voraz Estándar vs. $r$ & $r \in \{40, 80, 140, 220, 320, 440\}$, $n_{\text{aud}}=500$ & $\mathcal{O}(n_{\text{aud}} \cdot r^2)$ & \textbf{0.9882} & $3.129 \times 10^{-9}$ \\
 2B. \textbf{Pieza 1}: Auditoría Ponderada Chvátal vs. $r$ & $r \in \{40, 80, 140, 220, 320, 440\}$, $n_{\text{aud}}=500$ & $\mathcal{O}(n_{\text{aud}} \cdot r^2)$ & \textbf{0.9846} & $2.027 \times 10^{-9}$ \\
 2C. Extensión Importancia Heterogénea vs. $r$ & $r \in \{40, 80, 140, 220, 320, 440\}$, $n_{\text{aud}}=500$ & $\mathcal{O}(n_{\text{aud}} \cdot r^2)$ & \textbf{0.9659} & $5.366 \times 10^{-9}$ \\

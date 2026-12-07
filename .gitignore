@@ -15,8 +15,3 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
-
-# Archivos explicativos
-GUIA_PROYECTO.md
-GUIA_PROYECTO.pdf
-GUIA_PROYECTO.tex
