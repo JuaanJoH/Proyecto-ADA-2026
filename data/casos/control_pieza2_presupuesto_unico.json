@@ -1,0 +1,110 @@
+{
+  "id_caso": "control_pieza2_presupuesto_unico",
+  "descripcion": "Instancia propia inventada para Pieza 2: Presupuesto unico B=28 con cobertura minima y lectura en ultima fila DP (perdida voraz 5 u y 8 u)",
+  "parametros": {
+    "variante": "presupuesto_conjunto",
+    "numero_etapas": 8,
+    "numero_categorias_riesgo": 6,
+    "presupuesto_aceleracion_B": 20,
+    "presupuesto_conjunto_aceleracion_y_auditoria": 28
+  },
+  "flujo": [
+    { "origen": "E01", "destino": "E02" },
+    { "origen": "E02", "destino": "E03" },
+    { "origen": "E03", "destino": "E04" },
+    { "origen": "E04", "destino": "E05" },
+    { "origen": "E05", "destino": "E06" },
+    { "origen": "E06", "destino": "E07" },
+    { "origen": "E07", "destino": "E08" }
+  ],
+  "categorias_riesgo": [
+    { "id": "R1", "categoria": "sesgo", "importancia": 1 },
+    { "id": "R2", "categoria": "privacidad", "importancia": 1 },
+    { "id": "R3", "categoria": "formato", "importancia": 1 },
+    { "id": "R4", "categoria": "seguridad", "importancia": 1 },
+    { "id": "R5", "categoria": "trazabilidad", "importancia": 1 },
+    { "id": "R6", "categoria": "cumplimiento", "importancia": 1 }
+  ],
+  "etapas": [
+    {
+      "id": "E01",
+      "nombre": "Captura_Datos",
+      "duracion_normal": 15,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 7,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 4, "riesgos_cubiertos": ["R1", "R2", "R3"] }
+      ]
+    },
+    {
+      "id": "E02",
+      "nombre": "Limpieza_Estructural",
+      "duracion_normal": 18,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo_si_acelera": 9,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 4, "riesgos_cubiertos": ["R4", "R5", "R6"] }
+      ]
+    },
+    {
+      "id": "E03",
+      "nombre": "Cruce_Identidad",
+      "duracion_normal": 12,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 6,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 4, "riesgos_cubiertos": ["R1", "R2", "R4", "R5"] }
+      ]
+    },
+    {
+      "id": "E04",
+      "nombre": "Evaluacion_Crediticia",
+      "duracion_normal": 20,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo_si_acelera": 10,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 3, "riesgos_cubiertos": ["R3"] }
+      ]
+    },
+    {
+      "id": "E05",
+      "nombre": "Filtro_Fraude",
+      "duracion_normal": 14,
+      "costo_aceleracion": 3,
+      "reduccion_tiempo_si_acelera": 5,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 4, "riesgos_cubiertos": ["R6"] }
+      ]
+    },
+    {
+      "id": "E06",
+      "nombre": "Dictamen_Automatico",
+      "duracion_normal": 16,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 8,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 9, "riesgos_cubiertos": ["R3", "R6"] }
+      ]
+    },
+    {
+      "id": "E07",
+      "nombre": "Notificacion_Cliente",
+      "duracion_normal": 11,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 3,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 7, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "E08",
+      "nombre": "Archivo_Regulatorio",
+      "duracion_normal": 19,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo_si_acelera": 11,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 7, "riesgos_cubiertos": ["R4"] }
+      ]
+    }
+  ]
+}

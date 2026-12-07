@@ -216,31 +216,73 @@ def optimizar_flujo_y_auditoria_conjunta(
 
         costo_aud = cobertura.costo_total
         b_opt = remanente(costo_aud)
+        cands_h = candidatos_voraces() if incluir_comparativa else []
+        max_b_voraz = max(
+            (
+                remanente(round(sum(it.costo for it in objs), 6))
+                for _, objs, comp in cands_h
+                if comp and sum(it.costo for it in objs) <= b_conj + EPS
+            ),
+            default=0,
+        )
+        cap_dp = max(b_opt, max_b_voraz)
 
         # Una única tabla DP en cadena hasta cap_dp = max(b_opt, b_voraces) para leer la última fila
         tabla_unica: Optional[List[List[int]]] = None
         ultima_fila: Optional[List[int]] = None
         if es_cadena:
-            tabla_unica = construir_tabla_dp(grafo.etapas, b_opt)
-            ultima_fila = list(tabla_unica[grafo.n])
+            tabla_unica = construir_tabla_dp(grafo.etapas, cap_dp)
+            ultima_fila = list(tabla_unica[grafo.n][: b_opt + 1])
+            ahorro_opt = tabla_unica[grafo.n][b_opt]
+            vec_opt, traza_opt, usado_acel = reconstruir_solucion_optima(
+                grafo.etapas, b_opt, tabla_unica
+            )
+            etapas_acel_opt = [
+                grafo.ids_etapas[idx] for idx, bit in enumerate(vec_opt) if bit == 1
+            ]
+            duracion_final_opt = duracion_original - ahorro_opt
+            certificado_acel = True
+            detalle_acel = {
+                "metodo": "dp_mochila_cadena",
+                "duracion_critica_original": duracion_original,
+                "duracion_critica_final": duracion_final_opt,
+                "ahorro_logrado": ahorro_opt,
+                "presupuesto_total": b_opt,
+                "presupuesto_usado": usado_acel,
+                "presupuesto_remanente": b_opt - usado_acel,
+                "etapas_aceleradas": etapas_acel_opt,
+                "vector_decision_binario": vec_opt,
+                "dimensiones_tabla_dp": {
+                    "filas": grafo.n + 1,
+                    "columnas": cap_dp + 1,
+                },
+                "traza_decisiones": traza_opt,
+                "es_optimo_certificado": True,
+            }
+        else:
+            res_acel = acelerar_dag(grafo, b_opt, metodo="exacto", limite_nodos_bb=limite_nodos_bb)
+            ahorro_opt = duracion_original - res_acel.duracion_critica_final
+            usado_acel = res_acel.presupuesto_usado
+            etapas_acel_opt = list(res_acel.etapas_aceleradas)
+            duracion_final_opt = res_acel.duracion_critica_final
+            certificado_acel = res_acel.es_optimo_certificado
+            detalle_acel = res_acel.a_diccionario()
 
-        res_acel = acelerar_dag(grafo, b_opt, metodo="exacto", limite_nodos_bb=limite_nodos_bb)
-        ahorro_opt = duracion_original - res_acel.duracion_critica_final
-        certificado = cobertura.es_optimo_certificado and res_acel.es_optimo_certificado
+        certificado = cobertura.es_optimo_certificado and certificado_acel
 
         comparativa: List[EvaluacionRepartoConjunto] = [
             EvaluacionRepartoConjunto(
                 estrategia_auditoria="exacto_costo_minimo",
                 costo_auditoria=costo_aud,
                 presupuesto_aceleracion_disponible=b_opt,
-                presupuesto_aceleracion_usado=res_acel.presupuesto_usado,
-                costo_conjunto_total=round(costo_aud + res_acel.presupuesto_usado, 6),
-                duracion_critica_final=res_acel.duracion_critica_final,
+                presupuesto_aceleracion_usado=usado_acel,
+                costo_conjunto_total=round(costo_aud + usado_acel, 6),
+                duracion_critica_final=duracion_final_opt,
                 ahorro_tiempo=ahorro_opt,
                 factible=True,
                 perdida_reduccion_tiempo_vs_optimo=0,
                 interacciones_seleccionadas=list(cobertura.interacciones_seleccionadas),
-                etapas_aceleradas=list(res_acel.etapas_aceleradas),
+                etapas_aceleradas=etapas_acel_opt,
             )
         ]
 
@@ -248,7 +290,7 @@ def optimizar_flujo_y_auditoria_conjunta(
         perdida_est: Optional[int] = None
         if incluir_comparativa:
             info_h, _ = evaluar_con_tabla(
-                candidatos_voraces(),
+                cands_h,
                 tabla_compartida=tabla_unica,
                 usar_exacto_dag=True,
             )
@@ -260,11 +302,12 @@ def optimizar_flujo_y_auditoria_conjunta(
                 elif c["nombre"] == "voraz_estandar_cardinal":
                     perdida_est = rep.perdida_reduccion_tiempo_vs_optimo
 
-        usado_total = round(costo_aud + res_acel.presupuesto_usado, 6)
+        usado_total = round(costo_aud + usado_acel, 6)
         nota_perdida = ""
         if perdida_pond is not None:
+            origen_lectura = "leída en última fila DP" if es_cadena else "evaluada sobre el DAG"
             nota_perdida = (
-                f" Pérdida de reducción de tiempo si audita el voraz (leída en última fila DP): "
+                f" Pérdida de reducción de tiempo si audita el voraz ({origen_lectura}): "
                 f"{perdida_pond} u (voraz ponderado) / {perdida_est} u (voraz estándar)."
             )
         return ResultadoOptimizacionConjunta(
@@ -274,17 +317,17 @@ def optimizar_flujo_y_auditoria_conjunta(
             presupuesto_conjunto_disponible=b_conj,
             tope_aceleracion=tope_aceleracion,
             costo_auditoria=costo_aud,
-            costo_aceleracion=res_acel.presupuesto_usado,
+            costo_aceleracion=usado_acel,
             costo_conjunto_usado=usado_total,
             presupuesto_conjunto_remanente=round(b_conj - usado_total, 6),
             duracion_original=duracion_original,
-            duracion_final=res_acel.duracion_critica_final,
+            duracion_final=duracion_final_opt,
             ahorro_tiempo=ahorro_opt,
-            etapas_aceleradas=list(res_acel.etapas_aceleradas),
+            etapas_aceleradas=etapas_acel_opt,
             interacciones_auditadas=list(cobertura.interacciones_seleccionadas),
             es_cobertura_completa=True,
             comparativa_repartos=comparativa,
-            detalle_aceleracion=res_acel.a_diccionario(),
+            detalle_aceleracion=detalle_acel,
             detalle_auditoria=cobertura.a_diccionario(),
             motivo_decision=(
                 f"Cobertura de costo mínimo {costo_aud} deja b* = {b_opt} para la mochila "

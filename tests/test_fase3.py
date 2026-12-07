@@ -27,8 +27,8 @@ from src.utils.io_handler import cargar_caso_prueba
 RAIZ = Path(__file__).resolve().parent.parent
 CASO_OFICIAL = RAIZ / "data" / "casos" / "entrada_G3_mochila_20_nodos.json"
 CASO_PARALELO = RAIZ / "data" / "casos" / "entrada_G3_dag_paralelo.json"
-CASO_VARIANTE_1 = RAIZ / "data" / "casos" / "variante_1.json"
-CASO_VARIANTE_2 = RAIZ / "data" / "casos" / "variante_2.json"
+CASO_PIEZA_1 = RAIZ / "data" / "casos" / "control_pieza1_auditoria_costo.json"
+CASO_PIEZA_2 = RAIZ / "data" / "casos" / "control_pieza2_presupuesto_unico.json"
 
 
 def _instancia_cobertura(rng: random.Random, r: int, n: int):
@@ -193,27 +193,35 @@ class TestFase3(unittest.TestCase):
         self.assertEqual(r.ultima_fila_dp[74], 56)
         self.assertEqual(r.ultima_fila_dp[71], 54)
 
-        # Casos oficiales del monitor: variante_1 (Pieza 1) y variante_2 (Pieza 2)
-        v1 = cargar_caso_prueba(CASO_VARIANTE_1)
+        # Casos propios inventados: control_pieza1 (Pieza 1) y control_pieza2 (Pieza 2)
+        v1 = cargar_caso_prueba(CASO_PIEZA_1)
         chv_v1 = seleccionar_cobertura_ponderada(v1.universo_riesgos, v1.interacciones)
         ex_v1 = seleccionar_cobertura_exacta(v1.universo_riesgos, v1.interacciones, objetivo="costo")
         self.assertEqual(chv_v1.tamano_max_conjunto_d, 3)
         self.assertAlmostEqual(chv_v1.cota_armonica_Hd, 11.0 / 6.0, places=5)
-        self.assertAlmostEqual(chv_v1.costo_total, 16.0)
-        self.assertAlmostEqual(ex_v1.costo_total, 13.0)
+        self.assertAlmostEqual(chv_v1.costo_total, 13.0)
+        self.assertAlmostEqual(ex_v1.costo_total, 11.0)
+        self.assertEqual(
+            chv_v1.interacciones_seleccionadas,
+            ["E01_completa", "E03_completa", "E07_completa", "E02_completa"],
+        )
+        self.assertEqual(
+            set(ex_v1.interacciones_seleccionadas),
+            {"E02_completa", "E05_completa", "E07_completa"},
+        )
         self.assertLessEqual(chv_v1.costo_total, chv_v1.cota_armonica_Hd * ex_v1.costo_total + 1e-9)
 
-        v2 = cargar_caso_prueba(CASO_VARIANTE_2)
+        v2 = cargar_caso_prueba(CASO_PIEZA_2)
         r_v2 = optimizar_flujo_y_auditoria_conjunta(v2, metodo="exacto")
         self.assertTrue(r_v2.es_factible and r_v2.es_optimo_certificado)
-        self.assertAlmostEqual(r_v2.costo_auditoria, 7.0)
+        self.assertAlmostEqual(r_v2.costo_auditoria, 8.0)
         self.assertEqual(r_v2.ahorro_tiempo, 31)
-        self.assertEqual(r_v2.duracion_final, 89)
-        self.assertEqual(r_v2.perdida_reduccion_voraz_ponderado, 4)
-        self.assertEqual(r_v2.perdida_reduccion_voraz_estandar, 7)
+        self.assertEqual(r_v2.duracion_final, 94)
+        self.assertEqual(r_v2.perdida_reduccion_voraz_ponderado, 5)
+        self.assertEqual(r_v2.perdida_reduccion_voraz_estandar, 8)
         self.assertIsNotNone(r_v2.ultima_fila_dp)
-        self.assertEqual(r_v2.ultima_fila_dp[23] - r_v2.ultima_fila_dp[20], 4)
-        self.assertEqual(r_v2.ultima_fila_dp[23] - r_v2.ultima_fila_dp[18], 7)
+        self.assertEqual(r_v2.ultima_fila_dp[20] - r_v2.ultima_fila_dp[17], 5)
+        self.assertEqual(r_v2.ultima_fila_dp[20] - r_v2.ultima_fila_dp[15], 8)
         h = optimizar_flujo_y_auditoria_conjunta(oficial, metodo="heuristico")
         self.assertTrue(h.es_factible)
         self.assertGreaterEqual(h.duracion_final, r.duracion_final)

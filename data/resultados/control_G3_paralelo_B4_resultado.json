@@ -1,16 +1,16 @@
 {
   "id_caso": "control_G3_paralelo_B4",
-  "timestamp_utc": "2026-12-06T19:44:52.031403+00:00",
+  "timestamp_utc": "2026-12-07T00:58:18.070542+00:00",
   "tiempos_ejecucion_segundos": {
-    "aceleracion_dp_segundos": 3.36e-05,
-    "auditoria_voraz_segundos": 4.26e-05,
-    "auditoria_ponderada_segundos": 3.02e-05,
-    "ruta_critica_dag_segundos": 4.65e-05,
-    "aceleracion_dag_segundos": 0.0004745,
-    "auditoria_importancia_segundos": 5.07e-05,
-    "auditoria_exacta_segundos": 4.51e-05,
+    "aceleracion_dp_segundos": 4.9e-05,
+    "auditoria_voraz_segundos": 5.65e-05,
+    "auditoria_ponderada_segundos": 3.98e-05,
+    "ruta_critica_dag_segundos": 6.3e-05,
+    "aceleracion_dag_segundos": 0.0006528,
+    "auditoria_importancia_segundos": 6.14e-05,
+    "auditoria_exacta_segundos": 5.85e-05,
     "optimizacion_conjunta_segundos": 0.0,
-    "total_ejecucion_segundos": 0.0007232
+    "total_ejecucion_segundos": 0.000981
   },
   "aceleracion_dp": {
     "ahorro_optimo": 8,
@@ -22,7 +22,7 @@
     "etapas_aceleradas": [
       {
         "id": "B",
-        "nombre": "Etapa_B",
+        "nombre": "Validacion_Rama_Corta",
         "duracion_original": 13,
         "costo": 4,
         "reduccion": 8,
@@ -32,7 +32,7 @@
     "etapas_no_aceleradas": [
       {
         "id": "A",
-        "nombre": "Etapa_A",
+        "nombre": "Ingesta_Solicitudes",
         "duracion_original": 5,
         "costo": 4,
         "reduccion": 4,
@@ -40,7 +40,7 @@
       },
       {
         "id": "C",
-        "nombre": "Etapa_C",
+        "nombre": "Verificacion_Rama_Critica",
         "duracion_original": 20,
         "costo": 4,
         "reduccion": 7,
@@ -48,7 +48,7 @@
       },
       {
         "id": "D",
-        "nombre": "Etapa_D",
+        "nombre": "Cierre_Despacho",
         "duracion_original": 10,
         "costo": 4,
         "reduccion": 4,
@@ -68,7 +68,7 @@
     "traza_decisiones": [
       {
         "etapa_id": "A",
-        "nombre_etapa": "Etapa_A",
+        "nombre_etapa": "Ingesta_Solicitudes",
         "duracion_original": 5,
         "costo": 4,
         "reduccion": 4,
@@ -79,7 +79,7 @@
       },
       {
         "etapa_id": "B",
-        "nombre_etapa": "Etapa_B",
+        "nombre_etapa": "Validacion_Rama_Corta",
         "duracion_original": 13,
         "costo": 4,
         "reduccion": 8,
@@ -90,7 +90,7 @@
       },
       {
         "etapa_id": "C",
-        "nombre_etapa": "Etapa_C",
+        "nombre_etapa": "Verificacion_Rama_Critica",
         "duracion_original": 20,
         "costo": 4,
         "reduccion": 7,
@@ -101,7 +101,7 @@
       },
       {
         "etapa_id": "D",
-        "nombre_etapa": "Etapa_D",
+        "nombre_etapa": "Cierre_Despacho",
         "duracion_original": 10,
         "costo": 4,
         "reduccion": 4,
@@ -285,7 +285,7 @@
     "tiempos_por_etapa": [
       {
         "etapa_id": "A",
-        "nombre_etapa": "Etapa_A",
+        "nombre_etapa": "Ingesta_Solicitudes",
         "duracion_original": 5,
         "duracion_efectiva": 5,
         "acelerada": false,
@@ -299,7 +299,7 @@
       },
       {
         "etapa_id": "B",
-        "nombre_etapa": "Etapa_B",
+        "nombre_etapa": "Validacion_Rama_Corta",
         "duracion_original": 13,
         "duracion_efectiva": 13,
         "acelerada": false,
@@ -313,7 +313,7 @@
       },
       {
         "etapa_id": "C",
-        "nombre_etapa": "Etapa_C",
+        "nombre_etapa": "Verificacion_Rama_Critica",
         "duracion_original": 20,
         "duracion_efectiva": 20,
         "acelerada": false,
@@ -327,7 +327,7 @@
       },
       {
         "etapa_id": "D",
-        "nombre_etapa": "Etapa_D",
+        "nombre_etapa": "Cierre_Despacho",
         "duracion_original": 10,
         "duracion_efectiva": 10,
         "acelerada": false,
@@ -419,7 +419,7 @@
     "detalle_etapas_aceleradas": [
       {
         "id": "C",
-        "nombre": "Etapa_C",
+        "nombre": "Verificacion_Rama_Critica",
         "duracion_original": 20,
         "costo": 4,
         "reduccion": 7,
@@ -445,7 +445,7 @@
     "tiempos_por_etapa_final": [
       {
         "etapa_id": "A",
-        "nombre_etapa": "Etapa_A",
+        "nombre_etapa": "Ingesta_Solicitudes",
         "duracion_original": 5,
         "duracion_efectiva": 5,
         "acelerada": false,
@@ -459,7 +459,7 @@
       },
       {
         "etapa_id": "B",
-        "nombre_etapa": "Etapa_B",
+        "nombre_etapa": "Validacion_Rama_Corta",
         "duracion_original": 13,
         "duracion_efectiva": 13,
         "acelerada": false,
@@ -473,7 +473,7 @@
       },
       {
         "etapa_id": "C",
-        "nombre_etapa": "Etapa_C",
+        "nombre_etapa": "Verificacion_Rama_Critica",
         "duracion_original": 20,
         "duracion_efectiva": 13,
         "acelerada": true,
@@ -487,7 +487,7 @@
       },
       {
         "etapa_id": "D",
-        "nombre_etapa": "Etapa_D",
+        "nombre_etapa": "Cierre_Despacho",
         "duracion_original": 10,
         "duracion_efectiva": 10,
         "acelerada": false,
@@ -556,7 +556,7 @@
         "detalle_etapas_aceleradas": [
           {
             "id": "B",
-            "nombre": "Etapa_B",
+            "nombre": "Validacion_Rama_Corta",
             "duracion_original": 13,
             "costo": 4,
             "reduccion": 8,
@@ -582,7 +582,7 @@
         "tiempos_por_etapa_final": [
           {
             "etapa_id": "A",
-            "nombre_etapa": "Etapa_A",
+            "nombre_etapa": "Ingesta_Solicitudes",
             "duracion_original": 5,
             "duracion_efectiva": 5,
             "acelerada": false,
@@ -596,7 +596,7 @@
           },
           {
             "etapa_id": "B",
-            "nombre_etapa": "Etapa_B",
+            "nombre_etapa": "Validacion_Rama_Corta",
             "duracion_original": 13,
             "duracion_efectiva": 5,
             "acelerada": true,
@@ -610,7 +610,7 @@
           },
           {
             "etapa_id": "C",
-            "nombre_etapa": "Etapa_C",
+            "nombre_etapa": "Verificacion_Rama_Critica",
             "duracion_original": 20,
             "duracion_efectiva": 20,
             "acelerada": false,
@@ -624,7 +624,7 @@
           },
           {
             "etapa_id": "D",
-            "nombre_etapa": "Etapa_D",
+            "nombre_etapa": "Cierre_Despacho",
             "duracion_original": 10,
             "duracion_efectiva": 10,
             "acelerada": false,
@@ -712,7 +712,7 @@
         "detalle_etapas_aceleradas": [
           {
             "id": "C",
-            "nombre": "Etapa_C",
+            "nombre": "Verificacion_Rama_Critica",
             "duracion_original": 20,
             "costo": 4,
             "reduccion": 7,
@@ -738,7 +738,7 @@
         "tiempos_por_etapa_final": [
           {
             "etapa_id": "A",
-            "nombre_etapa": "Etapa_A",
+            "nombre_etapa": "Ingesta_Solicitudes",
             "duracion_original": 5,
             "duracion_efectiva": 5,
             "acelerada": false,
@@ -752,7 +752,7 @@
           },
           {
             "etapa_id": "B",
-            "nombre_etapa": "Etapa_B",
+            "nombre_etapa": "Validacion_Rama_Corta",
             "duracion_original": 13,
             "duracion_efectiva": 13,
             "acelerada": false,
@@ -766,7 +766,7 @@
           },
           {
             "etapa_id": "C",
-            "nombre_etapa": "Etapa_C",
+            "nombre_etapa": "Verificacion_Rama_Critica",
             "duracion_original": 20,
             "duracion_efectiva": 13,
             "acelerada": true,
@@ -780,7 +780,7 @@
           },
           {
             "etapa_id": "D",
-            "nombre_etapa": "Etapa_D",
+            "nombre_etapa": "Cierre_Despacho",
             "duracion_original": 10,
             "duracion_efectiva": 10,
             "acelerada": false,
@@ -861,7 +861,7 @@
         "detalle_etapas_aceleradas": [
           {
             "id": "C",
-            "nombre": "Etapa_C",
+            "nombre": "Verificacion_Rama_Critica",
             "duracion_original": 20,
             "costo": 4,
             "reduccion": 7,
@@ -887,7 +887,7 @@
         "tiempos_por_etapa_final": [
           {
             "etapa_id": "A",
-            "nombre_etapa": "Etapa_A",
+            "nombre_etapa": "Ingesta_Solicitudes",
             "duracion_original": 5,
             "duracion_efectiva": 5,
             "acelerada": false,
@@ -901,7 +901,7 @@
           },
           {
             "etapa_id": "B",
-            "nombre_etapa": "Etapa_B",
+            "nombre_etapa": "Validacion_Rama_Corta",
             "duracion_original": 13,
             "duracion_efectiva": 13,
             "acelerada": false,
@@ -915,7 +915,7 @@
           },
           {
             "etapa_id": "C",
-            "nombre_etapa": "Etapa_C",
+            "nombre_etapa": "Verificacion_Rama_Critica",
             "duracion_original": 20,
             "duracion_efectiva": 13,
             "acelerada": true,
@@ -929,7 +929,7 @@
           },
           {
             "etapa_id": "D",
-            "nombre_etapa": "Etapa_D",
+            "nombre_etapa": "Cierre_Despacho",
             "duracion_original": 10,
             "duracion_efectiva": 10,
             "acelerada": false,
@@ -984,9 +984,9 @@
           "limite_nodos": 2000000
         }
       },
-      "tiempo_voraz_segundos": 0.0001272,
-      "tiempo_voraz_ruta_critica_segundos": 0.0001143,
-      "tiempo_exacto_segundos": 0.000233
+      "tiempo_voraz_segundos": 0.0001686,
+      "tiempo_voraz_ruta_critica_segundos": 0.0001475,
+      "tiempo_exacto_segundos": 0.0003367
     }
   },
   "auditoria_importancia": {
@@ -1116,5 +1116,6 @@
       "cota_importancia_continua": 1.0,
       "cumple_cota_importancia": true
     }
-  }
+  },
+  "seed": 2026
 }

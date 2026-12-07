@@ -1,0 +1,110 @@
+{
+  "id_caso": "control_pieza1_auditoria_costo",
+  "descripcion": "Instancia propia inventada para Pieza 1: Auditoria ponderada por costo con cota H(d) (n=8, r=7, d=3: voraz 13.0 vs optimo 11.0 <= H(3)*11)",
+  "parametros": {
+    "variante": "auditoria_ponderada",
+    "numero_etapas": 8,
+    "numero_categorias_riesgo": 7,
+    "presupuesto_aceleracion_B": 0
+  },
+  "flujo": [
+    { "origen": "E01", "destino": "E02" },
+    { "origen": "E02", "destino": "E03" },
+    { "origen": "E03", "destino": "E04" },
+    { "origen": "E04", "destino": "E05" },
+    { "origen": "E05", "destino": "E06" },
+    { "origen": "E06", "destino": "E07" },
+    { "origen": "E07", "destino": "E08" }
+  ],
+  "categorias_riesgo": [
+    { "id": "R1", "categoria": "sesgo", "importancia": 1 },
+    { "id": "R2", "categoria": "privacidad", "importancia": 1 },
+    { "id": "R3", "categoria": "formato", "importancia": 1 },
+    { "id": "R4", "categoria": "seguridad", "importancia": 1 },
+    { "id": "R5", "categoria": "trazabilidad", "importancia": 1 },
+    { "id": "R6", "categoria": "equidad", "importancia": 1 },
+    { "id": "R7", "categoria": "cumplimiento", "importancia": 1 }
+  ],
+  "etapas": [
+    {
+      "id": "E01",
+      "nombre": "Filtro_Entrada",
+      "duracion_normal": 9,
+      "costo_aceleracion": 3,
+      "reduccion_tiempo_si_acelera": 2,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 3, "riesgos_cubiertos": ["R1", "R4", "R6"] }
+      ]
+    },
+    {
+      "id": "E02",
+      "nombre": "Normalizacion_Esquema",
+      "duracion_normal": 11,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 3,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 4, "riesgos_cubiertos": ["R1", "R2", "R3"] }
+      ]
+    },
+    {
+      "id": "E03",
+      "nombre": "Anonimizacion_Campos",
+      "duracion_normal": 8,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 2,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 3, "riesgos_cubiertos": ["R2", "R5"] }
+      ]
+    },
+    {
+      "id": "E04",
+      "nombre": "Validacion_Reglas",
+      "duracion_normal": 10,
+      "costo_aceleracion": 3,
+      "reduccion_tiempo_si_acelera": 3,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 5, "riesgos_cubiertos": ["R1", "R3"] }
+      ]
+    },
+    {
+      "id": "E05",
+      "nombre": "Inferencia_Modelo",
+      "duracion_normal": 14,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 4,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 4, "riesgos_cubiertos": ["R4", "R5", "R6"] }
+      ]
+    },
+    {
+      "id": "E06",
+      "nombre": "Control_Sesgo",
+      "duracion_normal": 7,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 1,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 4, "riesgos_cubiertos": ["R3", "R6"] }
+      ]
+    },
+    {
+      "id": "E07",
+      "nombre": "Sello_Auditoria",
+      "duracion_normal": 12,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 4,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 3, "riesgos_cubiertos": ["R6", "R7"] }
+      ]
+    },
+    {
+      "id": "E08",
+      "nombre": "Registro_Final",
+      "duracion_normal": 9,
+      "costo_aceleracion": 3,
+      "reduccion_tiempo_si_acelera": 2,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 5, "riesgos_cubiertos": ["R4", "R5", "R7"] }
+      ]
+    }
+  ]
+}

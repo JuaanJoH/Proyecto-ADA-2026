@@ -1,6 +1,6 @@
 {
   "id_caso": "control_G3_paralelo_B4",
-  "descripcion": "Caso de control Guia Segunda Entrega G3 (Paralelo sin cruce A->B, A->C, B->D, C->D con B=4: heuristica {B} duracion 35 vs optimo {C} duracion 28)",
+  "descripcion": "Datos propios inventados para el control G3 de la Guia (Paralelo sin cruce A->B, A->C, B->D, C->D con B=4: heuristica {B} duracion 35 vs optimo {C} duracion 28)",
   "parametros": {
     "variante": "paralelo_sin_cruce",
     "numero_etapas": 4,
@@ -14,12 +14,12 @@
     { "origen": "C", "destino": "D" }
   ],
   "categorias_riesgo": [
-    { "id": "R1", "categoria": "r1", "importancia": 1 }
+    { "id": "R1", "categoria": "cumplimiento", "importancia": 1 }
   ],
   "etapas": [
     {
       "id": "A",
-      "nombre": "Etapa_A",
+      "nombre": "Ingesta_Solicitudes",
       "duracion_normal": 5,
       "costo_aceleracion": 4,
       "reduccion_tiempo_si_acelera": 4,
@@ -29,7 +29,7 @@
     },
     {
       "id": "B",
-      "nombre": "Etapa_B",
+      "nombre": "Validacion_Rama_Corta",
       "duracion_normal": 13,
       "costo_aceleracion": 4,
       "reduccion_tiempo_si_acelera": 8,
@@ -39,7 +39,7 @@
     },
     {
       "id": "C",
-      "nombre": "Etapa_C",
+      "nombre": "Verificacion_Rama_Critica",
       "duracion_normal": 20,
       "costo_aceleracion": 4,
       "reduccion_tiempo_si_acelera": 7,
@@ -49,7 +49,7 @@
     },
     {
       "id": "D",
-      "nombre": "Etapa_D",
+      "nombre": "Cierre_Despacho",
       "duracion_normal": 10,
       "costo_aceleracion": 4,
       "reduccion_tiempo_si_acelera": 4,

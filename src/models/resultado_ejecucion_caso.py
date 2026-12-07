@@ -15,6 +15,7 @@ class ResultadoEjecucionCaso:
     auditoria_importancia: Optional[Dict[str, Any]] = None
     auditoria_exacta: Optional[Dict[str, Any]] = None
     optimizacion_conjunta: Optional[Dict[str, Any]] = None
+    seed: int = 2026
 
     def a_diccionario(self) -> Dict[str, Any]:
         datos = asdict(self)

@@ -38,7 +38,7 @@ RAIZ_PROYECTO = Path(__file__).resolve().parent.parent
 CASO_OFICIAL = RAIZ_PROYECTO / "data" / "casos" / "entrada_G3_mochila_20_nodos.json"
 CASO_PARALELO = RAIZ_PROYECTO / "data" / "casos" / "entrada_G3_dag_paralelo.json"
 CASO_CONTROL_B4 = RAIZ_PROYECTO / "data" / "casos" / "control_G3_paralelo_B4.json"
-CASO_VARIANTE_3 = RAIZ_PROYECTO / "data" / "casos" / "variante_3.json"
+CASO_PIEZA_3 = RAIZ_PROYECTO / "data" / "casos" / "control_pieza3_paralelo_sin_cruce.json"
 DIR_INVALIDOS = RAIZ_PROYECTO / "data" / "casos" / "invalidos"
 
 
@@ -309,14 +309,18 @@ class TestFase1Fase2(unittest.TestCase):
         res_emp_2 = acelerar_dag_voraz(grafo_emp, presupuesto=2)
         self.assertEqual(res_emp_2.etapas_aceleradas, ["X3"])  # idx=0 gana sobre idx=2 aunque "X0"<"X3"
 
-        # 4. Caso oficial monitor variante_3.json (Paralelo sin cruce, n=10, B=20)
-        v3 = cargar_caso_prueba(CASO_VARIANTE_3)
-        self.assertEqual(calcular_ruta_critica(v3.grafo).duracion_critica, 69)
+        # 4. Caso de control propio inventado para Pieza 3 (Paralelo sin cruce, n=9, B=16)
+        v3 = cargar_caso_prueba(CASO_PIEZA_3)
+        cpm_v3 = calcular_ruta_critica(v3.grafo)
+        vor_v3 = acelerar_dag_voraz(v3.grafo, v3.presupuesto_aceleracion)
         ex_v3 = acelerar_dag_exacto(v3.grafo, v3.presupuesto_aceleracion)
         vc_v3 = acelerar_dag_voraz_ruta_critica(v3.grafo, v3.presupuesto_aceleracion)
-        self.assertEqual(ex_v3.duracion_critica_final, 48)
-        self.assertEqual(ex_v3.etapas_aceleradas, ["E01", "E02", "E07", "E10"])
-        self.assertEqual(vc_v3.duracion_critica_final, 57)
+        self.assertEqual(cpm_v3.duracion_critica, 54)
+        self.assertTrue(ex_v3.es_optimo_certificado)
+        self.assertEqual(vor_v3.duracion_critica_final, 54)
+        self.assertEqual(vc_v3.duracion_critica_final, 47)
+        self.assertEqual(ex_v3.duracion_critica_final, 43)
+        self.assertEqual(ex_v3.etapas_aceleradas, ["E02", "E06", "E09"])
 
         # 5. Caso paralelo de 10 etapas adicional y truncamiento limpio de B&B
         caso_par = cargar_caso_prueba(CASO_PARALELO)

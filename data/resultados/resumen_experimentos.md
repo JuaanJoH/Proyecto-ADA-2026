@@ -1,6 +1,6 @@
 # Resumen Cuantitativo de Validación Experimental — Entrega Final
 
-- **Fecha UTC:** `2026-12-06T19:45:45.672181+00:00`
+- **Fecha UTC:** `2026-12-07T00:51:49.559962+00:00`
 - **Semilla maestra (`seed`):** `2026`
 - **Repeticiones por punto:** `5`
 
@@ -8,15 +8,15 @@
 
 | Experimento / Algoritmo | Complejidad Teórica | $R^2$ del Ajuste | Constante $c$ (s/op) |
 | :--- | :--- | :---: | :---: |
-| DP Mochila 0/1 vs. $n$ ($B$ fijo) | $\Theta(n \cdot B)$ | **0.9997** | `9.573e-08` |
-| DP Mochila 0/1 vs. $B = 2^k$ ($n$ fijo) | $\Theta(n \cdot 2^k)$ | **1.0000** | `9.314e-08` |
-| Auditoría Voraz Estándar (peor caso vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9586** | `1.040e-10` |
-| Pieza 1 — Auditoría Ponderada Chvátal (vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9746** | `1.142e-06` |
-| Auditoría por Importancia (vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9530** | `7.728e-10` |
-| Pieza 3a — Ruta Crítica CPM en DAG vs. $(n + m)$ | $\Theta(n + m)$ | **0.9966** | `7.453e-07` |
-| Pieza 3b — Heurística Voraz en DAG | $\mathcal{O}(n \log n + n + m)$ | **0.9398** | `1.084e-06` |
-| Pieza 2 — Presupuesto Único (Cobertura Mín. + DP) | $\mathcal{O}(T_{aud} + n B)$ | **0.9956** | `2.432e-07` |
-| Optimización Conjunta Heurística | $\mathcal{O}(n_{aud} r^2 + n B_{conj})$ | **0.9851** | `1.734e-07` |
+| DP Mochila 0/1 vs. $n$ ($B$ fijo) | $\Theta(n \cdot B)$ | **0.9975** | `2.525e-07` |
+| DP Mochila 0/1 vs. $B = 2^k$ ($n$ fijo) | $\Theta(n \cdot 2^k)$ | **0.9996** | `2.168e-07` |
+| Auditoría Voraz Estándar (peor caso vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9882** | `3.129e-09` |
+| Pieza 1 — Auditoría Ponderada Chvátal (vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9846** | `2.027e-09` |
+| Auditoría por Importancia (vs. $r$) | $\mathcal{O}(n_{aud} \cdot r^2)$ | **0.9659** | `5.366e-09` |
+| Pieza 3a — Ruta Crítica CPM en DAG vs. $(n + m)$ | $\Theta(n + m)$ | **0.9949** | `1.735e-06` |
+| Pieza 3b — Heurística Voraz en DAG | $\mathcal{O}(n \log n + n + m)$ | **0.9998** | `1.765e-06` |
+| Pieza 2 — Presupuesto Único (Cobertura Mín. + DP) | $\mathcal{O}(T_{aud} + n B)$ | **0.9998** | `2.562e-07` |
+| Optimización Conjunta Heurística | $\mathcal{O}(n_{aud} r^2 + n B_{conj})$ | **0.9505** | `3.892e-07` |
 
 ## 2. Verificación Empírica de Cotas Armónicas frente al Óptimo Exacto ($OPT$)
 

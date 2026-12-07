@@ -125,7 +125,7 @@ def cargar_caso_prueba(ruta_archivo: Union[str, Path]) -> CasoPruebaEntrada:
         params = datos.get("parametros", {})
         sufijo_var = f" ({params['variante']})" if "variante" in params else ""
         descripcion = str(
-            datos.get("descripcion", f"Instancia oficial: {id_caso}{sufijo_var}")
+            datos.get("descripcion", f"Caso de prueba: {id_caso}{sufijo_var}")
         )
         presupuesto = int(
             params.get("presupuesto_aceleracion_B", datos.get("presupuesto_aceleracion", 0))

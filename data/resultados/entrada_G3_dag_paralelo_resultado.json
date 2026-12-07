@@ -1,16 +1,16 @@
 {
   "id_caso": "entrada_G3_dag_paralelo",
-  "timestamp_utc": "2026-12-06T19:44:52.040391+00:00",
+  "timestamp_utc": "2026-12-07T00:50:02.285998+00:00",
   "tiempos_ejecucion_segundos": {
-    "aceleracion_dp_segundos": 4.69e-05,
-    "auditoria_voraz_segundos": 7.14e-05,
-    "auditoria_ponderada_segundos": 9.93e-05,
-    "ruta_critica_dag_segundos": 5.33e-05,
-    "aceleracion_dag_segundos": 0.0013246,
-    "auditoria_importancia_segundos": 0.000142,
-    "auditoria_exacta_segundos": 0.0003156,
-    "optimizacion_conjunta_segundos": 0.0040231,
-    "total_ejecucion_segundos": 0.0060762
+    "aceleracion_dp_segundos": 0.0001269,
+    "auditoria_voraz_segundos": 0.0002256,
+    "auditoria_ponderada_segundos": 0.0003409,
+    "ruta_critica_dag_segundos": 0.00019,
+    "aceleracion_dag_segundos": 0.0042107,
+    "auditoria_importancia_segundos": 0.0004352,
+    "auditoria_exacta_segundos": 0.000411,
+    "optimizacion_conjunta_segundos": 0.0097764,
+    "total_ejecucion_segundos": 0.0157167
   },
   "aceleracion_dp": {
     "ahorro_optimo": 17,
@@ -2748,9 +2748,9 @@
           "limite_nodos": 2000000
         }
       },
-      "tiempo_voraz_segundos": 0.0002923,
-      "tiempo_voraz_ruta_critica_segundos": 0.0003092,
-      "tiempo_exacto_segundos": 0.0007231
+      "tiempo_voraz_segundos": 0.0010459,
+      "tiempo_voraz_ruta_critica_segundos": 0.0008324,
+      "tiempo_exacto_segundos": 0.0023324
     }
   },
   "auditoria_importancia": {
@@ -3821,6 +3821,7 @@
       "riesgos_huerfanos_no_cubiertos": [],
       "motivo": "Óptimo global certificado por Branch & Bound."
     },
-    "motivo_decision": "Cobertura de costo mínimo 14.0 deja b* = 21 para la mochila (ahorro óptimo = 10). Pérdida de reducción de tiempo si audita el voraz (leída en última fila DP): 0 u (voraz ponderado) / 0 u (voraz estándar)."
-  }
+    "motivo_decision": "Cobertura de costo mínimo 14.0 deja b* = 21 para la mochila (ahorro óptimo = 10). Pérdida de reducción de tiempo si audita el voraz (evaluada sobre el DAG): 0 u (voraz ponderado) / 0 u (voraz estándar)."
+  },
+  "seed": 2026
 }

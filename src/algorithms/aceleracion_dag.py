@@ -45,64 +45,6 @@ from src.algorithms.ruta_critica_dag import (
 )
 
 
-def _contar_rutas_criticas_por_etapa(
-    grafo: GrafoFlujo,
-    duraciones: Mapping[str, int],
-    makespan: int,
-    es: Mapping[str, int],
-    ef: Mapping[str, int],
-    ls: Mapping[str, int],
-) -> Dict[str, int]:
-    """
-    Cuenta en Theta(n + m) cuántas rutas críticas maximales (de duración igual al
-    makespan M) atraviesan cada etapa crítica v, mediante programación dinámica
-    sobre el subgrafo crítico G_crit = (V_crit, E_crit).
-
-    Una arista (u, v) pertenece a E_crit ssi H(u) == 0, H(v) == 0 y EF(u) == ES(v).
-    Entonces N(v) = rutas_hasta(v) * rutas_desde(v).
-    """
-    criticas_set = {v for v in grafo.orden_topologico if (ls[v] - es[v]) == 0}
-    aristas_crit_entrantes: Dict[str, List[str]] = {v: [] for v in criticas_set}
-    aristas_crit_salientes: Dict[str, List[str]] = {v: [] for v in criticas_set}
-
-    for u in grafo.orden_topologico:
-        if u not in criticas_set:
-            continue
-        ef_u = ef[u]
-        for v in grafo.sucesores[u]:
-            if v in criticas_set and ef_u == es[v]:
-                aristas_crit_salientes[u].append(v)
-                aristas_crit_entrantes[v].append(u)
-
-    rutas_hasta: Dict[str, int] = {}
-    for v in grafo.orden_topologico:
-        if v not in criticas_set:
-            continue
-        preds_crit = aristas_crit_entrantes[v]
-        if not preds_crit and es[v] == 0:
-            rutas_hasta[v] = 1
-        else:
-            rutas_hasta[v] = sum(rutas_hasta.get(u, 0) for u in preds_crit)
-
-    rutas_desde: Dict[str, int] = {}
-    for v in reversed(grafo.orden_topologico):
-        if v not in criticas_set:
-            continue
-        sucs_crit = aristas_crit_salientes[v]
-        if not sucs_crit and ef[v] == makespan:
-            rutas_desde[v] = 1
-        else:
-            rutas_desde[v] = sum(rutas_desde.get(w, 0) for w in sucs_crit)
-
-    conteo: Dict[str, int] = {}
-    for v in grafo.ids_etapas:
-        if v in criticas_set:
-            conteo[v] = rutas_hasta.get(v, 0) * rutas_desde.get(v, 0)
-        else:
-            conteo[v] = 0
-    return conteo
-
-
 def _construir_resultado_final(
     grafo: GrafoFlujo,
     presupuesto: int,
@@ -823,7 +765,8 @@ def acelerar_dag(
                   en otro caso cuenta etapas relevantes y usa Branch & Bound exacto si
                   n' <= umbral_exacto_relevantes (respaldándose en el voraz si supera
                   limite_nodos_bb), o voraz iterativo para instancias mayores.
-        - 'voraz': ejecuta acelerar_dag_voraz directamente en O(n^2 * (n + m)).
+        - 'voraz': ejecuta acelerar_dag_voraz directamente en O(n log n + n + m).
+        - 'voraz_critico': ejecuta acelerar_dag_voraz_ruta_critica en O(n * (n + m)).
         - 'exacto': ejecuta acelerar_dag_exacto (o DP Mochila si es cadena en serie).
         - 'bb': fuerza acelerar_dag_exacto incluso sobre cadenas (útil para validación cruzada).
     """

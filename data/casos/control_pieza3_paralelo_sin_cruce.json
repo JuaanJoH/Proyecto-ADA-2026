@@ -1,0 +1,117 @@
+{
+  "id_caso": "control_pieza3_paralelo_sin_cruce",
+  "descripcion": "Instancia propia inventada para Pieza 3: DAG paralelo sin cruce de 9 etapas y 3 ramas independientes (B=16)",
+  "parametros": {
+    "variante": "paralelo_sin_cruce",
+    "numero_etapas": 9,
+    "presupuesto_aceleracion_B": 16,
+    "numero_categorias_riesgo": 1
+  },
+  "flujo": [
+    { "origen": "E01", "destino": "E02" },
+    { "origen": "E02", "destino": "E03" },
+    { "origen": "E03", "destino": "E09" },
+    { "origen": "E01", "destino": "E04" },
+    { "origen": "E04", "destino": "E05" },
+    { "origen": "E05", "destino": "E09" },
+    { "origen": "E01", "destino": "E06" },
+    { "origen": "E06", "destino": "E07" },
+    { "origen": "E07", "destino": "E08" },
+    { "origen": "E08", "destino": "E09" }
+  ],
+  "categorias_riesgo": [
+    { "id": "R1", "categoria": "cumplimiento", "importancia": 1 }
+  ],
+  "etapas": [
+    {
+      "id": "E01",
+      "nombre": "Portal_Unico_Entrada",
+      "duracion_normal": 8,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 4,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "E02",
+      "nombre": "RamaA_Verificacion",
+      "duracion_normal": 18,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 7,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "E03",
+      "nombre": "RamaA_Calculo",
+      "duracion_normal": 16,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo_si_acelera": 8,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "E04",
+      "nombre": "RamaB_Consulta_Externa",
+      "duracion_normal": 15,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 8,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "E05",
+      "nombre": "RamaB_Puntaje",
+      "duracion_normal": 14,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 7,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "E06",
+      "nombre": "RamaC_Prevalidacion",
+      "duracion_normal": 10,
+      "costo_aceleracion": 3,
+      "reduccion_tiempo_si_acelera": 5,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "E07",
+      "nombre": "RamaC_Inspeccion",
+      "duracion_normal": 12,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 8,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "E08",
+      "nombre": "RamaC_Aprobacion",
+      "duracion_normal": 11,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 4,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    },
+    {
+      "id": "E09",
+      "nombre": "Consolidacion_Salida",
+      "duracion_normal": 12,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo_si_acelera": 6,
+      "variaciones_auditoria": [
+        { "id": "completa", "costo": 1, "riesgos_cubiertos": ["R1"] }
+      ]
+    }
+  ]
+}

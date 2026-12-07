@@ -1,4 +1,5 @@
 import argparse
+import random
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,7 +41,9 @@ def procesar_caso(
     metodo_conjunto: str = "auto",
     tope_aceleracion: Optional[int] = None,
     metodo_auditoria: str = "auto",
+    seed: int = 2026,
 ) -> Path:
+    random.seed(seed)
     tipo_flujo = (
         "Cadena en serie (inferida)"
         if caso.grafo.flujo_inferido
@@ -51,7 +54,7 @@ def procesar_caso(
     print(f"{'='*75}")
     print(
         f" • Etapas (n): {caso.grafo.n} | Aristas (m): {caso.grafo.m} ({tipo_flujo}) "
-        f"| Presupuesto B: {caso.presupuesto_aceleracion}"
+        f"| Presupuesto B: {caso.presupuesto_aceleracion} | Semilla fija: {seed}"
     )
     print(
         f" • Universo de Riesgos (r): {len(caso.universo_riesgos)} "
@@ -238,6 +241,7 @@ def procesar_caso(
         auditoria_importancia=resultado_imp.a_diccionario(),
         auditoria_exacta=payload_aud_exacta,
         optimizacion_conjunta=resultado_conjunto.a_diccionario() if resultado_conjunto else None,
+        seed=seed,
     )
 
     nombre_archivo_salida = f"{caso.id_caso}_resultado.json"
@@ -356,8 +360,9 @@ def procesar_caso(
             print(f"     - Gasto total: {rc.costo_conjunto_usado:.2f} / {rc.presupuesto_conjunto_disponible} (remanente {rc.presupuesto_conjunto_remanente:.2f})")
             print(f"     - Duración crítica: {rc.duracion_original} -> {rc.duracion_final} (reducción lograda: {rc.ahorro_tiempo})")
             if rc.perdida_reduccion_voraz_ponderado is not None:
+                etiqueta_origen = "última fila DP" if rc.ultima_fila_dp is not None else "sobre DAG"
                 print(
-                    f"     - Pérdida de reducción si audita el voraz (última fila DP): "
+                    f"     - Pérdida de reducción si audita el voraz ({etiqueta_origen}): "
                     f"{rc.perdida_reduccion_voraz_ponderado} u (voraz ponderado) | "
                     f"{rc.perdida_reduccion_voraz_estandar} u (voraz estándar)"
                 )
@@ -395,6 +400,18 @@ def procesar_caso(
                 f"   Paso {p_cpm.paso:02d}: {p_cpm.etapa_id} (tau={p_cpm.duracion_efectiva}) "
                 f"pred={p_cpm.predecesor_elegido} -> ES={p_cpm.inicio_temprano}, EF={p_cpm.fin_temprano}"
             )
+
+        if comparativa_dag:
+            print("\n [TRAZA DETALLADA: HEURÍSTICA VORAZ EN DAG (d_i / c_i)]")
+            traza_voraz_dag = comparativa_dag["voraz"].get("traza_iteraciones", [])
+            if not traza_voraz_dag:
+                print("   (Sin etapas acelerables dentro del presupuesto B)")
+            for p_v in traza_voraz_dag:
+                print(
+                    f"   Iter {p_v['iteracion']} [{p_v['criterio']}]: elegida={p_v['etapa_elegida']} "
+                    f"| M: {p_v['duracion_critica_antes']} -> {p_v['duracion_critica_despues']} "
+                    f"| B_rest={p_v['presupuesto_restante']} | {p_v['motivo']}"
+                )
 
         print("\n [TRAZA DETALLADA: ACELERACIÓN EN DAG]")
         for p_dag in resultado_acel_dag.traza_iteraciones:
@@ -481,6 +498,12 @@ def main() -> None:
         help="Ejecución del solucionador exacto de auditoría para certificar OPT: auto (si r<=18), exacto o voraz (default: auto).",
     )
     parser.add_argument(
+        "--seed",
+        type=int,
+        default=2026,
+        help="Semilla fija para reproducibilidad de cada caso de control (default: 2026).",
+    )
+    parser.add_argument(
         "--verbose",
         "-v",
         action="store_true",
@@ -488,6 +511,7 @@ def main() -> None:
     )
 
     args = parser.parse_args()
+    random.seed(args.seed)
     input_path = Path(args.input)
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -521,6 +545,7 @@ def main() -> None:
                 metodo_conjunto=args.metodo_conjunto,
                 tope_aceleracion=args.tope_aceleracion,
                 metodo_auditoria=args.metodo_auditoria,
+                seed=args.seed,
             )
         except Exception as e:
             print(f"Error procesando {archivo.name}: {e}", file=sys.stderr)
